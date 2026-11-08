@@ -4,12 +4,12 @@ import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import Link from "next/link";
 import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
-import { setting, places, settingFaqs, ONLY_IN_LEONIDA_URL } from "@/lib/data";
+import { setting, places, settingFaqs, ONLY_IN_LEONIDA_URL, PRELOAD_POST_URL } from "@/lib/data";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Map: Vice City & the State of Leonida",
   description:
-    "Where is GTA VI set? A guide to every location Rockstar has toured across Leonida — Vice City, the Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga — plus what is known about the size of the map.",
+    "Where is GTA VI set? A guide to every location Rockstar has toured across Leonida — Vice City, the Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga — plus the free official Leonida map download arriving November 19 and what is known about the map's size.",
   path: "/setting",
 });
 
@@ -127,8 +127,9 @@ export default function SettingPage() {
           <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
             <p>
               It is the question every fan asks first, and the honest answer is
-              that Rockstar has not said. The studio has not published a full
-              world map or a square-mileage figure, and the sweeping numbers you
+              that Rockstar has not said. The studio has not published a size or
+              a square-mileage figure, and its official printable Leonida map only
+              arrives on launch day, and the sweeping numbers you
               may have seen — most commonly &ldquo;about 2.5 times the size of GTA
               V&rdquo; — come from dedicated fan mapping projects reconstructing
               Leonida from trailer footage, not from Rockstar itself.
@@ -146,6 +147,62 @@ export default function SettingPage() {
                 community guide to the GTA VI map size
               </Link>
               .
+            </p>
+          </div>
+        </section>
+
+        <section aria-labelledby="download-map-heading" className="mt-12 max-w-3xl">
+          <h2 id="download-map-heading" className="font-display text-3xl">
+            Free GTA 6 map download: the official Leonida map
+          </h2>
+          <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
+            <p>
+              Rockstar has confirmed an official map. In its{" "}
+              <a
+                href={PRELOAD_POST_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-pink hover:underline"
+              >
+                November 3, 2026 Newswire post
+              </a>
+              , the studio says that on{" "}
+              <strong className="text-foreground">November 19</strong> it will add
+              an official printable Grand Theft Auto VI cover art poster and a map
+              of Leonida as a free digital download to the official site at{" "}
+              <a
+                href="https://www.rockstargames.com/VI"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-pink hover:underline"
+              >
+                rockstargames.com/VI
+              </a>
+              .
+            </p>
+            <ul className="list-disc space-y-2 pl-6">
+              <li>
+                <strong className="text-foreground">Digital: free, from launch day.</strong>{" "}
+                Print it at home. It is not available before November 19.
+              </li>
+              <li>
+                <strong className="text-foreground">Physical: shortly after launch.</strong>{" "}
+                A double-sided print of the poster comes from the Rockstar Store for
+                $0.99 on its own, or free with any store purchase. Rockstar has not
+                given an exact date.
+              </li>
+              <li>
+                <strong className="text-foreground">Not in the box.</strong> Boxed
+                copies of the game are a download code, so no map ships with them.
+              </li>
+            </ul>
+            <p>
+              Rockstar has not previewed it, so how much of Leonida it covers,
+              whether it is labelled, and the print resolution are all unknown until
+              launch. We link to Rockstar&rsquo;s own download rather than hosting
+              the file, and we will update this section with what the map shows once
+              it is live. Treat any &ldquo;leaked&rdquo; or early version as
+              unofficial.
             </p>
           </div>
         </section>

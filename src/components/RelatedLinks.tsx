@@ -49,6 +49,11 @@ const destinations: Record<string, Item> = {
     title: "Platforms",
     blurb: "PS5 and Xbox Series X|S are confirmed. PC, PS4 and the rest, answered.",
   },
+  guides: {
+    href: "/guides",
+    title: "Guides & How-To",
+    blurb: "Money, heists, collectibles, cars and saves: confirmed answers now, tested guides on Nov 19.",
+  },
   faq: {
     href: "/faq",
     title: "FAQ",
@@ -67,9 +72,10 @@ const related: Record<Section, Section[]> = {
   editions: ["platforms", "releaseDate", "faq"],
   news: ["releaseDate", "trailers", "community"],
   community: ["news", "releaseDate", "faq"],
-  faq: ["releaseDate", "platforms", "editions"],
-  releaseDate: ["platforms", "editions", "trailers"],
-  platforms: ["releaseDate", "editions", "news"],
+  faq: ["guides", "releaseDate", "platforms"],
+  guides: ["releaseDate", "faq", "vehicles"],
+  releaseDate: ["guides", "platforms", "editions"],
+  platforms: ["releaseDate", "guides", "editions"],
 };
 
 /**

@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority:
       item.href === "/"
         ? 1
-        : item.href === "/release-date" || item.href === "/platforms"
+        : item.href === "/release-date" || item.href === "/platforms" || item.href === "/guides"
           ? 0.9
           : 0.8,
   }));

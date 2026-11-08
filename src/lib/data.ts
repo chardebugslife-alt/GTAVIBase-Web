@@ -33,6 +33,9 @@ const officialArt = (file: string) =>
   `https://www.rockstargames.com/VI/_next/static/media/${file}?akim=1&imdensity=1&imwidth=2560`;
 
 /** Where that art (and the bios paraphrased below) comes from. */
+export const PRELOAD_POST_URL =
+  "https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10";
+
 export const ONLY_IN_LEONIDA_URL = "https://www.rockstargames.com/VI/only-in-leonida";
 
 export const JASON_IMAGE = officialArt(
@@ -530,9 +533,9 @@ export const news: NewsArticle[] = [
     slug: "pre-load-november-10-launch-gallery-justice-score",
     date: "2026-11-07",
     dateLabel: "November 7, 2026",
-    title: "GTA 6 Pre-Load Starts Nov 10: 212 GB File Size",
+    title: "GTA 6 Pre-Load Starts Nov 10, Free Map Nov 19",
     summary:
-      "Rockstar's final stretch before November 19: digital pre-load opens November 10 and needs up to 212 GB, boxed copies reach retailers from November 12, new Vice City screenshots are live, and Justice's 30-track score album lands December 11.",
+      "Rockstar's final stretch before November 19: pre-load opens November 10 and needs up to 212 GB, a free printable Leonida map and poster arrive on launch day, new Vice City screenshots are live, and Justice's score album lands December 11.",
     image: `${CDN}/k4ak9okk485712/81e58e08369adca0d68a17dac9b12c3a63848fc3.jpg`,
     imageAlt: "Grand Theft Auto VI pre-load announcement art from Rockstar Games: Pre-Load Begins November 10",
     imageCredit: "© Rockstar Games",
@@ -544,6 +547,7 @@ export const news: NewsArticle[] = [
       "Code-in-box versions for both consoles should be available from retailers beginning November 12.",
       "On November 5 Rockstar opened a Launch Gallery of new Vice City screenshots at rockstargames.com/VI/launch-gallery, calling the game two weeks away.",
       "The Grand Theft Auto VI: Original Score by Justice has 30 tracks and arrives December 11 on streaming, CD and vinyl, with the new single \"Pusher\" feat. Gesaffelstein.",
+      "On November 19 Rockstar will add an official printable cover art poster and map of Leonida as a free download to the official site; a double-sided physical version follows shortly after launch from the Rockstar Store for $0.99, or free with any store purchase.",
       "The game itself still launches November 19, 2026 on PlayStation 5 and Xbox Series X|S.",
     ],
     body: [
@@ -557,8 +561,11 @@ export const news: NewsArticle[] = [
       "## Justice's Original Score arrives December 11",
       "Rockstar's October 29 post introduced the Grand Theft Auto VI: Original Score, composed by Grammy Award winners Justice, the French duo of Gaspard Augé and Xavier de Rosnay. Rockstar describes it as an adaptive score, with compositions dynamically tuned to the different ways players engage with Vice City and Leonida during Jason and Lucia's story. The official album follows on December 11, about three weeks after launch, on all major streaming services and on CD and vinyl.",
       "It has 30 tracks, including \"Flower in a Hurricane\" feat. Tame Impala, SZA and King Gizzard & The Lizard Wizard, heard in the Launch Trailer, and a new single, \"Pusher\" feat. Gesaffelstein. Digital bonus tracks are included across all formats, and the vinyl pre-order includes a limited Triple Crystal Clear edition. This is separate from Grand Theft Auto VI: The Album, the 34-track soundtrack of songs that releases on November 19; our soundtrack guide sorts out which is which.",
+      "## A free printable map of Leonida on launch day",
+      "The same November 3 post carries one more announcement. On November 19, Rockstar says, it will add an official printable Grand Theft Auto VI cover art poster and a map of Leonida to the official site as a free digital download. A double-sided physical version of the poster will also be made available shortly after launch from the Rockstar Store, for $0.99 on its own or as a free gift with any Rockstar Store purchase.",
+      "What Rockstar has not said matters as much. It has not published a preview of the map, so we do not know how much of Leonida it covers, whether it is annotated or what resolution the print file will be, and it gave no exact date for the physical version. Because the file does not exist yet, anything offered as the official map before November 19 is not Rockstar's. We will link the download here and on our map page as soon as it is live, and we point to Rockstar's own copy rather than hosting it.",
       "## What to do before November 19",
-      "The practical order of operations is short. Make sure you have pre-ordered the edition you want, since the Vintage Vice City Pack is tied to ordering before November 20. Free up to 212 GB of storage. Be ready to start the pre-load on November 10, or on November 12 if you have a boxed copy. Then wait: nothing about the pre-load unlocks the game early, and Rockstar has said nothing to suggest the November 19 date will move. Our release date page keeps the full timeline, and we will update it again at launch.",
+      "The practical order of operations is short. Make sure you have pre-ordered the edition you want, since the Vintage Vice City Pack is tied to ordering before November 20. Free up to 212 GB of storage. Be ready to start the pre-load on November 10, or on November 12 if you have a boxed copy. Then wait: nothing about the pre-load unlocks the game early, and Rockstar has said nothing to suggest the November 19 date will move. On launch day, grab the free map and poster from the official site. Our release date page keeps the full timeline, and we will update it again at launch.",
     ],
     figures: [
       {
@@ -592,6 +599,7 @@ export const news: NewsArticle[] = [
     ],
     related: [
       { href: "/release-date", label: "GTA VI release date: November 19, 2026, explained" },
+      { href: "/setting", label: "GTA 6 map: Vice City and the State of Leonida" },
       { href: "/platforms", label: "GTA VI platforms, file size and preload" },
       { href: "/community/gta-6-preload-and-physical-copies", label: "GTA VI preload guide: November 10, 212 GB, download codes" },
       { href: "/community/gta-6-soundtrack-songs-and-album", label: "GTA VI soundtrack guide: songs, score and The Album" },
@@ -1298,7 +1306,17 @@ export const settingFaqs: Faq[] = [
   {
     question: "Is there an official GTA 6 map?",
     answer:
-      "Not yet. Rockstar Games has toured six locations on its official site but has not published a full world map. Maps you see online are fan reconstructions from trailer footage.",
+      "Rockstar will release an official printable map of Leonida on November 19, 2026, as a free download on the official Grand Theft Auto VI site. Until then it has not published a full world map: it has toured six locations on its official site, and maps you see online are fan reconstructions from trailer footage.",
+  },
+  {
+    question: "Can I download a free GTA 6 map?",
+    answer:
+      "Yes, from November 19, 2026. Rockstar says it will add an official printable Grand Theft Auto VI cover art poster and a map of Leonida as a free digital download to the official site (rockstargames.com/VI) on launch day. The file is not available before then, and any download offered earlier is not Rockstar's.",
+  },
+  {
+    question: "Can I get a physical GTA 6 map?",
+    answer:
+      "Shortly after launch, Rockstar says, a double-sided physical version of the poster will be available from the Rockstar Store for $0.99 on its own, or as a free gift with any purchase from the store. Rockstar has not given an exact date. Boxed copies of the game are a download code, so the map is not packed into them.",
   },
   {
     question: "How big is the GTA 6 map?",

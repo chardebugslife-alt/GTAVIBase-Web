@@ -100,6 +100,7 @@ export const mainNav: NavItem[] = [
 export const guideNav: NavItem[] = [
   { href: "/release-date", label: "Release Date" },
   { href: "/platforms", label: "Platforms" },
+  { href: "/guides", label: "Guides & How-To" },
 ];
 
 export type SocialLink = {

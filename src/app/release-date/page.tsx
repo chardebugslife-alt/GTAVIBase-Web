@@ -304,6 +304,14 @@ export default function ReleaseDatePage() {
               so you can play the moment the game unlocks. Boxed copies are a
               download code with no disc.
             </li>
+            <li>
+              <strong className="text-foreground">Bookmark the guides.</strong>{" "}
+              Our{" "}
+              <Link href="/guides" className="font-semibold text-pink hover:underline">
+                GTA 6 how-to hub
+              </Link>{" "}
+              gets tested walkthroughs on launch day.
+            </li>
           </ol>
         </section>
 
