@@ -9,29 +9,29 @@ import { platformFaqs } from "@/lib/data";
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Platforms: PS5, Xbox, PC & PS4 Explained",
   description:
-    "Which platforms is GTA 6 on? PS5 and Xbox Series X|S are confirmed for November 19, 2026. PC, PS4, Xbox One and Switch 2 are not announced. Requirements, file size and 60fps answered.",
+    "Which platforms is GTA 6 on? PS5 and Xbox Series X|S on November 19, 2026, at a 30fps target, with PS5 Pro extras and Xbox Cloud Gaming on Xbox One. No PC or PS4 version.",
   path: "/platforms",
 });
 
 /** Bump when the platform picture changes or the page is re-checked. */
-const lastVerified = "November 7, 2026";
-const lastVerifiedIso = "2026-11-07";
+const lastVerified = "November 15, 2026";
+const lastVerifiedIso = "2026-11-15";
 
 const platforms = [
   {
     name: "PlayStation 5",
     status: "Confirmed",
-    note: "Launches November 19, 2026. All official footage was captured on PS5.",
+    note: "Launches November 19, 2026, targeting 30fps. Adds DualSense haptics, Tempest 3D Audio and faster loading. All official footage was captured on PS5.",
   },
   {
     name: "Xbox Series X|S",
     status: "Confirmed",
-    note: "Launches November 19, 2026. Rockstar has not published differences between Series X and Series S.",
+    note: "Launches November 19, 2026, targeting 30fps. Also playable via Xbox Cloud Gaming. Rockstar has not published differences between Series X and Series S.",
   },
   {
     name: "PS5 Pro",
-    status: "No Pro features announced",
-    note: "Rockstar has announced no PS5 Pro-specific modes.",
+    status: "Enhanced",
+    note: "PSSR upscaling for improved clarity, plus ray-traced shadows only on PS5 Pro. No higher frame rate announced.",
   },
   {
     name: "PC",
@@ -39,9 +39,14 @@ const platforms = [
     note: "No version, date or system requirements. Reports of a PC release soon after launch are unconfirmed.",
   },
   {
-    name: "PS4 and Xbox One",
+    name: "Xbox One",
+    status: "Cloud only",
+    note: "Playable through Xbox Cloud Gaming at Xbox Series S graphics settings; the game is streamed, not installed.",
+  },
+  {
+    name: "PS4",
     status: "Not supported",
-    note: "GTA 6 is a current-generation game; Rockstar has never named last-generation consoles.",
+    note: "GTA 6 is a current-generation game; Rockstar has announced no PS4 version.",
   },
   {
     name: "Switch 2, Steam Deck, mobile",
@@ -51,6 +56,11 @@ const platforms = [
 ];
 
 const sources = [
+  {
+    title: "Pre-Load Grand Theft Auto VI Now",
+    publisher: "Rockstar Games Newswire",
+    url: "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now",
+  },
   {
     title: "Grand Theft Auto VI — Official Site",
     publisher: "Rockstar Games",
@@ -118,8 +128,10 @@ export default function PlatformsPage() {
             <strong className="text-foreground">
               PlayStation 5 and Xbox Series X|S
             </strong>{" "}
-            on November 19, 2026. It is not coming to PS4 or Xbox One, and
-            Rockstar has not announced a PC version. Here is the status of every
+            on November 19, 2026, targeting 30fps, with extra features on PS5
+            Pro. There is no PS4 version, Xbox One owners can only stream it
+            through Xbox Cloud Gaming, and Rockstar has not announced a PC
+            version. Here is the status of every
             platform people ask about, plus requirements, file size and frame
             rate, last checked {lastVerified}.
           </p>
@@ -161,13 +173,17 @@ export default function PlatformsPage() {
               and has repeated only those two since. Just as important is what is
               missing: the PlayStation 4 and Xbox One. Grand Theft Auto V launched on
               the hardware of its day and was ported forward later, but GTA VI is a
-              current-generation title from the start.
+              current-generation title from the start. The one exception is
+              streaming: Rockstar says Xbox One owners can play through Xbox Cloud
+              Gaming at Xbox Series S settings, because the game runs on
+              Microsoft&rsquo;s servers rather than on the console.
             </p>
             <p>
               That matters because a game built around one generation can push
               harder on storage, memory and CPU than one that must also run on
-              machines from 2013. Rockstar has not said this is the reason, but it
-              fits the crowd density, draw distance and weather in the{" "}
+              machines from 2013. Rockstar now says as much: its November 10 post
+              describes the game as developed from the ground up for the current
+              generation, which fits the crowd density, draw distance and weather in the{" "}
               <Link href="/trailers" className={link}>
                 official trailers
               </Link>
@@ -213,23 +229,36 @@ export default function PlatformsPage() {
 
         <section aria-labelledby="perf-heading" className="mt-12 max-w-3xl">
           <h2 id="perf-heading" className="font-display text-3xl">
-            GTA 6 performance: resolution, 60fps and PS5 Pro
+            GTA 6 performance: 30fps, PS5 Pro and cloud
           </h2>
           <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
             <p>
-              Rockstar has published no resolution or frame-rate targets. The
-              figures people quote come from analysts reading Rockstar&rsquo;s own
-              footage. According to coverage of Digital Foundry&rsquo;s work, the
-              Extended Look footage appears to run at roughly native 1440p on a base
-              PS5, upscaled to 4K, at a mostly steady 30fps.
+              GTA 6 targets 30fps. In its November 10, 2026 pre-load post, Rockstar
+              said the game was built from the ground up for current-generation
+              consoles and targets 30 frames per second, pushing both platforms to
+              keep the density and visual fidelity of Leonida intact. It announced
+              no 60fps or performance mode, and it has not published resolution
+              figures for any console.
             </p>
             <p>
-              The analysts attribute the 30fps to CPU load from open-world
-              simulation, and note that the PS5 Pro&rsquo;s processor is only around
-              7% faster than the base console, so a bigger GPU cannot simply double
-              the frame rate. These are inferences from marketing footage, not
-              specifications, and because the footage was captured on PS5 there is no
-              public evidence of how the Series X and Series S versions run. Our{" "}
+              On PS5 Pro, Rockstar confirms PlayStation Spectral Super Resolution
+              (PSSR) for improved clarity and ray-traced shadows that are only
+              available on the Pro. Every PS5 gets DualSense haptic feedback across
+              the whole game (adjustable in accessibility settings), Tempest 3D
+              Audio and improved load times. Xbox Cloud Gaming runs the game at
+              Xbox Series S graphics settings on Series X|S and Xbox One, and
+              Remote Play is supported on both PlayStation and Xbox. Our{" "}
+              <Link href="/news/gta-6-30fps-ps5-pro-pre-load-now-live" className={link}>
+                news story on Rockstar&rsquo;s technical details
+              </Link>{" "}
+              covers the statement in full.
+            </p>
+            <p>
+              Before Rockstar spoke, analysts had read the same picture out of the
+              footage: Digital Foundry&rsquo;s analysis of An Extended Look points
+              to roughly native 1440p on a base PS5, upscaled to 4K, and argues the
+              30fps cap comes from CPU load, which is why the PS5 Pro&rsquo;s extra
+              power goes into image quality rather than frame rate. Our{" "}
               <Link href="/community/gta-6-30fps-and-ps5-pro" className={link}>
                 30fps and PS5 Pro analysis
               </Link>{" "}

@@ -165,7 +165,7 @@ export const guideQuestions: GuideQuestion[] = [
     category: "Setup & saves",
     question: "How to pre-load GTA 6 and how much space you need",
     known:
-      "Pre-load begins November 10, 2026 on PS5 and Xbox Series X|S, and needs up to 212 GB. Boxed copies are a download code with no disc.",
+      "Pre-load opened November 10, 2026 on PS5 and Xbox Series X|S and is live now for digital pre-orders; it needs up to 212 GB. Boxed copies are a download code with no disc.",
     link: { href: "/release-date", label: "Pre-load and release dates" },
     status: "coming",
   },

@@ -530,6 +530,131 @@ const CDN = "https://media-rockstargames-com.akamaized.net/tina-uploads/posts";
 
 export const news: NewsArticle[] = [
   {
+    slug: "gta-6-30fps-ps5-pro-pre-load-now-live",
+    date: "2026-11-10",
+    dateLabel: "November 10, 2026",
+    title: "GTA 6 Targets 30fps: PS5 Pro, Cloud, Pre-Load",
+    summary:
+      "Rockstar's November 10 pre-load post finally confirms the technical picture: GTA VI targets 30 frames per second on both consoles, PS5 Pro adds PSSR and exclusive ray-traced shadows, and Xbox Cloud Gaming brings it to Xbox One.",
+    image: `${CDN}/89834o94713o21/94f09130d07de4a50e3ab971e2b7d8c253b7c706.jpg`,
+    imageAlt: "Grand Theft Auto VI Pre-Load Now artwork from Rockstar Games",
+    imageCredit: "© Rockstar Games",
+    imageCreditUrl:
+      "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now",
+    keyPoints: [
+      "Pre-loading opened on November 10 for everyone who pre-ordered digitally; code-in-box owners can activate their code and pre-load as soon as it arrives.",
+      "Rockstar confirms Grand Theft Auto VI targets 30 frames per second on current-generation consoles, prioritising the density and visual fidelity of Leonida.",
+      "On PlayStation 5 Pro, the game uses PlayStation Spectral Super Resolution (PSSR) for improved clarity, plus ray-traced shadows that are only available on PS5 Pro.",
+      "The PS5 version supports DualSense haptic feedback throughout (adjustable in accessibility settings), Tempest 3D Audio spatial sound and improved load times.",
+      "GTA VI will also be playable through Xbox Cloud Gaming on Xbox Series X|S and Xbox One, using Xbox Series S graphics settings.",
+      "Remote Play is fully supported on both PlayStation and Xbox.",
+      "A new 30-second video, \"Grand Theft Auto VI: Pre-Load Now\", is set to \"Blood in Your Eyes\" by Tove Lo from Grand Theft Auto VI: The Album.",
+    ],
+    body: [
+      "For months, the most argued-about number in Grand Theft Auto VI was one Rockstar had never published: the frame rate. Analysts read 30 frames per second out of the trailers, outlets traded unsourced claims, and our own platform guide had to say plainly that no official target existed. On November 10, nine days before launch, Rockstar settled it. The Newswire post that announced pre-loading also carried the game's first official technical details, and they answer most of the questions players have been asking.",
+      "## Pre-loading is open",
+      "The practical news comes first. Pre-loading is now available to everyone who pre-ordered Grand Theft Auto VI digitally, on schedule with the November 10 date Rockstar announced a week earlier. If you bought the code-in-box version from a retailer, Rockstar says you can activate the code and start pre-loading as soon as you receive it; those boxes were due at retailers from November 12. Rockstar's earlier figure still applies: the download needs up to 212 GB depending on your device. Pre-loading does not unlock the game early. It simply means the files are on your console when the game goes live on November 19.",
+      "## 30 frames per second, officially",
+      "Rockstar says Grand Theft Auto VI was developed from the ground up for the current generation of consoles and targets 30 frames per second. Its justification is the one analysts had guessed: the studio is pushing both platforms to their limits to keep the density and visual fidelity of Leonida's environments and inhabitants intact. In other words, Rockstar has chosen crowds, traffic, draw distance and detail over a higher frame rate, the same trade it made with Red Dead Redemption 2 on console.",
+      "Two points are worth reading carefully. First, the statement is a target, not a lock: it describes what Rockstar is aiming for, and the post says nothing about a 60 fps mode, a performance mode or an unlocked frame rate, so do not expect one at launch. Second, it applies to both platforms. Until now, all official footage had been captured on PS5 and there was no public word at all on Xbox; this is the first time Rockstar has spoken about how the game runs on Series X|S. It has still not published resolution figures for any console.",
+      "## What PS5 Pro adds",
+      "Rockstar also confirmed something its platform pages had never mentioned: PlayStation 5 Pro enhancements. On the Pro, the game uses PlayStation Spectral Super Resolution, Sony's machine-learning upscaler, for improved image clarity, and it adds ray-traced shadows that Rockstar says are available only on PS5 Pro. Notice what is missing from that list: a higher frame rate. That matches the analysis we covered in October, which argued that the game is limited by CPU load from its simulation and that the Pro's processor is only marginally faster. The Pro's extra power goes into a sharper, better-lit image at the same 30 fps target.",
+      "Every PS5 owner gets three further features. DualSense haptic feedback is integrated across the whole game and can be adjusted in the accessibility settings. All in-game sound is rendered through Tempest 3D Audio for spatial positioning. And Rockstar promises improved load times. The post closes that section by saying these features make Grand Theft Auto VI play best on PlayStation 5, which fits the PlayStation partnership behind the game's launch festival in Miami.",
+      "## Xbox Cloud Gaming, Xbox One and Remote Play",
+      "The surprise is cloud play. Rockstar says the game will be available through Xbox Cloud Gaming on Xbox Series X|S and on Xbox One, using Xbox Series S graphics settings. That makes Xbox One the first last-generation console with any official route into Grand Theft Auto VI, although the game is not running on the hardware: it is streamed from Microsoft's servers. Rockstar adds the usual caveat that connection speed and other technical factors can affect cloud performance in ways that would not happen when playing locally. The statement names consoles only. It does not mention PC, which is consistent with Xbox's October comment that the game will not be streaming on PC at launch.",
+      "Remote Play is supported on both platforms too, so PlayStation and Xbox owners can stream the game from their own console to another device. Rockstar did not list which devices.",
+      "## The new video: \"Blood in Your Eyes\"",
+      "Rockstar released a new 30-second spot with the post, titled Grand Theft Auto VI: Pre-Load Now, set to \"Blood in Your Eyes\" by Tove Lo, a track from Grand Theft Auto VI: The Album. It is the only new video on Rockstar's YouTube channel since the Launch Trailer, and it marks one more song confirmed for the 34-track album, which releases alongside the game on November 19. Our soundtrack guide keeps the album separate from Justice's score, which follows on December 11.",
+      "## What this changes",
+      "For anyone still deciding where to play, the picture is now clear and official. Both consoles target 30 fps; the PS5 Pro offers the best-looking version, with PSSR and exclusive ray-traced shadows; Xbox One owners have an Xbox Cloud Gaming streaming option at Series S settings; and there is still no PC version. We have updated our platforms guide and FAQ to reflect Rockstar's statement, replacing the analyst estimates we had relied on.",
+    ],
+    sources: [
+      {
+        title: "Pre-Load Grand Theft Auto VI Now",
+        publisher: "Rockstar Games Newswire",
+        url: "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now",
+      },
+      {
+        title: "Grand Theft Auto VI: Pre-Load Now (video)",
+        publisher: "Rockstar Games on YouTube",
+        url: "https://www.youtube.com/watch?v=_yl5ELcmugI",
+      },
+      {
+        title: "Grand Theft Auto VI Pre-Load Begins on November 10",
+        publisher: "Rockstar Games Newswire",
+        url: "https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10",
+      },
+      RS_VI,
+    ],
+    related: [
+      { href: "/platforms", label: "GTA 6 platforms: PS5, Xbox, PC and cloud" },
+      { href: "/community/gta-6-30fps-and-ps5-pro", label: "Will GTA VI run at 60fps? What the tech analysts found" },
+      { href: "/community/gta-6-pc-and-xbox-cloud-streaming", label: "GTA VI on PC and cloud: what Xbox actually said" },
+      { href: "/release-date", label: "GTA VI release date: November 19, 2026, explained" },
+      { href: "/community/gta-6-soundtrack-songs-and-album", label: "GTA VI soundtrack guide: songs, score and The Album" },
+    ],
+  },
+  {
+    slug: "gta-vi-the-festival-miami-november-21",
+    date: "2026-11-09",
+    dateLabel: "November 9, 2026",
+    title: "GTA 6 Festival in Miami: Lineup and Tickets",
+    summary:
+      "Rockstar and PlayStation are celebrating launch with Grand Theft Auto VI: The Festival on November 21 at Mana Wynwood in Miami, with Travis Scott, Cardi B, Justice and more across two stages. Lineup, ticket lottery and entry rules.",
+    image: `${CDN}/o39o87a435a25a/f14b9244ed05b99e611d0376ad7e0ec3b4f84aab.jpg`,
+    imageAlt: "Grand Theft Auto VI: The Festival announcement art from Rockstar Games",
+    imageCredit: "© Rockstar Games",
+    imageCreditUrl:
+      "https://www.rockstargames.com/newswire/article/o39o87a435a25a/grand-theft-auto-vi-the-festival",
+    keyPoints: [
+      "Grand Theft Auto VI: The Festival takes place on Saturday, November 21, 2026 at Mana Wynwood, 318 NW 23rd St, Miami, two days after the game launches.",
+      "Rockstar presents it in partnership with PlayStation; it is produced by the creators of Miami's III Points festival and runs on two stages.",
+      "The lineup: Cactus Jack presents Travis Scott, Don Toliver, Kodak Black and Sofaygo; Cardi B; Ca7riel & Paco Amoroso; Justice (DJ set); Metro Boomin; Nick León B2B DJ Python; Prospa B2B Skream; Rauw & Friends; Suero; Tainy; The Dare B2B Fcukers (DJ set).",
+      "Tickets were sold through DICE via a pre-sale lottery that closed November 10 at 4 p.m. ET; winners could buy on November 11. A waitlist is now open.",
+      "Two tickets maximum per purchaser, tickets are non-transferable, and attendees must be 17+ with valid photo ID (21+ to buy or drink alcohol).",
+      "There is no on-site parking; Rockstar recommends rideshare, and all ticketholders enter on 5th Avenue.",
+    ],
+    body: [
+      "Rockstar Games is marking the launch of Grand Theft Auto VI with a full music festival. Announced on the Newswire on November 9, Grand Theft Auto VI: The Festival takes place on November 21 at Mana Wynwood in Miami, the real city that Vice City is modelled on, two days after the game reaches PlayStation 5 and Xbox Series X|S. Rockstar describes it as a celebration of the music of Vice City and Leonida, with a lineup drawn from artists in the game and its official soundtrack.",
+      "## Who is playing",
+      "The event is presented by Rockstar Games and PlayStation and produced by the creators of III Points, the Miami music festival. It runs across two stages. The bill is led by a Cactus Jack block, with Travis Scott presenting a set alongside Don Toliver, Kodak Black and Sofaygo. Cardi B, Metro Boomin and Tainy are also listed, along with Rauw & Friends, Ca7riel & Paco Amoroso, and Suero.",
+      "The electronic side is just as deliberate. Justice, who composed the game's original score and whose \"Flower in a Hurricane\" closed the Launch Trailer, play a DJ set. Nick León goes back to back with DJ Python, Prospa go back to back with Skream, and The Dare and Fcukers close out the list with a back-to-back DJ set. Rockstar has not published set times, stage assignments or door times, and it has not said whether any of the festival will be streamed.",
+      "Rockstar has also not said which artists appear on which in-game radio stations, so we are not matching names to stations here. The Newswire post points to the Music section of the official site, which collects the radio stations, Grand Theft Auto VI: The Album and the Original Score by Justice in one place.",
+      "## How tickets worked",
+      "This is not a festival you could simply buy a ticket for. Sales run through DICE, using exclusive codes that Laylo distributed in a drawing of eligible entrants. The pre-sale lottery closed on Tuesday, November 10 at 4 p.m. ET, winners were drawn at 7 p.m. ET the same day, and lottery winners could buy tickets from Wednesday, November 11 at 12 p.m. ET. Rockstar told entrants to have an active DICE account with up-to-date details, using exactly the same email address and phone number as their lottery entry, or risk being flagged as a bot and removed.",
+      "Lottery entries are now closed, and Rockstar's festival page offers a waitlist instead. Purchases are capped at two tickets per person and tickets are non-transferable, which is aimed squarely at resale. Rockstar did not publish ticket prices in its announcement. Treat any third-party resale listing with suspicion: a non-transferable ticket bought from a stranger may not get you in.",
+      "## If you are going: entry rules",
+      "The festival is 17+, matching the game's Mature rating, and you must be 21 or over to buy or drink alcohol. Valid photo ID is required. Rockstar's page lists the accepted forms: a U.S. government-issued driver's license or ID card, or a U.S. or foreign passport, with a foreign driver's license accepted only alongside a colour photocopy of a passport. Digital IDs, school IDs and expired IDs are refused. Expect a thorough, airport-style security search on entry.",
+      "Getting there needs planning too. Mana Wynwood is at 318 NW 23rd St, Miami, FL 33127, and all ticketholders enter through 5th Avenue. There is no parking on site, so Rockstar strongly encourages rideshare, with drop-off points around the edge of the grounds. Nearby private lots and street parking are not run by the organisers.",
+      "## Why it matters",
+      "A launch concert is a statement about how central music has become to this game. Rockstar has already released an album of songs, commissioned a score from Justice, revealed radio stations ahead of launch and set its latest videos to tracks from the album. The festival takes that out of the game and into the city Vice City is built on, with a PlayStation partnership that matches the PS5-specific features Rockstar detailed the following day. For most players the festival will happen on social media rather than in person, and we will add any official recap or footage Rockstar publishes after November 21.",
+    ],
+    sources: [
+      {
+        title: "Grand Theft Auto VI: The Festival",
+        publisher: "Rockstar Games Newswire",
+        url: "https://www.rockstargames.com/newswire/article/o39o87a435a25a/grand-theft-auto-vi-the-festival",
+      },
+      {
+        title: "Grand Theft Auto VI: The Festival — Ticket Info, Venue and Policies",
+        publisher: "Rockstar Games",
+        url: "https://www.rockstargames.com/VI/gtavi-thefestival",
+      },
+      {
+        title: "Grand Theft Auto VI — Music",
+        publisher: "Rockstar Games",
+        url: "https://www.rockstargames.com/VI/music",
+      },
+      RS_VI,
+    ],
+    related: [
+      { href: "/community/gta-6-soundtrack-songs-and-album", label: "GTA VI soundtrack guide: songs, score and The Album" },
+      { href: "/community/gta-6-radio-stations-and-podcasts", label: "GTA VI radio stations and podcasts" },
+      { href: "/news/gta-6-30fps-ps5-pro-pre-load-now-live", label: "GTA 6 targets 30fps: PS5 Pro, cloud and pre-load" },
+      { href: "/setting", label: "GTA 6 map: Vice City and the State of Leonida" },
+    ],
+  },
+  {
     slug: "pre-load-november-10-launch-gallery-justice-score",
     date: "2026-11-07",
     dateLabel: "November 7, 2026",
@@ -663,6 +788,8 @@ export const news: NewsArticle[] = [
     slug: "extended-look-breakdown",
     date: "2026-10-01",
     dateLabel: "October 1, 2026",
+    updated: "2026-11-10",
+    updatedDateLabel: "November 10, 2026",
     title: "GTA VI: An Extended Look, Scene by Scene — What the Footage Confirms",
     summary:
       "A scene-by-scene breakdown of Rockstar's 27-minute GTA VI: An Extended Look: the drug pickup for Boobie Ike, dinner with Brian, the getaway for Raul and the high-rise security job — and what the footage confirms against the two trailers.",
@@ -705,7 +832,7 @@ export const news: NewsArticle[] = [
       "Finally, the video shows how much of Red Dead Redemption 2 has carried over. Talking to strangers, slow-motion targeting and a weightier feel to everyday interactions all point the same way. Rockstar has effectively merged its two big series: Grand Theft Auto's scale and satire with Red Dead's attention to the small business of living in a world.",
       "## What Rockstar still isn't showing",
       "For all its length, the video leaves big gaps. There is still no official full map, so every estimate of Leonida's size remains a fan reconstruction. There is no look at online play, which for Grand Theft Auto V became as important as the story. There is no PC version announced. And there is no confirmed runtime or chapter count for the campaign, so any precise figure in circulation is unofficial.",
-      "Performance is another open question. Observers measured the footage at 30 frames per second on a base PlayStation 5. Rockstar has not published frame-rate targets or said whether PS5 Pro or Xbox Series X will offer different modes, so treat claims either way as unconfirmed until it does.",
+      "Performance was the other open question, and it has since been answered. Observers measured the footage at 30 frames per second on a base PlayStation 5, and on November 10 Rockstar confirmed that the game targets 30 fps on both consoles. PS5 Pro adds PSSR upscaling and Pro-only ray-traced shadows rather than a higher frame rate; our news story on Rockstar's technical details has the full list.",
       "And it is worth repeating that this is an edit. Every scene was chosen, and Rockstar will have shown its best-looking moments and kept the rough ones off screen. That does not make the footage misleading, but it does mean the safest reading is 'this is what the game can look like', not 'every hour will look like this'.",
       "## Our verdict",
       "An Extended Look does what the trailers could not: it makes GTA VI legible as a game. Its most important reveal is not an activity or a graphical effect but a structure: a couple climbing a criminal ladder together, played from both sides of the same job. If the full game sustains that partnership at the scale the montage suggests, Rockstar's long silence will have been worth it. We will find out on November 19.",
@@ -1267,7 +1394,7 @@ export const platformFaqs: Faq[] = [
   {
     question: "Is GTA 6 on PS4 or Xbox One?",
     answer:
-      "No. GTA 6 is a current-generation game for PS5 and Xbox Series X|S. Rockstar has never announced a PlayStation 4 or Xbox One version.",
+      "Not natively. GTA 6 is a current-generation game for PS5 and Xbox Series X|S, and there is no PS4 version. Rockstar confirmed on November 10, 2026 that Xbox One owners can stream it through Xbox Cloud Gaming, using Xbox Series S graphics settings; the game runs on Microsoft's servers, not on the Xbox One itself.",
   },
   {
     question: "Is GTA 6 on Nintendo Switch 2, Steam or mobile?",
@@ -1287,12 +1414,12 @@ export const platformFaqs: Faq[] = [
   {
     question: "Will GTA 6 run at 60fps or 4K?",
     answer:
-      "Rockstar has not published resolution or frame-rate targets. Digital Foundry's analysis of the Extended Look footage, captured on PS5, points to roughly native 1440p upscaled to 4K at a mostly steady 30fps. That is an analyst's reading, not an official specification.",
+      "GTA 6 targets 30fps. Rockstar confirmed on November 10, 2026 that the game targets 30 frames per second on current-generation consoles, to keep Leonida's density and visual fidelity, and it has announced no 60fps mode. Rockstar has not published resolution figures; Digital Foundry's analysis of the Extended Look footage points to roughly native 1440p upscaled to 4K on a base PS5.",
   },
   {
     question: "Does GTA 6 have PS5 Pro enhancements?",
     answer:
-      "Rockstar has not announced any PS5 Pro-specific features. Analysts note the PS5 Pro's CPU is only about 7% faster than the base console, which limits what a Pro mode could change.",
+      "Yes. Rockstar confirmed on November 10, 2026 that on PS5 Pro the game uses PlayStation Spectral Super Resolution (PSSR) for improved clarity and adds ray-traced shadows that are only available on PS5 Pro. It did not announce a higher frame rate on Pro; the 30fps target applies there too.",
   },
   {
     question: "Is there a physical copy of GTA 6?",
@@ -1936,6 +2063,8 @@ export const community: CommunityPost[] = [
       "Xbox's statement is on the record; the PC timing claims are unconfirmed.",
     date: "2026-10-07",
     dateLabel: "October 7, 2026",
+    updatedLabel:
+      "Update, November 10, 2026: Rockstar has confirmed GTA VI will be available through Xbox Cloud Gaming on Xbox Series X|S and Xbox One consoles, using Xbox Series S graphics settings. Its statement names consoles only and says nothing about PC, so the picture below on PC still stands.",
     title: "GTA VI on PC and cloud: what Xbox actually said",
     summary:
       "A report that Xbox had exclusive cloud streaming rights briefly raised hopes of GTA VI on PC at launch. Xbox's chief strategy officer shut that down within hours, and Rockstar has still said nothing about a PC version.",
@@ -1980,6 +2109,7 @@ export const community: CommunityPost[] = [
       },
     ],
     related: [
+      { href: "/news/gta-6-30fps-ps5-pro-pre-load-now-live", label: "Rockstar confirms Xbox Cloud Gaming, including Xbox One" },
       { href: "/platforms", label: "GTA VI platforms & editions: the confirmed facts" },
       { href: "/faq", label: "GTA VI FAQ" },
     ],
@@ -1988,16 +2118,18 @@ export const community: CommunityPost[] = [
     slug: "gta-6-30fps-and-ps5-pro",
     category: "industry-watch",
     evidence:
-      "Analyst reading of Rockstar's footage; Rockstar has published no performance targets.",
+      "Analyst reading of Rockstar's footage; Rockstar has since confirmed the 30fps target and PS5 Pro features.",
     date: "2026-10-25",
     dateLabel: "October 25, 2026",
+    updatedLabel:
+      "Update, November 10, 2026: Rockstar has now confirmed that GTA VI targets 30 frames per second on both consoles, and that PS5 Pro adds PSSR upscaling and Pro-exclusive ray-traced shadows, with no higher frame rate announced. The analysis below predates that statement; see our news story on Rockstar's technical details for the official picture.",
     title: "Will GTA VI run at 60fps? What the tech analysts found",
     summary:
       "Digital Foundry's analysis of An Extended Look points to a roughly native 1440p, 30fps presentation on base PS5, and the PS5 Pro's CPU limits any easy 60fps fix. None of it is an official target.",
     keyPoints: [
       "Digital Foundry's reading of the footage: about native 1440p on base PS5, upscaled to 4K, at a mostly steady 30fps.",
       "The analysts blame CPU load from open-world simulation, and note the PS5 Pro's CPU is only about 7% faster.",
-      "Rockstar has published no official resolution or frame-rate targets.",
+      "Rockstar has since confirmed a 30fps target on both consoles, and PSSR plus ray-traced shadows on PS5 Pro; it has published no resolution figures.",
       "Footage released so far was captured on PS5, so Xbox performance is untested publicly.",
     ],
     body: [
@@ -2037,6 +2169,7 @@ export const community: CommunityPost[] = [
       },
     ],
     related: [
+      { href: "/news/gta-6-30fps-ps5-pro-pre-load-now-live", label: "Rockstar confirms 30fps, PS5 Pro features and cloud play" },
       { href: "/news/extended-look-breakdown", label: "An Extended Look, scene by scene" },
       { href: "/platforms", label: "GTA VI platforms & editions: the confirmed facts" },
     ],
