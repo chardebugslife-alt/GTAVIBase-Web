@@ -14,6 +14,8 @@ export function Byline({
   dateLabel,
   updatedLabel,
   readingTime,
+  author,
+  verifiedNote = "Verified against official sources",
 }: {
   /** Machine-readable publish date, e.g. "2025-11-06". */
   date?: string;
@@ -22,16 +24,31 @@ export function Byline({
   updatedLabel?: string;
   /** Optional "9 min read"-style estimate. */
   readingTime?: string;
+  /** Overrides the default editorial-team credit (e.g. a named blog author). */
+  author?: { name: string; href: string };
+  /** Trust line at the end of the strip. */
+  verifiedNote?: string;
 }) {
   return (
     <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 border-y border-line py-5 text-[13px] leading-tight text-muted">
       <span>
-        <Link
-          href="/about"
-          className="font-medium text-foreground hover:text-accent-deep"
-        >
-          {editorial.author}
-        </Link>
+        {author ? (
+          <a
+            href={author.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-foreground hover:text-accent-deep"
+          >
+            {author.name}
+          </a>
+        ) : (
+          <Link
+            href="/about"
+            className="font-medium text-foreground hover:text-accent-deep"
+          >
+            {editorial.author}
+          </Link>
+        )}
       </span>
       {readingTime && (
         <>
@@ -49,7 +66,7 @@ export function Byline({
         </>
       )}
       <span aria-hidden className="dot-sep" />
-      <span>Verified against official sources</span>
+      <span>{verifiedNote}</span>
     </div>
   );
 }

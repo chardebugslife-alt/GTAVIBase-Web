@@ -54,6 +54,11 @@ const destinations: Record<string, Item> = {
     title: "Guides & How-To",
     blurb: "Money, heists, collectibles, cars and saves: confirmed answers now, tested guides on Nov 19.",
   },
+  blog: {
+    href: "/blog",
+    title: "Blog",
+    blurb: "Long-form guides and breakdowns: the Leonida map guide, preview details and launch prep.",
+  },
   faq: {
     href: "/faq",
     title: "FAQ",
@@ -71,9 +76,10 @@ const related: Record<Section, Section[]> = {
   trailers: ["releaseDate", "characters", "vehicles"],
   editions: ["platforms", "releaseDate", "faq"],
   news: ["releaseDate", "trailers", "community"],
-  community: ["news", "releaseDate", "faq"],
+  community: ["news", "blog", "releaseDate"],
+  blog: ["setting", "guides", "news"],
   faq: ["guides", "releaseDate", "platforms"],
-  guides: ["releaseDate", "faq", "vehicles"],
+  guides: ["blog", "releaseDate", "faq"],
   releaseDate: ["guides", "platforms", "editions"],
   platforms: ["releaseDate", "guides", "editions"],
 };

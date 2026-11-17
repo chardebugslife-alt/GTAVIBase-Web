@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { absoluteUrl, siteConfig, gameFacts, editorial } from "@/lib/site";
 import type { NewsArticle, Faq, CommunityPost, Trailer } from "@/lib/data";
 import { editions } from "@/lib/data";
+import type { BlogPost } from "@/lib/blog";
+import { blogAuthor } from "@/lib/blog";
 
 /**
  * Build per-page metadata with sensible, SEO-friendly defaults: canonical URL,
@@ -185,6 +187,50 @@ export function communityPostJsonLd(p: CommunityPost): Record<string, unknown> {
       url: l.url,
       publisher: { "@type": "Organization", name: l.publisher },
     })),
+    about: {
+      "@type": "VideoGame",
+      name: gameFacts.title,
+      url: siteConfig.url,
+    },
+  };
+}
+
+/** BlogPosting structured data. Authored by the channel creator (a Person),
+ *  published by the site, citing the sources the post draws on. */
+export function blogPostingJsonLd(p: BlogPost): Record<string, unknown> {
+  const url = absoluteUrl(`/blog/${p.slug}`);
+  const cited = (p.sources ?? []).filter((s) => s.url);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: p.title,
+    description: p.summary,
+    datePublished: p.date,
+    dateModified: p.updated ?? p.date,
+    inLanguage: "en-US",
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    keywords: p.tags.join(", "),
+    author: {
+      "@type": "Person",
+      name: blogAuthor.name,
+      url: blogAuthor.url,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: siteConfig.url,
+      logo: { "@type": "ImageObject", url: absoluteUrl("/icon.svg") },
+    },
+    ...(cited.length
+      ? {
+          citation: cited.map((s) => ({
+            "@type": "CreativeWork",
+            name: s.label,
+            url: s.url,
+          })),
+        }
+      : {}),
     about: {
       "@type": "VideoGame",
       name: gameFacts.title,

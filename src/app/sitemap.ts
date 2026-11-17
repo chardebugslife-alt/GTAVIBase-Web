@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl, mainNav, guideNav } from "@/lib/site";
 import { news, community } from "@/lib/data";
+import { blogPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Hub pages change when content is added, so date them by the newest
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     Math.max(
       ...news.map((a) => new Date(a.updated ?? a.date).getTime()),
       ...community.map((p) => new Date(p.date).getTime()),
+      ...blogPosts.map((p) => new Date(p.updated ?? p.date).getTime()),
     ),
   );
   // Legal/about pages are edited rarely; bump this when they change.
@@ -19,7 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: absoluteUrl(item.href),
     lastModified: latestContent,
     changeFrequency:
-      item.href === "/" || item.href === "/news" || item.href === "/community"
+      item.href === "/" || item.href === "/news" || item.href === "/community" ||
+      item.href === "/blog"
         ? "daily"
         : "weekly",
     priority:
@@ -56,5 +59,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  return [...pages, ...extraPages, ...articles, ...communityPosts];
+  const blog: MetadataRoute.Sitemap = blogPosts.map((p) => ({
+    url: absoluteUrl(`/blog/${p.slug}`),
+    lastModified: new Date(p.updated ?? p.date),
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...pages, ...extraPages, ...articles, ...communityPosts, ...blog];
 }

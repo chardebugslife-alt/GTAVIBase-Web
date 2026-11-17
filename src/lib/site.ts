@@ -68,7 +68,7 @@ export const editorial = {
     },
     {
       title: "No leaks, speculation labelled",
-      text: "We don't publish or summarise leaked material from unreleased builds. Fan theories and speculation live in our clearly-marked Community section, never in the factual News, and we tell you plainly when something is speculation.",
+      text: "We don't publish or summarise leaked material from unreleased builds. Fan theories and speculation live in our clearly-marked Community section and are labelled as guesses in the Blog, never in the factual News, and we tell you plainly when something is speculation.",
     },
     {
       title: "Dated and corrected",
@@ -101,6 +101,7 @@ export const guideNav: NavItem[] = [
   { href: "/release-date", label: "Release Date" },
   { href: "/platforms", label: "Platforms" },
   { href: "/guides", label: "Guides & How-To" },
+  { href: "/blog", label: "Blog" },
 ];
 
 export type SocialLink = {
