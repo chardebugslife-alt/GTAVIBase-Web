@@ -61,8 +61,8 @@ export default function TrailersPage() {
             >
               {shortTitle(latest.title)}
             </a>
-            , released by Rockstar Games on October 15, 2026 &mdash; expected to
-            be the last before the game launches on November 19. Below it are An
+            , released by Rockstar Games on October 15, 2026 &mdash; the
+            last before the game launched on November 19. Below it are An
             Extended Look and the two trailers that started it all.
           </p>
         </header>
@@ -138,7 +138,7 @@ export default function TrailersPage() {
                       alt={`${t.title} — official still`}
                       fill
                       sizes="(max-width: 896px) 100vw, 896px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                     <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                     <span className="absolute bottom-4 left-4 rounded-full bg-white/95 px-4 py-2 text-[13px] font-medium text-foreground">

@@ -108,7 +108,7 @@ export default function CharactersPage() {
                   alt={c.imageAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 768px"
-                  className="object-cover"
+                  className="object-contain"
                 />
                 <figcaption className="absolute bottom-0 right-0 bg-black/60 px-2 py-1 text-[10px] text-muted">
                   {c.imageCredit}
@@ -173,7 +173,7 @@ export default function CharactersPage() {
                     alt={c.imageAlt}
                     fill
                     sizes="(max-width: 640px) 100vw, 400px"
-                    className="object-cover"
+                    className="object-contain"
                   />
                   <figcaption className="absolute bottom-0 right-0 bg-black/60 px-2 py-1 text-[10px] text-muted">
                     &copy; Rockstar Games

@@ -8,15 +8,15 @@ import { absoluteUrl, gameFacts, editorial } from "@/lib/site";
 import { releaseDateFaqs } from "@/lib/data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "GTA 6 Release Date: Nov 19, 2026 + Countdown",
+  title: "GTA 6 Release Date: Out Nov 19, 2026",
   description:
-    "GTA 6 releases Thursday, November 19, 2026 on PS5 and Xbox Series X|S. Live countdown, every delay explained, the pre-order and preload dates, and what is still unconfirmed, such as PC.",
+    "GTA 6 launched Thursday, November 19, 2026 on PS5 and Xbox Series X|S. The full release timeline, how the date moved, what shipped at launch and what is still unconfirmed, such as PC.",
   path: "/release-date",
 });
 
 /** Bump when the timeline changes or the page is re-checked against Rockstar. */
-const lastVerified = "November 7, 2026";
-const lastVerifiedIso = "2026-11-07";
+const lastVerified = "November 23, 2026";
+const lastVerifiedIso = "2026-11-23";
 
 const timeline = [
   {
@@ -32,7 +32,7 @@ const timeline = [
   {
     when: "November 6, 2025",
     what: "Rockstar moves the game to November 19, 2026, its second delay.",
-    status: "Current date",
+    status: "Delivered",
   },
   {
     when: "June 25, 2026",
@@ -52,22 +52,32 @@ const timeline = [
   {
     when: "November 10, 2026",
     what: "Pre-load begins on PS5 (midnight local time) and Xbox Series X|S (12 a.m. GMT); the file is up to 212 GB.",
-    status: "Upcoming",
+    status: "Past",
   },
   {
     when: "November 12, 2026",
-    what: "Code-in-box versions should reach retailers.",
-    status: "Upcoming",
+    what: "Code-in-box versions were due at retailers.",
+    status: "Past",
   },
   {
     when: "November 19, 2026",
-    what: "Grand Theft Auto VI unlocks on PS5 and Xbox Series X|S.",
-    status: "Launch day",
+    what: "Grand Theft Auto VI launches worldwide on PS5 and Xbox Series X|S. Rockstar calls it the last day for the Vintage Vice City Pack and a free month of GTA+ with purchase.",
+    status: "Launched",
   },
   {
     when: "November 20, 2026",
-    what: "Orders placed before this date include the Vintage Vice City Pack.",
-    status: "Deadline",
+    what: "Grand Theft Auto VI: The Album (34 tracks) is out on streaming, vinyl and CD.",
+    status: "Past",
+  },
+  {
+    when: "November 21, 2026",
+    what: "Grand Theft Auto VI: The Festival at Mana Wynwood, Miami.",
+    status: "Past",
+  },
+  {
+    when: "December 11, 2026",
+    what: "Justice's Original Score is due.",
+    status: "Upcoming",
   },
 ];
 
@@ -133,22 +143,33 @@ export default function ReleaseDatePage() {
             <span className="gradient-text">GTA 6 Release Date</span>
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-            Grand Theft Auto VI is out on{" "}
+            Grand Theft Auto VI launched on{" "}
             <strong className="text-foreground">
               Thursday, {gameFacts.releaseDateLabel}
             </strong>{" "}
-            on PlayStation 5 and Xbox Series X|S. Rockstar Games confirmed the
-            date on November 6, 2025, after two delays. There is no PC version
-            announced. This page keeps the full timeline, the pre-order and
-            preload dates, and everything still unconfirmed in one place, last
-            checked {lastVerified}.
+            on PlayStation 5 and Xbox Series X|S, hitting the date Rockstar Games
+            set on November 6, 2025 after two delays. There is still no PC version
+            announced. This page keeps the full timeline, what arrived at launch,
+            and everything still unconfirmed in one place, last checked{" "}
+            {lastVerified}.
           </p>
         </header>
 
         <section aria-labelledby="countdown-heading" className="mt-10">
           <h2 id="countdown-heading" className="font-display text-3xl">
-            GTA 6 countdown
+            Is GTA 6 out yet? Yes
           </h2>
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">
+            Rockstar&rsquo;s{" "}
+            <Link
+              href="/news/gta-6-now-available"
+              className="font-semibold text-pink hover:underline"
+            >
+              launch announcement
+            </Link>{" "}
+            of November 19 confirmed Grand Theft Auto VI is available worldwide.
+            The counter below now reads out now.
+          </p>
           <div className="mt-6">
             <Countdown
               target={`${gameFacts.releaseDate}T00:00:00`}
@@ -220,23 +241,20 @@ export default function ReleaseDatePage() {
 
         <section aria-labelledby="again-heading" className="mt-12 max-w-3xl">
           <h2 id="again-heading" className="font-display text-3xl">
-            Will GTA 6 be delayed again?
+            Did GTA 6 launch on time?
           </h2>
           <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
             <p>
-              Rockstar has given no sign of a third delay, and the business
-              machinery is already running against it. Pre-orders opened on June
-              25, 2026. A bonus is tied to ordering before November 20. Pre-loading
-              opens on November 10, and the Launch Trailer, released on
-              October 15, closes on the release date. Publishers rarely open
-              pre-orders, attach dated bonuses and schedule preloads for a date they
-              intend to abandon.
+              Yes. After the two delays, Grand Theft Auto VI shipped on the
+              November 19, 2026 date Rockstar set a year earlier. Pre-orders ran
+              from June 25, pre-loading opened on November 10 and code-in-box
+              copies reached retailers from November 12, and none of those dates
+              moved. Rockstar&rsquo;s launch post on the Newswire simply says the
+              game is now available worldwide.
             </p>
             <p>
-              None of that is a guarantee. The only way the date changes is if
-              Rockstar says so, and any &ldquo;insider&rdquo; claim of a new slip
-              that does not come from the studio is a rumour. For the fan debate
-              on both sides, see our community piece,{" "}
+              The old debate is settled, but its record is still on the site. For
+              what fans were arguing before launch, see our community piece,{" "}
               <Link
                 href="/community/will-it-delay-again"
                 className="font-semibold text-pink hover:underline"
@@ -280,37 +298,46 @@ export default function ReleaseDatePage() {
 
         <section aria-labelledby="prepare-heading" className="mt-12 max-w-3xl">
           <h2 id="prepare-heading" className="font-display text-3xl">
-            What to do before November 19
+            What to do now GTA 6 is out
           </h2>
           <ol className="mt-4 list-decimal space-y-3 pl-6 text-lg leading-relaxed text-muted">
             <li>
-              <strong className="text-foreground">Pick an edition.</strong> Standard
-              is $79.99 and Ultimate is $99.99 in US digital pricing. Our{" "}
+              <strong className="text-foreground">Claim your extras.</strong>{" "}
+              GTA+ now has bonuses inside the game, including a free car from
+              Chapter 3. See{" "}
+              <Link
+                href="/news/gta-6-gta-plus-member-benefits"
+                className="font-semibold text-pink hover:underline"
+              >
+                what GTA+ members get
+              </Link>
+              .
+            </li>
+            <li>
+              <strong className="text-foreground">Grab the free downloads.</strong>{" "}
+              Rockstar&rsquo;s official site offers a printable cover-art poster
+              and a printable map of Leonida.
+            </li>
+            <li>
+              <strong className="text-foreground">Set up your console.</strong>{" "}
+              The install needs up to 212 GB. Boxed copies are a download code
+              with no disc. Our{" "}
+              <Link href="/guides" className="font-semibold text-pink hover:underline">
+                GTA 6 how-to hub
+              </Link>{" "}
+              covers settings and setup.
+            </li>
+            <li>
+              <strong className="text-foreground">Still choosing an edition?</strong>{" "}
+              Standard was $79.99 and Ultimate $99.99 in US digital pricing. Our{" "}
               <Link href="/editions" className="font-semibold text-pink hover:underline">
                 editions and price guide
               </Link>{" "}
               compares them.
             </li>
             <li>
-              <strong className="text-foreground">Pre-order before November 20</strong>{" "}
-              to get the Vintage Vice City Pack.
-            </li>
-            <li>
-              <strong className="text-foreground">Clear storage.</strong> Rockstar
-              says the pre-load needs up to 212 GB, so free the space now.
-            </li>
-            <li>
-              <strong className="text-foreground">Pre-load from November 10</strong>{" "}
-              so you can play the moment the game unlocks. Boxed copies are a
-              download code with no disc.
-            </li>
-            <li>
-              <strong className="text-foreground">Bookmark the guides.</strong>{" "}
-              Our{" "}
-              <Link href="/guides" className="font-semibold text-pink hover:underline">
-                GTA 6 how-to hub
-              </Link>{" "}
-              gets tested walkthroughs on launch day.
+              <strong className="text-foreground">Mind the spoilers.</strong>{" "}
+              Rockstar asks players not to share story details openly.
             </li>
           </ol>
         </section>
@@ -320,11 +347,10 @@ export default function ReleaseDatePage() {
             What is still unconfirmed
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">
-            We have not seen Rockstar publish a launch-night unlock time or
-            region-by-region times, an install size, a PC version, or details of
-            any online mode. We list those here as unconfirmed rather than
-            repeating figures from rumours, and we update this page the day Rockstar
-            announces any of them.
+            Rockstar has not announced a PC version, a GTA Online mode for
+            Grand Theft Auto VI, or the contents of any title update. We list
+            those as unconfirmed rather than repeating rumours, and we update this
+            page the day Rockstar announces any of them.
           </p>
         </section>
 

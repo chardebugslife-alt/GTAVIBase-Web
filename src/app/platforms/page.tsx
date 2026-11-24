@@ -14,8 +14,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /** Bump when the platform picture changes or the page is re-checked. */
-const lastVerified = "November 15, 2026";
-const lastVerifiedIso = "2026-11-15";
+const lastVerified = "November 23, 2026";
+const lastVerifiedIso = "2026-11-23";
 
 const platforms = [
   {
@@ -273,11 +273,12 @@ export default function PlatformsPage() {
           </h2>
           <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
             <p>
-              Rockstar&rsquo;s November 3 Newswire post says the pre-load file
-              requires up to 212 GB depending on your device. Digital pre-loading
-              opens on Tuesday, November 10, at midnight local time on PS5 and
-              at 12 a.m. GMT on Xbox Series X|S; code-in-box copies should reach
-              retailers from November 12.
+              Rockstar&rsquo;s November 3 Newswire post says the game needs up
+              to 212 GB depending on your device. Digital pre-loading opened on
+              Tuesday, November 10, at midnight local time on PS5 and at 12 a.m.
+              GMT on Xbox Series X|S, and code-in-box copies were due at
+              retailers from November 12. The game itself went live worldwide on
+              November 19.
             </p>
             <p>
               Boxed copies are not discs. Rockstar&rsquo;s pre-order notes say they

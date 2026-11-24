@@ -86,13 +86,20 @@ export function AdBanner({ className = "" }: { className?: string }) {
 }
 
 /** Tall, sticky-friendly unit for the side rail on wide screens. */
-export function AdSidebar({ className = "" }: { className?: string }) {
+export function AdSidebar({
+  className = "",
+  style,
+}: {
+  className?: string;
+  style?: React.CSSProperties;
+}) {
   return (
     <AdUnit
       slot={adsConfig.slots.sidebar}
       format="vertical"
+      responsive={false}
       className={className}
-      style={{ minHeight: 250 }}
+      style={{ minHeight: 250, ...style }}
     />
   );
 }

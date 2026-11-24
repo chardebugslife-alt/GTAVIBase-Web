@@ -50,7 +50,7 @@ export default function NewsPage() {
                     alt={item.imageAlt}
                     fill
                     sizes="(max-width: 640px) 100vw, 224px"
-                    className="object-cover"
+                    className="object-contain"
                   />
                 </div>
                 <article className="p-7">

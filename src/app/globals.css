@@ -200,3 +200,55 @@ p {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Hide hairline seams between map tiles at fractional zoom levels. */
+.leaflet-tile-container img.leaflet-tile {
+  outline: 1px solid transparent;
+  mix-blend-mode: normal;
+}
+
+/* Map marker clusters (zones that merge when zoomed out). */
+.map-cluster-wrap { background: none; border: 0; }
+.map-cluster {
+  box-sizing: border-box;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  border-radius: 9999px;
+  background: #111;
+  color: #fff;
+  font: 700 13px/1 var(--font-sans, system-ui);
+  text-align: center;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Material Symbols (loaded on /map) and map pins for categories without game art. */
+.msr {
+  font-family: "Material Symbols Rounded";
+  display: inline-block;
+  width: 1em;
+  overflow: hidden;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  -webkit-font-feature-settings: "liga";
+  font-feature-settings: "liga";
+  font-variation-settings: "FILL" 1, "wght" 500;
+}
+.map-pin-wrap { background: none; border: 0; }
+.map-pin {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #fff;
+  border-radius: 9999px;
+  color: #fff;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+}
+.map-pin .msr { font-size: 17px; }
+.leaflet-container { font-family: inherit; }
+
+/* Ocean blue behind the map, so any area without tiles blends in (not grey). */
+.leaflet-container { background: #2e90b0; }

@@ -8,6 +8,7 @@
  */
 
 import type { NavItem } from "@/lib/site";
+import { media } from "@/lib/media";
 
 export type Character = {
   slug: string;
@@ -30,7 +31,9 @@ export type Character = {
  * captures, not official art.
  */
 const officialArt = (file: string) =>
-  `https://www.rockstargames.com/VI/_next/static/media/${file}?akim=1&imdensity=1&imwidth=2560`;
+  media(
+    `https://www.rockstargames.com/VI/_next/static/media/${file}?akim=1&imdensity=1&imwidth=2560`,
+  );
 
 /** Where that art (and the bios paraphrased below) comes from. */
 export const PRELOAD_POST_URL =
@@ -345,7 +348,7 @@ export const setting = {
     "GTA VI returns to Vice City, the neon-soaked metropolis inspired by Miami, set within the wider fictional state of Leonida — Rockstar's take on modern-day Florida. It is the largest and most detailed open world the studio has ever built.",
   // Rockstar has not released a full world map; this is official Vice City art.
   image:
-    "https://media-rockstargames-com.akamaized.net/tina-uploads/posts/258aa538o412ok/5690872e70df76d5d63638c12e7eb5b746f83c3a.jpg",
+    media("https://media-rockstargames-com.akamaized.net/tina-uploads/posts/258aa538o412ok/5690872e70df76d5d63638c12e7eb5b746f83c3a.jpg"),
   imageAlt: "Official Grand Theft Auto VI art of Vice City, Leonida",
   imageCredit: "© Rockstar Games",
 };
@@ -391,7 +394,7 @@ export const trailers: Trailer[] = [
     youtubeId: "rz1B4B2yBZY",
     // Launch key art from the Newswire post; it carries the release date.
     thumbnail:
-      "https://media-rockstargames-com.akamaized.net/tina-uploads/posts/517572321a549a/0637b4bb19438399bc5b3e7bbdfe6936f79cdbf3.jpg",
+      media("https://media-rockstargames-com.akamaized.net/tina-uploads/posts/517572321a549a/0637b4bb19438399bc5b3e7bbdfe6936f79cdbf3.jpg"),
   },
   {
     id: "extended-look",
@@ -423,7 +426,7 @@ export const trailers: Trailer[] = [
     music: "“Hot Together” by The Pointer Sisters",
     youtubeId: "VQRLujxTm3c",
     thumbnail:
-      "https://media-rockstargames-com.akamaized.net/tina-uploads/posts/3928aaa9471o3a/87db5089306344e0854cffb1b3bf15e6d71b465b.jpg",
+      media("https://media-rockstargames-com.akamaized.net/tina-uploads/posts/3928aaa9471o3a/87db5089306344e0854cffb1b3bf15e6d71b465b.jpg"),
   },
   {
     id: "trailer-1",
@@ -438,7 +441,7 @@ export const trailers: Trailer[] = [
     music: "“Love Is a Long Road” by Tom Petty",
     youtubeId: "QdBZY2fkU-0",
     thumbnail:
-      "https://media-rockstargames-com.akamaized.net/tina-uploads/posts/8978kok9385a82/1d6307ffa5adedfba5b1805e7c949fa74816d163.jpg",
+      media("https://media-rockstargames-com.akamaized.net/tina-uploads/posts/8978kok9385a82/1d6307ffa5adedfba5b1805e7c949fa74816d163.jpg"),
   },
 ];
 
@@ -530,13 +533,168 @@ const CDN = "https://media-rockstargames-com.akamaized.net/tina-uploads/posts";
 
 export const news: NewsArticle[] = [
   {
+    slug: "gta-6-the-album-now-available",
+    date: "2026-11-20",
+    dateLabel: "November 20, 2026",
+    title: "GTA 6 The Album Is Out: 34 Tracks, Vinyl, CD",
+    summary:
+      "Grand Theft Auto VI: The Album arrived at midnight ET on launch night. Rockstar's official soundtrack album, made with Atlantic Records, has 34 songs, streams everywhere and ships on vinyl and CD. Artists, the Festival tie-in and the December 11 score.",
+    image: media(`${CDN}/k4a8955a93o747/e47c077621ea90ee966fcab7221f8db961e5d60c.jpg`),
+    imageAlt: "Grand Theft Auto VI: The Album Now Available artwork from Rockstar Games",
+    imageCredit: "© Rockstar Games",
+    imageCreditUrl:
+      "https://www.rockstargames.com/newswire/article/k4a8955a93o747/grand-theft-auto-vi-the-album-now-available",
+    keyPoints: [
+      "Grand Theft Auto VI: The Album is available now on all major music streaming services.",
+      "It is the official soundtrack album, created in partnership with Atlantic Records, and contains 34 original songs.",
+      "Physical editions are sold on limited-edition vinyl and on CD at gtavi-thealbum.com and select retailers.",
+      "Rockstar names new tracks from Playboi Carti, Lana Del Rey, Don Toliver, Dua Lipa, JENNIE, JHAYCO, Zara Larsson, Gunna and Burna Boy, among others.",
+      "Several artists from the album played Grand Theft Auto VI: The Festival on Saturday, November 21 at Mana Wynwood in Miami.",
+      "Justice's Original Score is a separate release, due December 11, 2026.",
+    ],
+    body: [
+      "The soundtrack came out the same night as the game. Rockstar Games posted on November 20 that Grand Theft Auto VI: The Album is available everywhere, a day after the launch announcement had said it would land at midnight Eastern. The record is the official soundtrack album, made with Atlantic Records, and it is the main music release tied to the game.",
+      "## What is in it",
+      "The album carries 34 original songs. Rockstar highlights new tracks from Playboi Carti, Lana Del Rey, Don Toliver, Dua Lipa, JENNIE, JHAYCO, Zara Larsson, Gunna and Burna Boy, and says the list goes further than those names. Its own description is that the record captures the electric energy of Vice City and Leonida, which fits how the studio has used music all year: the trailers, the Pre-Load spot and the festival all lean on the same pool of artists.",
+      "Treat the count carefully. Thirty-four is the number for this album. It is not a full list of what you hear in the game, and Rockstar has not said how the album relates to the in-game radio stations beyond pointing fans to the Music section of the official site, which has the full tracklist. We do not match songs to stations on this site because the studio has not.",
+      "## Where to get it",
+      "Streaming is covered: every major service carries it. For physical copies, Rockstar sends buyers to gtavi-thealbum.com and select retailers, where the album is offered as a limited-edition vinyl and on CD. Rockstar did not publish prices or edition details in the post, so check the shop for those.",
+      "## Festival and score",
+      "The album is also the setlist for the live event. Rockstar noted that some of the soundtrack's artists would take the stage at Grand Theft Auto VI: The Festival on Saturday, November 21 at Mana Wynwood in Miami, with the post listing Travis Scott, Cardi B, CA7RIEL & Paco Amoroso, Metro Boomin, Rauw Alejandro, Justice, Kodak Black and Fcukers. Our festival write-up has the full lineup and the ticket and entry rules.",
+      "One more release is still to come. The Original Score, composed by the French duo Justice, is dated for December 11, 2026 and is a separate record from the album. If you want the instrumental side of the game's sound, that is the one to wait for.",
+    ],
+    sources: [
+      {
+        title: "Grand Theft Auto VI: The Album Now Available",
+        publisher: "Rockstar Games Newswire",
+        url: "https://www.rockstargames.com/newswire/article/k4a8955a93o747/grand-theft-auto-vi-the-album-now-available",
+      },
+      {
+        title: "Announcing Grand Theft Auto VI: The Album",
+        publisher: "Rockstar Games Newswire",
+        url: "https://www.rockstargames.com/newswire/article/7599a881942544/announcing-grand-theft-auto-vi-the-album-coming-november-19",
+      },
+      RS_VI,
+    ],
+    related: [
+      { href: "/news/gta-vi-the-festival-miami-november-21", label: "GTA VI The Festival: lineup, tickets and entry rules" },
+      { href: "/community/gta-6-soundtrack-songs-and-album", label: "GTA VI soundtrack guide: songs, score and The Album" },
+      { href: "/release-date", label: "GTA VI is out: launch timeline" },
+    ],
+  },
+  {
+    slug: "gta-6-gta-plus-member-benefits",
+    date: "2026-11-19",
+    dateLabel: "November 19, 2026",
+    title: "GTA+ in GTA 6: Free Elegy, 10% Discounts",
+    summary:
+      "GTA+ now has bonuses inside Grand Theft Auto VI: a free widebody Elegy and garage from Chapter 3, 10% more on vehicle sales, 10% off at Leonida shops and rideshare and scooter perks. What Rockstar lists, and what the free month covers.",
+    image: media(`${CDN}/39akk424a9oo53/e470e29da13848abd31dfd8ea0e95a0eeffd0511.jpg`),
+    imageAlt: "Grand Theft Auto VI launch artwork from Rockstar Games",
+    imageCredit: "© Rockstar Games",
+    imageCreditUrl:
+      "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available",
+    keyPoints: [
+      "GTA+ Members get optional bonuses inside Grand Theft Auto VI, listed on Rockstar's official GTA+ page for the game.",
+      "The exclusive '90 Annis Venturas BLVD Elegy, a widebody sports car, comes with a garage in the Crosstown District and can be claimed from Chapter 3.",
+      "Members get a 10% increase on the sale value of owned vehicles.",
+      "Members get 10% off at select Leonida businesses, including weapons and clothes shops, hairdressers, tattooists and vehicle mod shops.",
+      "Transit perks include Scooter Bros Premium vehicle care, premium membership on the RydeMe rideshare app, free scooter and bike rentals and Leonida metro benefits.",
+      "A free month of GTA+ was bundled with pre-orders and purchases made through launch day, November 19.",
+    ],
+    body: [
+      "GTA+ used to be a Grand Theft Auto Online subscription. With launch it reaches into the single-player game too. Rockstar's launch announcement on November 19 said the free month of GTA+ included with purchase \"now contains\" bonuses for Grand Theft Auto VI, and the official GTA+ page for the game lists exactly what they are.",
+      "## The headline perk",
+      "The marquee reward is a car: the '90 Annis Venturas BLVD Elegy, a high-performance widebody sports car, plus a garage in the Crosstown District to keep it in. Members can claim it from Chapter 3, so it is not available on day one of the story. Rockstar does not give stats or a price for it, so we cannot say how it compares with cars you can buy.",
+      "## Money, shopping and getting around",
+      "The rest is quality of life. Owned vehicles sell for 10% more when a member sells them, and select businesses across Leonida take 10% off, a list Rockstar describes as including weapons and clothes shops, hairdressers, tattooists, vehicle mod shops and more. The words \"select\" and \"more\" matter here: the studio has not published a full list of discounted stores, so we will not name individual shops.",
+      "Transit gets its own group of benefits for players who would rather not drive. Rockstar lists upgrades from Scooter Bros Premium vehicle care, premium membership on the in-game RydeMe rideshare app, free scooter and bike rentals and Leonida metro benefits. All of it is optional, and Rockstar frames the whole set as bonuses rather than required content.",
+      "## The free month",
+      "Pre-orders came with a free month of GTA+ and so did purchases up to launch day. The announcement called November 19 \"the last day\" to get that offer together with the Vintage Vice City Pack, so the bundle is no longer offered with new orders as we write this. If you did claim the month, the perks above apply while the membership is active. Console GTA+ members also keep the existing benefits: the Games Library and perks in GTA Online.",
+      "## Should you care?",
+      "If you are already a member, there is nothing to do except claim the car at Chapter 3. If you are not, the maths is a personal call. These bonuses save in-game money and time, and Rockstar has not described any story content locked behind the subscription. Check the price and terms in your console store before you sign up, since that detail sits outside the Newswire posts we draw on.",
+    ],
+    sources: [
+      {
+        title: "Grand Theft Auto VI: GTA+",
+        publisher: "Rockstar Games",
+        url: "https://www.rockstargames.com/VI/gta-plus",
+      },
+      {
+        title: "Grand Theft Auto VI Now Available",
+        publisher: "Rockstar Games Newswire",
+        url: "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available",
+      },
+      RS_VI,
+    ],
+    related: [
+      { href: "/editions", label: "GTA VI editions, price and what is in each" },
+      { href: "/release-date", label: "GTA VI is out: launch timeline" },
+      { href: "/guides", label: "GTA 6 guides: pre-load, settings and more" },
+    ],
+  },
+  {
+    slug: "gta-6-now-available",
+    date: "2026-11-19",
+    dateLabel: "November 19, 2026",
+    title: "GTA 6 Is Out Now on PS5 and Xbox Series X|S",
+    summary:
+      "Rockstar confirmed on November 19 that Grand Theft Auto VI is available worldwide on PlayStation 5 and Xbox Series X|S. What the launch announcement says, what ships with it and what is still to come.",
+    image: media(`${CDN}/39akk424a9oo53/e470e29da13848abd31dfd8ea0e95a0eeffd0511.jpg`),
+    imageAlt: "Grand Theft Auto VI Now Available artwork from Rockstar Games",
+    imageCredit: "© Rockstar Games",
+    imageCreditUrl:
+      "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available",
+    keyPoints: [
+      "Grand Theft Auto VI is available worldwide on PlayStation 5 and Xbox Series X|S as of November 19, 2026.",
+      "November 19 was the last day to get the Vintage Vice City Pack and a free month of GTA+ with purchase.",
+      "GTA+ now includes bonuses for Grand Theft Auto VI for Members.",
+      "The official site offers a printable cover-art poster and a map of Leonida; a double-sided physical poster is promised at the Rockstar Store shortly after launch.",
+      "IGN's official guide went live at launch with walkthroughs of the first two chapters and an interactive map.",
+      "Grand Theft Auto VI: The Album arrived at midnight ET; the Original Score by Justice follows on December 11.",
+      "Rockstar asks players not to spoil the story openly.",
+    ],
+    body: [
+      "It is out. Rockstar Games announced on the Newswire on November 19, 2026 that Grand Theft Auto VI is now available worldwide for PlayStation 5 and Xbox Series X|S, ending a wait that started with the first trailer in December 2023 and survived two delays. Rockstar's post is short and celebratory, so this page collects what it actually says.",
+      "## The story in one line",
+      "The announcement restates the premise. Jason and Lucia have always known the deck is stacked against them, but when an easy score goes wrong they land on the darkest side of the sunniest place in America, in the middle of a criminal conspiracy that stretches across the state of Leonida. They have to rely on each other more than ever to get out alive. That matches the setup in the Launch Trailer, and it adds no new plot beyond what Rockstar has shown.",
+      "## What the post tells you to do",
+      "Three practical items stand out. First, the offers expired: launch day was the last chance to get the Vintage Vice City Pack and a free month of GTA+ with a purchase, and GTA+ now carries bonuses for the new game. We cover those in our GTA+ breakdown. Second, the official site has free extras: a printable cover-art poster and a printable map of Leonida, with a double-sided physical poster due at the Rockstar Store shortly after launch. Third, a partner resource exists: Rockstar points to IGN's official Grand Theft Auto VI guide, which launched with walkthroughs of the first two chapters and an interactive map of Leonida.",
+      "## Music and what comes next",
+      "The soundtrack landed at midnight ET the same night. Grand Theft Auto VI: The Album has 34 original tracks and is on streaming services, vinyl and CD. The Original Score by Justice is still dated for December 11. The Festival in Miami followed on November 21, two days after launch.",
+      "## A request about spoilers",
+      "Rockstar closes with a plea: please be careful about openly sharing spoilers so everyone can play Jason and Lucia's story fresh. We take that seriously here. This site covers what Rockstar has announced and shown, and we will mark any story detail clearly before discussing it.",
+      "## What we are watching now",
+      "With the game live, the open questions are the ones the studio has not answered: whether a PC version is coming, what GTA Online looks like for this game, and what the first title updates change. Rockstar has announced none of these, so we will add them to our pages only when it does. Our release-date page keeps the full timeline from the first announcement to launch.",
+    ],
+    sources: [
+      {
+        title: "Grand Theft Auto VI Now Available",
+        publisher: "Rockstar Games Newswire",
+        url: "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available",
+      },
+      {
+        title: "Grand Theft Auto VI: The Album Now Available",
+        publisher: "Rockstar Games Newswire",
+        url: "https://www.rockstargames.com/newswire/article/k4a8955a93o747/grand-theft-auto-vi-the-album-now-available",
+      },
+      RS_VI,
+    ],
+    related: [
+      { href: "/release-date", label: "GTA VI is out: launch timeline" },
+      { href: "/news/gta-6-gta-plus-member-benefits", label: "GTA+ in GTA 6: what members get" },
+      { href: "/platforms", label: "GTA 6 platforms: PS5, Xbox, PC and cloud" },
+      { href: "/guides", label: "GTA 6 guides: pre-load, settings and more" },
+    ],
+  },
+  {
     slug: "gta-6-30fps-ps5-pro-pre-load-now-live",
     date: "2026-11-10",
     dateLabel: "November 10, 2026",
     title: "GTA 6 Targets 30fps: PS5 Pro, Cloud, Pre-Load",
     summary:
       "Rockstar's November 10 pre-load post finally confirms the technical picture: GTA VI targets 30 frames per second on both consoles, PS5 Pro adds PSSR and exclusive ray-traced shadows, and Xbox Cloud Gaming brings it to Xbox One.",
-    image: `${CDN}/89834o94713o21/94f09130d07de4a50e3ab971e2b7d8c253b7c706.jpg`,
+    image: media(`${CDN}/89834o94713o21/94f09130d07de4a50e3ab971e2b7d8c253b7c706.jpg`),
     imageAlt: "Grand Theft Auto VI Pre-Load Now artwork from Rockstar Games",
     imageCredit: "© Rockstar Games",
     imageCreditUrl:
@@ -601,13 +759,13 @@ export const news: NewsArticle[] = [
     title: "GTA 6 Festival in Miami: Lineup and Tickets",
     summary:
       "Rockstar and PlayStation are celebrating launch with Grand Theft Auto VI: The Festival on November 21 at Mana Wynwood in Miami, with Travis Scott, Cardi B, Justice and more across two stages. Lineup, ticket lottery and entry rules.",
-    image: `${CDN}/o39o87a435a25a/f14b9244ed05b99e611d0376ad7e0ec3b4f84aab.jpg`,
+    image: media(`${CDN}/o39o87a435a25a/f14b9244ed05b99e611d0376ad7e0ec3b4f84aab.jpg`),
     imageAlt: "Grand Theft Auto VI: The Festival announcement art from Rockstar Games",
     imageCredit: "© Rockstar Games",
     imageCreditUrl:
       "https://www.rockstargames.com/newswire/article/o39o87a435a25a/grand-theft-auto-vi-the-festival",
     keyPoints: [
-      "Grand Theft Auto VI: The Festival takes place on Saturday, November 21, 2026 at Mana Wynwood, 318 NW 23rd St, Miami, two days after the game launches.",
+      "Grand Theft Auto VI: The Festival was held on Saturday, November 21, 2026 at Mana Wynwood, 318 NW 23rd St, Miami, two days after the game launched. Rockstar has not published a recap, so this page keeps its pre-event details.",
       "Rockstar presents it in partnership with PlayStation; it is produced by the creators of Miami's III Points festival and runs on two stages.",
       "The lineup: Cactus Jack presents Travis Scott, Don Toliver, Kodak Black and Sofaygo; Cardi B; Ca7riel & Paco Amoroso; Justice (DJ set); Metro Boomin; Nick León B2B DJ Python; Prospa B2B Skream; Rauw & Friends; Suero; Tainy; The Dare B2B Fcukers (DJ set).",
       "Tickets were sold through DICE via a pre-sale lottery that closed November 10 at 4 p.m. ET; winners could buy on November 11. A waitlist is now open.",
@@ -651,7 +809,7 @@ export const news: NewsArticle[] = [
       { href: "/community/gta-6-soundtrack-songs-and-album", label: "GTA VI soundtrack guide: songs, score and The Album" },
       { href: "/community/gta-6-radio-stations-and-podcasts", label: "GTA VI radio stations and podcasts" },
       { href: "/news/gta-6-30fps-ps5-pro-pre-load-now-live", label: "GTA 6 targets 30fps: PS5 Pro, cloud and pre-load" },
-      { href: "/setting", label: "GTA 6 map: Vice City and the State of Leonida" },
+      { href: "/map", label: "GTA 6 map: Vice City and the State of Leonida" },
     ],
   },
   {
@@ -661,7 +819,7 @@ export const news: NewsArticle[] = [
     title: "GTA 6 Pre-Load Starts Nov 10, Free Map Nov 19",
     summary:
       "Rockstar's final stretch before November 19: pre-load opens November 10 and needs up to 212 GB, a free printable Leonida map and poster arrive on launch day, new Vice City screenshots are live, and Justice's score album lands December 11.",
-    image: `${CDN}/k4ak9okk485712/81e58e08369adca0d68a17dac9b12c3a63848fc3.jpg`,
+    image: media(`${CDN}/k4ak9okk485712/81e58e08369adca0d68a17dac9b12c3a63848fc3.jpg`),
     imageAlt: "Grand Theft Auto VI pre-load announcement art from Rockstar Games: Pre-Load Begins November 10",
     imageCredit: "© Rockstar Games",
     imageCreditUrl:
@@ -695,7 +853,7 @@ export const news: NewsArticle[] = [
     figures: [
       {
         afterParagraph: 7,
-        src: `${CDN}/39ak81277255o9/72074994d6364ad0de8872aa971fc47653f644ab.jpg`,
+        src: media(`${CDN}/39ak81277255o9/72074994d6364ad0de8872aa971fc47653f644ab.jpg`),
         alt: "Grand Theft Auto VI Launch Gallery artwork from the official Rockstar Games site",
         caption:
           "Rockstar's art for the Launch Gallery, which it opened on November 5, 2026 with new screenshots of Vice City and beyond.",
@@ -724,7 +882,7 @@ export const news: NewsArticle[] = [
     ],
     related: [
       { href: "/release-date", label: "GTA VI release date: November 19, 2026, explained" },
-      { href: "/setting", label: "GTA 6 map: Vice City and the State of Leonida" },
+      { href: "/map", label: "GTA 6 map: Vice City and the State of Leonida" },
       { href: "/platforms", label: "GTA VI platforms, file size and preload" },
       { href: "/community/gta-6-preload-and-physical-copies", label: "GTA VI preload guide: November 10, 212 GB, download codes" },
       { href: "/community/gta-6-soundtrack-songs-and-album", label: "GTA VI soundtrack guide: songs, score and The Album" },
@@ -737,7 +895,7 @@ export const news: NewsArticle[] = [
     title: "The Grand Theft Auto VI Collection: Every Item in Rockstar's Official Merch Drop",
     summary:
       "On October 8, 2026, Rockstar opened the official Grand Theft Auto VI Collection at the Rockstar Store: tees, caps, totes, a Vice City Zippo lighter and more. What is in it, what it costs, and what Rockstar says is still to come.",
-    image: `${CDN}/759875393o5253/999a13ef806098304feeee0531ad81e817c3030b.jpg`,
+    image: media(`${CDN}/759875393o5253/999a13ef806098304feeee0531ad81e817c3030b.jpg`),
     imageAlt:
       "A flat lay of Grand Theft Auto VI merchandise: shirts, caps, tote bags and stickers with GTA VI logos and artwork",
     imageCredit: "© Rockstar Games",
@@ -917,7 +1075,7 @@ export const news: NewsArticle[] = [
     title: "GTA VI: An Extended Look — What Rockstar's 27-Minute Netflix Premiere Showed",
     summary:
       "Rockstar's 27-minute Grand Theft Auto VI: An Extended Look premiered on Netflix on August 27, 2026 and drew 31.1 million views in four days. What it showed, where to watch it now, and what it does and doesn't change before the November 19 launch.",
-    image: `${CDN}/9k2kaa1o3297k9/4faf2f8d60cd657f09eb55707b31cc44008bfa4c.jpg`,
+    image: media(`${CDN}/9k2kaa1o3297k9/4faf2f8d60cd657f09eb55707b31cc44008bfa4c.jpg`),
     imageAlt:
       "Grand Theft Auto VI: An Extended Look key art from Rockstar Games",
     imageCredit: "© Rockstar Games",
@@ -948,7 +1106,7 @@ export const news: NewsArticle[] = [
     figures: [
       {
         afterParagraph: 4,
-        src: `${CDN}/3928aaa9471o3a/87db5089306344e0854cffb1b3bf15e6d71b465b.jpg`,
+        src: media(`${CDN}/3928aaa9471o3a/87db5089306344e0854cffb1b3bf15e6d71b465b.jpg`),
         alt: "Lucia and Jason in a still from Grand Theft Auto VI Trailer 2",
         caption:
           "Trailer 2, from May 2025, was purely cinematic, as was the reveal before it. An Extended Look is the first official footage to show the game being played.",
@@ -958,7 +1116,7 @@ export const news: NewsArticle[] = [
       },
       {
         afterParagraph: 12,
-        src: `${CDN}/ak3ak31a49a221/c8c033070a0bfb2e3ec6ae7ff047ebe8ec551326.jpg`,
+        src: media(`${CDN}/ak3ak31a49a221/c8c033070a0bfb2e3ec6ae7ff047ebe8ec551326.jpg`),
         alt: "Grand Theft Auto VI key art",
         caption:
           "The premiere landed roughly twelve weeks before the November 19, 2026 launch, which still stands.",
@@ -1025,7 +1183,7 @@ export const news: NewsArticle[] = [
     title: "GTA 6 Trailers Explained: What Every Official Trailer Revealed",
     summary:
       "Rockstar has released four official Grand Theft Auto VI videos: the December 2023 reveal, the May 2025 Trailer 2, the 27-minute An Extended Look from August 2026 and the Launch Trailer from October 2026. Here's what each one showed, what they establish together, and what Rockstar is still holding back.",
-    image: `${CDN}/3928aaa9471o3a/87db5089306344e0854cffb1b3bf15e6d71b465b.jpg`,
+    image: media(`${CDN}/3928aaa9471o3a/87db5089306344e0854cffb1b3bf15e6d71b465b.jpg`),
     imageAlt: "Grand Theft Auto VI Trailer 2 still",
     imageCredit: "© Rockstar Games",
     imageCreditUrl:
@@ -1058,7 +1216,7 @@ export const news: NewsArticle[] = [
     figures: [
       {
         afterParagraph: 11,
-        src: `${CDN}/517572321a549a/0637b4bb19438399bc5b3e7bbdfe6936f79cdbf3.jpg`,
+        src: media(`${CDN}/517572321a549a/0637b4bb19438399bc5b3e7bbdfe6936f79cdbf3.jpg`),
         alt: "Grand Theft Auto VI launch key art of Jason and Lucia with the November 19, 2026 release date",
         caption:
           "Rockstar released the Launch Trailer on October 15, 2026, alongside new key art carrying the November 19 release date.",
@@ -1189,7 +1347,7 @@ export const editions: Edition[] = [
       "Vintage Vice City Pack — the pre-order bonus, for orders placed before November 20, 2026.",
     ],
     image:
-      "https://images.ctfassets.net/h1rqp7q66d54/2bQ11ydObxmD2CvRyUlII6/e6e94f08f74e6a439e8937421653245e/GTAVI_PreOrderWebstore_CompareEditionsThumbnail_Standard_1280x720_R01.jpg",
+      media("https://images.ctfassets.net/h1rqp7q66d54/2bQ11ydObxmD2CvRyUlII6/e6e94f08f74e6a439e8937421653245e/GTAVI_PreOrderWebstore_CompareEditionsThumbnail_Standard_1280x720_R01.jpg"),
     imageAlt: "Grand Theft Auto VI Standard Edition artwork on the Rockstar Store",
     imageCredit: "© Rockstar Games",
   },
@@ -1210,7 +1368,7 @@ export const editions: Edition[] = [
       "One month of GTA+ membership included with digital purchases.",
     ],
     image:
-      "https://images.ctfassets.net/h1rqp7q66d54/6BWQSfnOYTcVVsRj8ay2ML/8e51ba006c8d309d0c6a1b582c44b041/UltimateEdition_07_en_us_R04_Deliv.jpg",
+      media("https://images.ctfassets.net/h1rqp7q66d54/6BWQSfnOYTcVVsRj8ay2ML/8e51ba006c8d309d0c6a1b582c44b041/UltimateEdition_07_en_us_R04_Deliv.jpg"),
     imageAlt: "Grand Theft Auto VI Ultimate Edition artwork on the Rockstar Store",
     imageCredit: "© Rockstar Games",
   },
@@ -1343,9 +1501,19 @@ export const characterFaqs: Faq[] = [
 /** Questions about the release date; shown on /release-date. */
 export const releaseDateFaqs: Faq[] = [
   {
+    question: "Is GTA 6 out yet?",
+    answer:
+      "Yes. Rockstar Games announced on November 19, 2026 that Grand Theft Auto VI is available worldwide for PlayStation 5 and Xbox Series X|S. Grand Theft Auto VI: The Album followed on November 20, and the Original Score by Justice is due December 11.",
+  },
+  {
+    question: "What do GTA+ members get in GTA 6?",
+    answer:
+      "Rockstar lists a free '90 Annis Venturas BLVD Elegy with a Crosstown District garage (claimable from Chapter 3), 10% more when selling owned vehicles, 10% off at select Leonida businesses, and RydeMe, Scooter Bros and metro transit perks.",
+  },
+  {
     question: "When is the GTA 6 release date?",
     answer:
-      "Grand Theft Auto VI releases on Thursday, November 19, 2026 on PlayStation 5 and Xbox Series X|S. Rockstar Games confirmed the date on November 6, 2025.",
+      "Grand Theft Auto VI released on Thursday, November 19, 2026 on PlayStation 5 and Xbox Series X|S, and is available now. Rockstar Games set the date on November 6, 2025.",
   },
   {
     question: "Has GTA 6 been delayed?",
@@ -1353,19 +1521,19 @@ export const releaseDateFaqs: Faq[] = [
       "Yes, twice. Rockstar first gave only a 2025 window at the December 2023 reveal, set May 26, 2026 in May 2025, and then moved the game again on November 6, 2025 to November 19, 2026. Rockstar has announced no delay since.",
   },
   {
-    question: "Will GTA 6 be delayed again?",
+    question: "Did GTA 6 launch on time?",
     answer:
-      "Rockstar has given no sign of a third delay. Pre-orders have been open since June 25, 2026, a preload opens on November 10, and the Launch Trailer ends on the November 19 date. Any claim of a new delay that does not come from Rockstar is a rumour.",
+      "Yes. After two delays, the game launched on the November 19, 2026 date Rockstar set in November 2025, and Rockstar's November 19 Newswire post confirms it is available worldwide.",
   },
   {
     question: "When is the GTA 6 pre-order and preload?",
     answer:
-      "Pre-orders opened on June 25, 2026, and orders placed before November 20, 2026 include the Vintage Vice City Pack. Digital pre-orders can preload from November 10 (midnight local time on PS5, 12 a.m. GMT on Xbox), nine days before the game unlocks on November 19. The download is up to 212 GB. Boxed copies reach retailers from November 12.",
+      "Pre-orders opened on June 25, 2026, and pre-loading began on November 10 for digital pre-orders (midnight local time on PS5, 12 a.m. GMT on Xbox), nine days before launch. Rockstar called November 19 the last day to get the Vintage Vice City Pack and a free month of GTA+ with purchase. The download is up to 212 GB, and boxed copies are a download code with no disc.",
   },
   {
-    question: "What time does GTA 6 unlock?",
+    question: "What time did GTA 6 unlock?",
     answer:
-      "We have not seen Rockstar publish a launch-night unlock time. The date is November 19, 2026; check your PlayStation Store or Xbox store listing as launch approaches, and we will post the time here once Rockstar confirms it.",
+      "Rockstar announced the launch on the Newswire on November 19, 2026 and did not publish region-by-region unlock times in that post. The game is available worldwide now.",
   },
   {
     question: "What is the GTA 6 release date on PC?",
@@ -1409,7 +1577,7 @@ export const platformFaqs: Faq[] = [
   {
     question: "How big is the GTA 6 download?",
     answer:
-      "Rockstar says the pre-load file requires up to 212 GB, depending on your device. Pre-loading starts November 10 on PS5 and Xbox Series X|S.",
+      "Rockstar says the pre-load file requires up to 212 GB, depending on your device. Pre-loading began November 10 on PS5 and Xbox Series X|S.",
   },
   {
     question: "Will GTA 6 run at 60fps or 4K?",
@@ -1428,12 +1596,12 @@ export const platformFaqs: Faq[] = [
   },
 ];
 
-/** Questions about the map; shown on /setting. */
+/** Questions about the map; shown on /map. */
 export const settingFaqs: Faq[] = [
   {
     question: "Is there an official GTA 6 map?",
     answer:
-      "Rockstar will release an official printable map of Leonida on November 19, 2026, as a free download on the official Grand Theft Auto VI site. Until then it has not published a full world map: it has toured six locations on its official site, and maps you see online are fan reconstructions from trailer footage.",
+      "Rockstar's launch announcement says the official Grand Theft Auto VI site offers a printable map of Leonida as a free download, with a double-sided physical poster due at the Rockstar Store shortly after launch. Before launch it had not published a full world map: it has toured six locations on its official site, and maps you see online are fan reconstructions from trailer footage.",
   },
   {
     question: "Can I download a free GTA 6 map?",
@@ -1471,12 +1639,12 @@ export const faqs: Faq[] = [
   {
     question: "When is GTA VI coming out?",
     answer:
-      "Grand Theft Auto VI is scheduled to release on November 19, 2026. Rockstar Games delayed the game to this date on November 6, 2025, having previously targeted May 26, 2026.",
+      "Grand Theft Auto VI released on November 19, 2026 and is available now. Rockstar Games had delayed the game to this date on November 6, 2025, having previously targeted May 26, 2026.",
   },
   {
     question: "What platforms is GTA VI on?",
     answer:
-      "GTA VI launches on PlayStation 5 and Xbox Series X|S. Rockstar has not announced a PC version at launch; historically a PC release follows the console version.",
+      "GTA VI launched on PlayStation 5 and Xbox Series X|S. Rockstar has not announced a PC version; historically a PC release follows the console version.",
   },
   {
     question: "Where does GTA VI take place?",
@@ -1575,7 +1743,7 @@ export const editionFaqs: Faq[] = [
     question:
       "When did GTA VI pre-orders open and what is the pre-order bonus?",
     answer:
-      "GTA VI pre-orders opened on June 25, 2026. Every pre-order placed before November 20, 2026 includes the Vintage Vice City Pack. The game releases November 19, 2026 on PlayStation 5 and Xbox Series X|S.",
+      "GTA VI pre-orders opened on June 25, 2026. Pre-orders placed through launch day included the Vintage Vice City Pack, and Rockstar called November 19 the last day to get it. The game launched November 19, 2026 on PlayStation 5 and Xbox Series X|S.",
   },
 ];
 
@@ -1739,7 +1907,7 @@ export const community: CommunityPost[] = [
       HUB_REDDIT,
     ],
     related: [
-      { href: "/setting", label: "GTA VI setting: Vice City & Leonida" },
+      { href: "/map", label: "GTA VI setting: Vice City & Leonida" },
     ],
   },
   {
@@ -2397,7 +2565,7 @@ export const community: CommunityPost[] = [
       },
     ],
     related: [
-      { href: "/setting", label: "GTA VI setting: Vice City & Leonida" },
+      { href: "/map", label: "GTA VI setting: Vice City & Leonida" },
       { href: "/release-date", label: "GTA VI release date: the confirmed facts" },
     ],
   },
@@ -2504,7 +2672,9 @@ export const community: CommunityPost[] = [
 
 /** Red Bull hosts its GTA VI stills on a Cloudinary-style path we can size. */
 const redBullStill = (path: string) =>
-  `https://img.redbull.com/images/c_crop,x_0,y_0,h_2160,w_3840/c_fill,w_1600,h_900/q_auto,f_auto/redbullcom/2026/8/17/${path}`;
+  media(
+    `https://img.redbull.com/images/c_crop,x_0,y_0,h_2160,w_3840/c_fill,w_1600,h_900/q_auto,f_auto/redbullcom/2026/8/17/${path}`,
+  );
 
 export const vehicleRoundupSource = {
   publisher: "Red Bull",

@@ -44,7 +44,7 @@ export function HeroTrailer({
         fill
         preload
         sizes="(max-width: 768px) 100vw, 1152px"
-        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        className="object-contain transition-transform duration-500 group-hover:scale-[1.03]"
       />
       {/* Darkening + play affordance. */}
       <span className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />

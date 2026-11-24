@@ -108,7 +108,7 @@ export default async function NewsArticlePage({
             fill
             priority
             sizes="(max-width: 768px) 100vw, 768px"
-            className="object-cover"
+            className="object-contain"
           />
           <figcaption className="absolute bottom-0 right-0 bg-black/60 px-2 py-1 text-[10px] text-muted">
             <a
@@ -197,7 +197,7 @@ export default async function NewsArticlePage({
                         alt={figure.alt}
                         fill
                         sizes="(max-width: 768px) 100vw, 768px"
-                        className="object-cover"
+                        className="object-contain"
                       />
                     </div>
                     <figcaption className="mt-3 text-sm leading-relaxed text-faint">

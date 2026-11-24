@@ -32,8 +32,8 @@ const topics = [
     blurb: "Meet Lucia and Jason, the dual leads at the heart of the story.",
   },
   {
-    href: "/setting",
-    title: "Map & Setting",
+    href: "/map",
+    title: "Map",
     blurb:
       "Explore Vice City and the state of Leonida — the biggest GTA world yet.",
   },
@@ -51,12 +51,12 @@ const topics = [
     href: "/editions",
     title: "Editions & Price",
     blurb:
-      "Compare the Standard and Ultimate editions, pricing and pre-order bonuses.",
+      "Compare the Standard and Ultimate editions, pricing and what each includes.",
   },
   {
     href: "/release-date",
     title: "Release Date",
-    blurb: "November 19, 2026: countdown, every delay, pre-order and preload dates.",
+    blurb: "Out November 19, 2026: the full launch timeline and every delay explained.",
   },
   {
     href: "/platforms",
@@ -143,7 +143,7 @@ export default function Home() {
           <p className="serif mt-7 max-w-[620px] text-[21px] leading-[1.6] text-secondary">
             Release date, characters, the map of Leonida, trailers and a
             constantly updated FAQ — all the confirmed facts about Rockstar
-            Games&rsquo; next Grand Theft Auto, in one clean place.
+            Games&rsquo; new Grand Theft Auto, now out, in one clean place.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-3.5 gap-y-2 text-[13px] leading-tight text-muted">
             <span>{editorial.author}</span>
@@ -168,10 +168,10 @@ export default function Home() {
         <section aria-labelledby="countdown-heading" className="mt-18">
           <div className="rule-top flex flex-wrap items-baseline justify-between gap-6">
             <h2 id="countdown-heading" className="eyebrow">
-              Countdown to launch
+              Launch status
             </h2>
             <p className="text-[13px] leading-none text-muted">
-              {gameFacts.releaseDateLabel} · PS5 &amp; Xbox Series X|S
+              Out now · PS5 &amp; Xbox Series X|S
             </p>
           </div>
           <div className="mt-6">
@@ -217,7 +217,7 @@ export default function Home() {
           <p className="serif mt-5.5 text-xl leading-[1.68] text-body">
             For the first time the series follows two playable protagonists,
             Lucia and Jason, in a story Rockstar describes as a modern
-            Bonnie-and-Clyde tale. GTA VI launches on PlayStation 5 and Xbox
+            Bonnie-and-Clyde tale. GTA VI launched on PlayStation 5 and Xbox
             Series X|S on {gameFacts.releaseDateLabel}.
           </p>
         </section>
@@ -273,7 +273,7 @@ export default function Home() {
                     alt={c.imageAlt}
                     fill
                     sizes="(max-width: 900px) 100vw, 528px"
-                    className="object-cover"
+                    className="object-contain"
                   />
                 </div>
                 <p className="eyebrow-sm mt-5 text-muted">{c.role}</p>
@@ -404,7 +404,7 @@ export default function Home() {
               alt={`${trailers[1].title} — official still`}
               fill
               sizes="(max-width: 900px) 100vw, 528px"
-              className="object-cover"
+              className="object-contain"
             />
           </div>
         </section>

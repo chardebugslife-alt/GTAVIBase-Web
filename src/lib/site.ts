@@ -86,7 +86,7 @@ export type NavItem = { href: string; label: string };
 export const mainNav: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/characters", label: "Characters" },
-  { href: "/setting", label: "Map & Setting" },
+  { href: "/map", label: "Map" },
   { href: "/vehicles", label: "Vehicles" },
   { href: "/trailers", label: "Trailers" },
   { href: "/editions", label: "Editions & Price" },
@@ -101,6 +101,8 @@ export const guideNav: NavItem[] = [
   { href: "/release-date", label: "Release Date" },
   { href: "/platforms", label: "Platforms" },
   { href: "/guides", label: "Guides & How-To" },
+  { href: "/missions", label: "Missions" },
+  { href: "/easter-eggs", label: "Easter Eggs" },
   { href: "/blog", label: "Blog" },
 ];
 

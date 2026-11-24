@@ -82,7 +82,7 @@ export default function EditionsPage() {
             </div>
             <div className="border border-line bg-surface p-5">
               <dt className="text-xs uppercase tracking-wider text-teal">
-                Pre-load begins
+                Pre-load began
               </dt>
               <dd className="mt-1 text-lg text-foreground">
                 {editionsInfo.preloadLabel}
@@ -98,9 +98,10 @@ export default function EditionsPage() {
             </div>
           </dl>
           <p className="mt-4 border border-line bg-accent-wash p-5 text-sm leading-relaxed text-muted">
-            <strong className="text-foreground">Pre-order bonus:</strong> every
-            pre-order includes the {editionsInfo.preOrderBonus}, for orders
-            placed before {editionsInfo.preOrderBonusDeadline}.
+            <strong className="text-foreground">Pre-order bonus:</strong> the{" "}
+            {editionsInfo.preOrderBonus} was included with orders placed through
+            launch day, and Rockstar called November 19 the last day to get it
+            with a free month of GTA+.
           </p>
           <p className="mt-3 text-sm text-muted">{editionsInfo.currencyNote}</p>
         </section>
@@ -135,7 +136,7 @@ export default function EditionsPage() {
                     alt={e.imageAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, 400px"
-                    className="object-cover"
+                    className="object-contain"
                   />
                   <figcaption className="absolute bottom-0 right-0 bg-black/60 px-2 py-1 text-[10px] text-muted">
                     {e.imageCredit}

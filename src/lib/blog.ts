@@ -105,7 +105,7 @@ export const blogPosts: BlogPost[] = [
     ],
     body: [
       { type: "p", text: "When GTA 6 launches, you'll wake up in a little stilt house down in the Leonida Keys, open your map, and find almost nothing on it. That isn't a bug. In GTA 6, the map only fills in the places you've actually been, and this map is roughly twice the size of GTA 5's." },
-      { type: "p", text: "So here's a tour before you get dropped in. It's built from every trailer, every official screenshot and every interview Rockstar has given, plus the State of Leonida community fan map. When something comes from the fan map, or it's my own guess, I say so. For the official region descriptions on their own, see our [Map & Setting page](/setting)." },
+      { type: "p", text: "So here's a tour before you get dropped in. It's built from every trailer, every official screenshot and every interview Rockstar has given, plus the State of Leonida community fan map. When something comes from the fan map, or it's my own guess, I say so. For the official region descriptions on their own, see our [Map page](/map)." },
 
       { type: "h2", text: "The shape of Leonida" },
       { type: "p", text: "Leonida is Rockstar's version of Florida, split into six regions:" },
@@ -206,7 +206,7 @@ export const blogPosts: BlogPost[] = [
       { label: "State of Leonida community fan map", url: "https://map.stateofleonida.net" },
     ],
     related: [
-      { href: "/setting", label: "Map & Setting: the official region guide" },
+      { href: "/map", label: "Map: Vice City and the state of Leonida" },
       { href: "/guides", label: "Guides & How-To" },
       { href: "/characters", label: "Lucia, Jason and the supporting cast" },
     ],
@@ -338,7 +338,7 @@ export const blogPosts: BlogPost[] = [
     ],
     related: [
       { href: "/vehicles", label: "GTA 6 vehicles" },
-      { href: "/setting", label: "Map & Setting" },
+      { href: "/map", label: "Map" },
       { href: "/guides", label: "Guides & How-To" },
     ],
   },
@@ -385,7 +385,7 @@ export const blogPosts: BlogPost[] = [
       { label: "Insider Gaming, Dexerto and the Miami HEAT (Burger Shot)" },
     ],
     related: [
-      { href: "/setting", label: "Vice City and the state of Leonida" },
+      { href: "/map", label: "Vice City and the state of Leonida" },
       { href: "/release-date", label: "GTA 6 release date" },
       { href: "/community", label: "Community debates" },
     ],

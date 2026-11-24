@@ -66,9 +66,9 @@ export default function GuidesPage() {
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
             The questions players ask most about every GTA, from making money to
             finding collectibles, rewritten for Grand Theft Auto VI. Each one has
-            what Rockstar has actually confirmed today. Tested walkthroughs land
-            when the game launches on{" "}
-            <strong className="text-foreground">{guidesLaunchLabel}</strong>.
+            what Rockstar has actually confirmed today. The game launched on{" "}
+            <strong className="text-foreground">{guidesLaunchLabel}</strong>, and
+            we add tested walkthroughs here as we verify them.
           </p>
         </header>
 

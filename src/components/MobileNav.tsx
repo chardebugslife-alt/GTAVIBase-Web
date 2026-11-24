@@ -40,7 +40,7 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpenedAt(open ? null : pathname)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-foreground transition-colors hover:bg-surface"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/25 text-white transition-colors hover:bg-white/10"
       >
         <svg
           width="22"
@@ -70,7 +70,7 @@ export function MobileNav() {
       {open && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full border-b border-line bg-background shadow-[0_12px_24px_-12px_rgba(11,11,11,0.18)]"
+          className="absolute inset-x-0 top-full border-b border-white/10 bg-[#111] shadow-[0_12px_24px_-12px_rgba(0,0,0,0.5)]"
         >
           <nav aria-label="Mobile" className="mx-auto max-w-[1120px] px-5 py-4 sm:px-7">
             <ul className="flex flex-col">
@@ -84,8 +84,8 @@ export function MobileNav() {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`block border-b border-line-soft px-1 py-3.5 text-base font-medium transition-colors hover:bg-surface ${
-                        active ? "text-accent-deep" : "text-foreground"
+                      className={`block border-b border-white/10 px-1 py-3.5 text-base font-bold uppercase tracking-wide transition-colors hover:bg-white/5 ${
+                        active ? "text-accent" : "text-[#ddd]"
                       }`}
                     >
                       {item.label}
@@ -96,7 +96,7 @@ export function MobileNav() {
             </ul>
             <Link
               href="/faq"
-              className="mt-5 block rounded-full bg-accent px-4 py-3.5 text-center text-sm font-medium text-white transition-colors hover:bg-accent-deep"
+              className="mt-5 block rounded-full bg-gradient-to-b from-[#ff3da5] to-accent px-4 py-3.5 text-center text-sm font-bold text-white"
             >
               Get the facts
             </Link>

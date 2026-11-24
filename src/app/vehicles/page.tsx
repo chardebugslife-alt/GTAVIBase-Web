@@ -1,17 +1,45 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { mediaKey } from "@/lib/media";
+import { vehicleStats } from "@/lib/vehicle-stats";
 import Link from "next/link";
+import { AdRails } from "@/components/AdRails";
+import { VehicleFilter } from "@/components/VehicleFilter";
+import { CompareButton, CompareTray } from "@/components/VehicleCompare";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
-import { vehicleRoundup, vehicleRoundupSource } from "@/lib/data";
+import {
+  vehicleCategories,
+  ultimateEditionRides,
+  vehicleDisputes,
+  brandParallels,
+} from "@/lib/guide-data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "GTA 6 Vehicles: Every Car, Bike & Boat Seen",
+  title: "GTA 6 Vehicles: Cars, Bikes, Boats & Aircraft",
   description:
-    "A guide to the vehicles of Grand Theft Auto VI — the cars, superbikes, helicopters, planes, boats and police vehicles named so far, including the models new to the series, with what Rockstar has actually shown of each.",
+    "Every GTA 6 vehicle category with the models players have found since launch: sports cars, supercars, muscle, SUVs, bikes, boats, helicopters, planes and police vehicles, plus Ultimate Edition rides.",
   path: "/vehicles",
 });
+
+const slugOf = (n: string) =>
+  n.replace(/\(.*?\)/g, "").replace(/'/g, "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+function Rating({ label, value }: { label: string; value: number | null }) {
+  if (value == null) return null;
+  return (
+    <div className="flex items-center gap-2 text-xs">
+      <dt className="w-16 shrink-0 text-muted">{label}</dt>
+      <dd className="flex flex-1 items-center gap-2">
+        <span className="h-1.5 flex-1 bg-line">
+          <span className="block h-full bg-accent" style={{ width: `${Math.min(value, 10) * 10}%` }} />
+        </span>
+        <span className="w-7 text-right tabular-nums text-secondary">{value.toFixed(1)}</span>
+      </dd>
+    </div>
+  );
+}
 
 export default function VehiclesPage() {
   return (
@@ -23,7 +51,8 @@ export default function VehiclesPage() {
         ])}
       />
 
-      <div className="mx-auto max-w-5xl px-5 py-16">
+      <div className="relative mx-auto max-w-5xl px-5 py-16">
+        <AdRails />
         <header>
           <p className="text-sm uppercase tracking-wider text-teal">
             GTA VI Guide
@@ -31,162 +60,138 @@ export default function VehiclesPage() {
           <h1 className="mt-2 font-display text-5xl sm:text-6xl">
             <span className="gradient-text">Vehicles</span>
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-            Getting around Leonida means getting behind the wheel &mdash; and
-            Grand Theft Auto VI&rsquo;s official trailers and its 27-minute Extended Look are packed with the
-            cars, motorcycles and boats you&rsquo;ll be driving, riding and
-            piloting across Vice City and the state beyond. This guide breaks the
-            fleet, from Vice City supercars to the boats and airboats of the
-            Leonida wetlands.
-          </p>
         </header>
 
-        <section aria-labelledby="overview-heading" className="mt-12 max-w-3xl">
-          <h2 id="overview-heading" className="font-display text-3xl">
-            What the trailers reveal
+        <section aria-labelledby="db-heading" className="mt-12">
+          <h2 id="db-heading" className="font-display text-3xl">
+            Vehicle database by class
           </h2>
-          <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
-            <p>
-              Vice City&rsquo;s traffic is as much a character as its people. The
-              reveal trailer and{" "}
-              <Link href="/trailers" className="font-semibold text-pink hover:underline">
-                Trailer 2
-              </Link>{" "}
-              together show a fleet that spans every corner of a modern Florida
-              stand-in: low-slung exotics tearing down neon-lit boulevards,
-              chrome-heavy classics cruising the beachfront, lifted pickups
-              kicking up dust on backcountry roads, and a whole world of
-              watercraft built for the coast, the canals and the swamps.
-            </p>
-            <p>
-              The most talked-about vehicle so far is the magenta muscle car that
-              bookends both trailers &mdash; a hero car the community has adopted
-              as an unofficial mascot for the game. Around it, the footage packs
-              in supercars and sports coupes, vintage convertibles that nod
-              straight back to the original Vice City, full-size SUVs, off-road
-              trucks, motorcycles ranging from lean choppers to dirt bikes, and
-              boats and airboats suited to Leonida&rsquo;s keys and wetlands.
-            </p>
-            <p>
-              A quick note on accuracy: Rockstar has not published an official
-              GTA VI vehicle list, and it has not confirmed the names, brands or
-              specifications of individual models. Grand Theft Auto has always
-              used its own in-house car brands &mdash; Declasse, Grotti, Vapid,
-              Shitzu and the rest &mdash; that echo real-world manufacturers
-              without licensing them, and GTA VI will do the same. Where a model
-              is only glimpsed and unnamed, we leave it that way rather than guess
-              a badge. As Rockstar reveals confirmed vehicles, we&rsquo;ll fold the
-              official names and imagery in here.
-            </p>
-          </div>
-        </section>
-
-
-        <section aria-labelledby="roundup-heading" className="mt-16">
-          <h2 id="roundup-heading" className="font-display text-3xl">
-            Named models spotted so far
-          </h2>
-          <div className="mt-4 max-w-3xl space-y-4 text-base leading-relaxed text-muted">
-            <p>
-              Rockstar has never published a vehicle list, but the press has been
-              reading the footage frame by frame. The fullest catalogue so far is{" "}
-              <a
-                href={vehicleRoundupSource.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-pink hover:underline"
+          <VehicleFilter
+            classes={vehicleCategories.map((c) => ({ slug: c.slug, label: c.label, count: c.models.length }))}
+          />
+          <div className="mt-8 space-y-6">
+            {vehicleCategories.map((c) => (
+              <article
+                key={c.slug}
+                id={c.slug}
+                data-vclass={c.slug}
+                className="scroll-mt-24 border border-line bg-surface p-4 sm:p-5"
               >
-                {vehicleRoundupSource.publisher}&rsquo;s roundup
-              </a>{" "}
-              by {vehicleRoundupSource.author} ({vehicleRoundupSource.publishedLabel}),
-              which names the models it recognises from the trailers and released
-              stills. We have grouped them below.
-            </p>
-            <p>
-              Treat these as identifications rather than confirmations. They are one
-              publication&rsquo;s reading of footage Rockstar has shown, and most are
-              recognised because the badge already exists elsewhere in the series.
-              Rockstar has confirmed none of them, and the lineup can change before
-              launch.
-            </p>
-          </div>
-
-          <div className="mt-10 space-y-12">
-            {vehicleRoundup.map((g) => (
-              <article key={g.slug} id={g.slug}>
-                <figure className="relative aspect-[16/9] w-full overflow-hidden border border-line bg-black">
-                  <Image
-                    src={g.image}
-                    alt={g.imageAlt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 1024px"
-                    className="object-cover"
-                  />
-                  <figcaption className="absolute bottom-0 right-0 bg-black/60 px-2 py-1 text-[10px] text-muted">
-                    &copy; Rockstar Games
-                  </figcaption>
-                </figure>
-                <h3 className="mt-5 font-display text-2xl">{g.label}</h3>
-                <p className="mt-2 max-w-3xl leading-relaxed text-muted">
-                  {g.blurb}
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {g.models.map((m) => (
-                    <li
-                      key={m}
-                      className="border border-line bg-surface px-3 py-1.5 text-sm text-secondary"
-                    >
-                      {m}
-                    </li>
-                  ))}
-                  {g.debuts?.map((d) => (
-                    <li
-                      key={d}
-                      className="border border-accent bg-accent-wash px-3 py-1.5 text-sm font-medium text-teal"
-                    >
-                      {d} &middot; new
-                    </li>
-                  ))}
-                </ul>
+                <h3 className="font-display text-xl text-foreground sm:text-2xl">
+                  {c.label}
+                </h3>
+                <p className="mt-1 text-sm text-muted">{c.blurb}</p>
+                {(() => {
+                  const withCard = c.models.filter((m) => vehicleStats[slugOf(m)]);
+                  const plain = c.models.filter((m) => !vehicleStats[slugOf(m)]);
+                  return (
+                    <>
+                      {withCard.length > 0 && (
+                        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                          {withCard.map((m) => {
+                            const v = vehicleStats[slugOf(m)];
+                            return (
+                              <li key={m} data-name={m.toLowerCase()} className="border border-line bg-background">
+                                <div className="relative aspect-video w-full overflow-hidden bg-black">
+                                  <Image
+                                    src={mediaKey(v.image)}
+                                    alt={`${v.name}, a ${v.cls ?? c.label} in Grand Theft Auto VI`}
+                                    fill
+                                    sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 360px"
+                                    className="object-contain"
+                                  />
+                                </div>
+                                <div className="p-3">
+                                  <h4 className="font-semibold leading-tight text-foreground">{v.name}</h4>
+                                  <p className="mt-1 text-xs text-muted">
+                                    {[v.cls, v.seats ? `${v.seats} seats` : null, v.drive]
+                                      .filter(Boolean)
+                                      .join(" · ")}
+                                  </p>
+                                  {v.basedOn && (
+                                    <p className="mt-1 text-xs text-muted">Looks like: {v.basedOn}</p>
+                                  )}
+                                  <dl className="mt-3 space-y-1.5">
+                                    <Rating label="Speed" value={v.speed} />
+                                    <Rating label="Accel." value={v.accel} />
+                                    <Rating label="Handling" value={v.handling} />
+                                  </dl>
+                                  <CompareButton slug={slugOf(m)} name={v.name} />
+                                </div>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
+                      {plain.length > 0 && (
+                        <ul className="mt-4 flex flex-wrap gap-2">
+                          {plain.map((m) => (
+                            <li
+                              key={m}
+                              data-name={m.toLowerCase()}
+                              className="border border-line bg-background px-2.5 py-1 text-sm text-secondary"
+                            >
+                              {m}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </>
+                  );
+                })()}
               </article>
             ))}
           </div>
 
-          <p className="mt-8 max-w-3xl text-sm text-muted">
-            Names in the accent colour are the ones the roundup calls new to the
-            series; the rest it reports as returning from earlier Grand Theft Auto
-            games.
-          </p>
-        </section>
-        {/* Sources */}
-        <section className="mt-16 border-t border-line pt-8">
-          <h2 className="font-display text-xl text-foreground">
-            Sources &amp; credits
-          </h2>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
-            What the footage shows is drawn from Grand Theft Auto VI&rsquo;s
-            official videos, published by Rockstar Games — you can watch them in
-            full on our{" "}
-            <Link href="/trailers" className="font-semibold text-pink hover:underline">
-              trailers page
-            </Link>
-            . The named models are compiled from{" "}
-            <a
-              href={vehicleRoundupSource.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-pink hover:underline"
-            >
-              {vehicleRoundupSource.publisher}&rsquo;s vehicle roundup
-            </a>{" "}
-            and attributed as that publication&rsquo;s identifications, not as
-            Rockstar confirmations. Several stills on this page come from the same
-            article; the game imagery throughout is &copy; Rockstar Games. We still
-            avoid unconfirmed leaks, and as Rockstar names individual models
-            officially we will fold the confirmed detail in here.
-          </p>
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <div className="max-w-3xl">
+              <h3 className="font-display text-2xl">Edition and pre-order rides</h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {ultimateEditionRides.agreed.map((m) => (
+                  <li
+                    key={m}
+                    className="border border-accent bg-accent-wash px-2.5 py-1 text-sm font-medium text-teal"
+                  >
+                    {m}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                {ultimateEditionRides.note} See our{" "}
+                <Link href="/editions" className="font-semibold text-pink hover:underline">
+                  editions guide
+                </Link>{" "}
+                for what each edition includes.
+              </p>
+            </div>
+            <div className="max-w-3xl">
+              <h3 className="font-display text-2xl">Where sources disagree</h3>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+                {vehicleDisputes.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-12 max-w-3xl">
+            <h3 className="font-display text-2xl">Brand parallels</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              {brandParallels.note} Source: {brandParallels.source}.
+            </p>
+            <dl className="mt-4 grid grid-cols-1 gap-x-8 gap-y-1.5 text-sm sm:grid-cols-2">
+              {brandParallels.pairs.map(([game, real]) => (
+                <div key={game} className="flex justify-between gap-4 border-b border-line/50 py-1">
+                  <dt className="font-semibold text-foreground">{game}</dt>
+                  <dd className="text-muted">{real}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
       </div>
+
+      <CompareTray />
 
       <RelatedLinks current="vehicles" className="mx-auto max-w-5xl px-5" />
     </>

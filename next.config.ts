@@ -39,6 +39,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // Map & Setting was folded into the interactive map.
+        source: "/setting",
+        destination: "/map",
+        permanent: true,
+      },
+      {
         source: "/news/release-date-set",
         destination: "/release-date",
         permanent: true,
@@ -90,6 +96,12 @@ const nextConfig: NextConfig = {
     // Game imagery is hotlinked from Rockstar Games' own domains, plus the
     // press stills credited on the vehicles page.
     remotePatterns: [
+      {
+        // Our own R2 bucket, which hosts copies of the artwork below
+        // (see NEXT_PUBLIC_MEDIA_BASE and scripts/upload-media.sh).
+        protocol: "https",
+        hostname: "media.gtavibase.com",
+      },
       { protocol: "https", hostname: "www.rockstargames.com", pathname: "/VI/**" },
       {
         protocol: "https",

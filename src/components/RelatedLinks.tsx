@@ -10,14 +10,14 @@ const destinations: Record<string, Item> = {
     blurb: "Meet Lucia and Jason, the dual leads at the heart of the story.",
   },
   setting: {
-    href: "/setting",
-    title: "Map & Setting",
+    href: "/map",
+    title: "Map",
     blurb: "Explore Vice City and the state of Leonida — the biggest GTA world yet.",
   },
   vehicles: {
     href: "/vehicles",
     title: "Vehicles",
-    blurb: "Every car, bike and boat seen in the official trailers, by type.",
+    blurb: "The vehicle database by class, plus every model spotted in the official trailers.",
   },
   trailers: {
     href: "/trailers",
@@ -42,7 +42,7 @@ const destinations: Record<string, Item> = {
   releaseDate: {
     href: "/release-date",
     title: "Release Date",
-    blurb: "November 19, 2026: the countdown, every delay and the pre-order and preload dates.",
+    blurb: "Out November 19, 2026: the launch timeline and every delay explained.",
   },
   platforms: {
     href: "/platforms",
@@ -52,12 +52,22 @@ const destinations: Record<string, Item> = {
   guides: {
     href: "/guides",
     title: "Guides & How-To",
-    blurb: "Money, heists, collectibles, cars and saves: confirmed answers now, tested guides on Nov 19.",
+    blurb: "Money, heists, collectibles, cars and saves: how-to answers for Grand Theft Auto VI.",
   },
   blog: {
     href: "/blog",
     title: "Blog",
     blurb: "Long-form guides and breakdowns: the Leonida map guide, preview details and launch prep.",
+  },
+  missions: {
+    href: "/missions",
+    title: "Missions & Chapters",
+    blurb: "The prologue and five chapters, with mission counts. Names stay hidden until you reveal them.",
+  },
+  easterEggs: {
+    href: "/easter-eggs",
+    title: "Easter Eggs",
+    blurb: "Secrets players have found in Leonida, with where to look and how to trigger them.",
   },
   faq: {
     href: "/faq",
@@ -72,7 +82,9 @@ export type Section = keyof typeof destinations;
 const related: Record<Section, Section[]> = {
   characters: ["setting", "trailers", "faq"],
   setting: ["characters", "vehicles", "trailers"],
-  vehicles: ["trailers", "setting", "editions"],
+  vehicles: ["missions", "easterEggs", "editions"],
+  missions: ["easterEggs", "vehicles", "guides"],
+  easterEggs: ["missions", "vehicles", "setting"],
   trailers: ["releaseDate", "characters", "vehicles"],
   editions: ["platforms", "releaseDate", "faq"],
   news: ["releaseDate", "trailers", "community"],

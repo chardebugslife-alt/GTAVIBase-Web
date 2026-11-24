@@ -47,3 +47,5 @@ improvements.md
 .vinext/
 .wrangler/
 .cloudflare/
+/public/map-tiles-game/
+/.map-tiles-uploaded

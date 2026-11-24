@@ -69,7 +69,7 @@ export const guideQuestions: GuideQuestion[] = [
     question: "Where is everything on the GTA 6 map?",
     known:
       "The game is set in the state of Leonida, centred on Vice City. Rockstar has not released a full interactive map, so unofficial downloads are not authoritative. Our setting guide covers what is confirmed.",
-    link: { href: "/setting", label: "GTA 6 map and setting" },
+    link: { href: "/map", label: "GTA 6 map and setting" },
     status: "coming",
   },
   {
@@ -94,7 +94,7 @@ export const guideQuestions: GuideQuestion[] = [
     question: "How big is the GTA 6 map compared with GTA 5?",
     known:
       "Rockstar has not published a size in square miles or kilometres. Our map guide separates what is confirmed from fan estimates.",
-    link: { href: "/setting", label: "Map size, answered" },
+    link: { href: "/map", label: "Map size, answered" },
     status: "coming",
   },
   // Vehicles & travel
