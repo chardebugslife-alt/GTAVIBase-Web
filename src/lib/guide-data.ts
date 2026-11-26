@@ -95,7 +95,7 @@ export const vehicleCounts = {
 };
 
 export const vehicleStatsNote =
-  "Rockstar has published no vehicle statistics. The speed, acceleration and handling scores shown on cards are GTABase's own 0 to 10 ratings, not official figures, and only one source provides them. Models without a card have no exact match in that database yet, so we list the name only rather than guess.";
+  "Rockstar has published no vehicle statistics. The speed, acceleration and handling scores shown on cards are unofficial 0 to 10 ratings, not Rockstar figures. Models without a card have no exact match in that database yet, so we list the name only rather than guess.";
 
 export const vehicleCategories: VehicleCategory[] = [
   {
@@ -113,7 +113,7 @@ export const vehicleCategories: VehicleCategory[] = [
   {
     slug: "supercars",
     label: "Supercars",
-    blurb: "The headline exotics. Games.gg counts nine supercar-class models but names only these three.",
+    blurb: "The headline exotics.",
     models: ["Furia", "Tempesta", "Zorrusso"],
   },
   {
@@ -206,18 +206,18 @@ export const vehicleCategories: VehicleCategory[] = [
 
 export const ultimateEditionRides = {
   agreed: ["Dinka Enduro '72", "Crest Kayak", "Vapid Dominator Buggy '67", "Grotti Cheetah '95"],
-  note: "Games.gg and GTABase agree on the Enduro and Kayak as Ultimate Edition safehouse vehicles. Sources disagree on the rest: one lists extra Ultimate Edition cars the others do not, and they split on whether the Stanier belongs to the Vintage Vice City Pack or the Ultimate Edition.",
+  note: "The Enduro and Kayak are listed as Ultimate Edition safehouse vehicles. Reports differ on the rest, including whether the Stanier belongs to the Vintage Vice City Pack or the Ultimate Edition.",
 };
 
 export const vehicleDisputes: string[] = [
-  "Buying cars: GTABase says there are no dealerships and every car is stolen then registered; another source says you can buy from showrooms. We could not settle it.",
+  "Buying cars: reports conflict on whether there are dealerships or every car is stolen then registered. We could not settle it.",
   "First-person driving: sources conflict on whether it is available.",
   "Some pre-launch lists use real-world brand names (Ford, RAM, Jeep and others) that the game's own in-house brands replace. We omit those entries.",
 ];
 
 export const brandParallels = {
   source: "GTABase",
-  note: "One database maps the game's in-house brands to real-world makers. It is a single-source mapping, so treat it as a guide to the style of each badge rather than a fact.",
+  note: "This maps the game's in-house brands to real-world makers. Treat it as a guide to the style of each badge rather than a fact.",
   pairs: [
     ["Albany", "Cadillac"], ["Annis", "Nissan"], ["Benefactor", "Mercedes-Benz"],
     ["Declasse", "Chevrolet"], ["Dewbauchee", "Aston Martin"], ["Dinka", "Honda"],

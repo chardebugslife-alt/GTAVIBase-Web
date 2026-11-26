@@ -177,7 +177,7 @@ export default function VehiclesPage() {
           <div className="mt-12 max-w-3xl">
             <h3 className="font-display text-2xl">Brand parallels</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              {brandParallels.note} Source: {brandParallels.source}.
+              {brandParallels.note}
             </p>
             <dl className="mt-4 grid grid-cols-1 gap-x-8 gap-y-1.5 text-sm sm:grid-cols-2">
               {brandParallels.pairs.map(([game, real]) => (

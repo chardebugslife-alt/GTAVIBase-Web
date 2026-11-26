@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl, mainNav, guideNav } from "@/lib/site";
 import { news, community } from "@/lib/data";
 import { blogPosts } from "@/lib/blog";
+import { itemLocations } from "@/lib/locations";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Hub pages change when content is added, so date them by the newest
@@ -66,5 +67,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...pages, ...extraPages, ...articles, ...communityPosts, ...blog];
+  const locations: MetadataRoute.Sitemap = itemLocations.map((l) => ({
+    url: absoluteUrl(`/locations/${l.slug}`),
+    lastModified: new Date(l.updated),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...pages, ...extraPages, ...articles, ...communityPosts, ...blog, ...locations];
 }

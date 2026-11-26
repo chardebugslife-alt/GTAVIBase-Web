@@ -103,6 +103,7 @@ export const guideNav: NavItem[] = [
   { href: "/guides", label: "Guides & How-To" },
   { href: "/missions", label: "Missions" },
   { href: "/easter-eggs", label: "Easter Eggs" },
+  { href: "/locations", label: "Item Locations" },
   { href: "/blog", label: "Blog" },
 ];
 

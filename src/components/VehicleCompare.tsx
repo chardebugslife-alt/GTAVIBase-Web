@@ -150,7 +150,7 @@ export function CompareTray() {
               </tbody>
             </table>
             <p className="mt-3 text-xs text-muted">
-              Ratings are GTABase&rsquo;s own 0–10 scale, not Rockstar figures. The
+              Ratings are unofficial 0–10 scores, not Rockstar figures. The
               highlighted bar marks the highest value in each row.
             </p>
           </div>
