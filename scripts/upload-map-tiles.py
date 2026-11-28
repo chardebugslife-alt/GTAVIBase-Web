@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Uploads public/map-tiles-game/** to R2 under map-tiles/ via wrangler, in
+"""Uploads map-tiles-src/** to R2 under map-tiles/ via wrangler, in
 parallel. Resumable: finished keys are logged to .map-tiles-uploaded.
 
   python3 scripts/upload-map-tiles.py [bucket]     (default gtavibase-media)
@@ -7,7 +7,7 @@ parallel. Resumable: finished keys are logged to .map-tiles-uploaded.
 import os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 
-SRC = "public/map-tiles-game"
+SRC = "map-tiles-src"
 BUCKET = sys.argv[1] if len(sys.argv) > 1 else "gtavibase-media"
 LOG = ".map-tiles-uploaded"
 WRANGLER = "./node_modules/.bin/wrangler"

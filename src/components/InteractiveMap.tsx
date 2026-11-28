@@ -39,7 +39,8 @@ type MapData = {
  * downloaded by scripts/fetch-map-tiles.sh. Override to host them elsewhere
  * (e.g. R2).
  */
-const TILE_URL = process.env.NEXT_PUBLIC_MAP_TILES_URL ?? "/map-tiles-game/{z}/{z},{y},{x}.jpg";
+const TILE_URL = process.env.NEXT_PUBLIC_MAP_TILES_URL ??
+  "https://media.gtavibase.com/map-tiles/{z}/{z},{y},{x}.jpg";
 /** Game units covered by the tiles: [[south, west], [north, east]]. */
 const MAP_BOUNDS: [[number, number], [number, number]] = [
   [-9088, -11008],

@@ -4,16 +4,16 @@
 Tile path scheme: {z}/{z},{y},{x}.jpg where z = zoom + 1 (128px tiles).
 
   python3 scripts/fetch-map-tiles.py list    # print every tile path
-  python3 scripts/fetch-map-tiles.py fetch   # download to public/map-tiles-game (resumable)
+  python3 scripts/fetch-map-tiles.py fetch   # download to map-tiles-src (resumable)
 
-Run from the repo root. Downloads go to public/map-tiles-game (git-ignored, also what dev serves), then
+Run from the repo root. Downloads go to map-tiles-src (git-ignored, also what dev serves), then
 scripts/upload-map-tiles.py pushes them to R2.
 """
 import json, math, os, sys, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 BASE = "https://www.gtabase.com/images/gta-6/maps/tiles/in-game"
-OUT = "public/map-tiles-game"
+OUT = "map-tiles-src"
 
 
 def paths():
