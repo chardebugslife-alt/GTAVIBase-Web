@@ -78,7 +78,7 @@ export function AdBanner({ className = "" }: { className?: string }) {
   return (
     <AdUnit
       slot={adsConfig.slots.horizontal}
-      format="horizontal"
+      format="auto"
       className={className}
       style={{ minHeight: 90 }}
     />

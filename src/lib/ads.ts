@@ -12,8 +12,9 @@ export const adsConfig = {
   // work on every deploy without env config; override with the env var if needed.
   client: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-5492282313844711",
   slots: {
-    // Wide leaderboard / banner units (e.g. above the footer).
-    horizontal: process.env.NEXT_PUBLIC_ADSENSE_SLOT_HORIZONTAL ?? "",
+    // "GTAVIBase banner" responsive display unit, used for the top-of-page and
+    // above-footer banners. Hardcoded default so every deploy serves it.
+    horizontal: process.env.NEXT_PUBLIC_ADSENSE_SLOT_HORIZONTAL || "6000193210",
     // Tall vertical units for the side of the page.
     sidebar: process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR ?? "",
     // Fluid "in-article" units that blend into a content column.
