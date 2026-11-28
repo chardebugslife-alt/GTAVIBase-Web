@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { mainNav, guideNav } from "@/lib/site";
+import { headerNav } from "@/lib/site";
 
 /**
  * Mobile navigation: a hamburger toggle (hidden on md+) that opens a full-width
@@ -74,7 +74,7 @@ export function MobileNav() {
         >
           <nav aria-label="Mobile" className="mx-auto max-w-[1120px] px-5 py-4 sm:px-7">
             <ul className="flex flex-col">
-              {[...mainNav, ...guideNav].map((item) => {
+              {[{ href: "/", label: "Home" }, ...headerNav].map((item) => {
                 const active =
                   item.href === "/"
                     ? pathname === "/"
@@ -95,10 +95,10 @@ export function MobileNav() {
               })}
             </ul>
             <Link
-              href="/faq"
+              href="/login"
               className="mt-5 block rounded-full bg-gradient-to-b from-[#ff3da5] to-accent px-4 py-3.5 text-center text-sm font-bold text-white"
             >
-              Get the facts
+              Login
             </Link>
           </nav>
         </div>

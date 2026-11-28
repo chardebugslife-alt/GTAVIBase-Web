@@ -1,11 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Countdown } from "@/components/Countdown";
-import { HeroTrailer } from "@/components/HeroTrailer";
 import { JsonLd } from "@/components/JsonLd";
 import { videoGameJsonLd, videoObjectJsonLd } from "@/lib/seo";
-import { gameFacts, editorial } from "@/lib/site";
-import { readingTime } from "@/lib/text";
+import { gameFacts } from "@/lib/site";
+import { blogPosts } from "@/lib/blog";
+import { itemLocations } from "@/lib/locations";
 import {
   characters,
   faqs,
@@ -13,62 +13,71 @@ import {
   editions,
   community,
   communityCategories,
+  news,
+  places,
+  vehicleRoundup,
 } from "@/lib/data";
 
 const categoryBySlug = Object.fromEntries(
   communityCategories.map((c) => [c.slug, c]),
 );
 
-/** The newest few community posts, for the homepage strip. */
-const latestCommunity = [...community]
-  .sort((a, b) => b.date.localeCompare(a.date))
-  .slice(0, 3);
-
-/** Numbered index of the guide sections, in reading order. */
-const topics = [
-  {
-    href: "/characters",
-    title: "Characters",
-    blurb: "Meet Lucia and Jason, the dual leads at the heart of the story.",
-  },
-  {
-    href: "/map",
-    title: "Map",
-    blurb:
-      "Explore Vice City and the state of Leonida — the biggest GTA world yet.",
-  },
-  {
-    href: "/vehicles",
-    title: "Vehicles",
-    blurb: "Every car, bike and boat seen in the official trailers, by type.",
-  },
-  {
-    href: "/trailers",
-    title: "Trailers",
-    blurb: "Watch every official GTA 6 trailer, including the new Launch Trailer.",
-  },
-  {
-    href: "/editions",
-    title: "Editions & Price",
-    blurb:
-      "Compare the Standard and Ultimate editions, pricing and what each includes.",
-  },
-  {
-    href: "/release-date",
-    title: "Release Date",
-    blurb: "Out November 19, 2026: the full launch timeline and every delay explained.",
-  },
-  {
-    href: "/platforms",
-    title: "Platforms",
-    blurb: "PS5 and Xbox Series X|S are confirmed. PC, PS4 and the rest, answered.",
-  },
-  {
-    href: "/news",
-    title: "News",
-    blurb: "The latest confirmed updates straight from Rockstar Games.",
-  },
+/** Two large feature cards under the hero heading, side by side. */
+const featureCards = [
+  { href: "/map", title: "Map", blurb: "Explore the interactive map of Leonida.", image: places[1].image, alt: places[1].imageAlt },
+  { href: "/money", title: "Money Methods", blurb: "The fastest ways to earn cash.", image: "/images/money-methods.webp", alt: "Jason in a black tank top and cap with a duffel bag, next to a $9,999,999 balance and four +$1,000,000 payouts" },
 ];
+
+/** 16:9 image tiles linking to each section (gtabase-style category grid). */
+const tiles = [
+  { href: "/map", title: "Map", image: places[1].image, alt: places[1].imageAlt },
+  { href: "/money", title: "Money Methods", image: places[4].image, alt: places[4].imageAlt },
+  { href: "/missions", title: "Missions", image: vehicleRoundup[5].image, alt: vehicleRoundup[5].imageAlt },
+  { href: "/vehicles", title: "Vehicles", image: vehicleRoundup[0].image, alt: vehicleRoundup[0].imageAlt },
+  { href: "/characters", title: "Characters", image: characters[0].image, alt: characters[0].imageAlt },
+  { href: "/easter-eggs", title: "Easter Eggs", image: places[3].image, alt: places[3].imageAlt },
+  { href: "/locations", title: "Item Locations", image: places[5].image, alt: places[5].imageAlt },
+  { href: "/trailers", title: "Trailers", image: trailers[1].thumbnail, alt: `${trailers[1].title} official still` },
+  { href: "/editions", title: "Editions & Price", image: editions[0].image, alt: `${editions[0].name} artwork` },
+  { href: "/release-date", title: "Release Date", image: trailers[0].thumbnail, alt: `${trailers[0].title} official still` },
+  { href: "/platforms", title: "Platforms", image: places[0].image, alt: places[0].imageAlt },
+  { href: "/guides", title: "Guides & How-To", image: characters[1].image, alt: characters[1].imageAlt },
+];
+
+/** Latest articles: news, newest first. */
+const latestArticles = [...news]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 10);
+
+/** Mixed "latest content" cards from guides, blog and community. */
+const latestContent = [
+  ...itemLocations.map((l) => ({
+    href: `/locations/${l.slug}`,
+    title: l.name + " location",
+    label: "Item location",
+    date: l.updated,
+    image: `https://i.ytimg.com/vi/${l.youtubeId}/hqdefault.jpg`,
+    remote: true,
+  })),
+  ...blogPosts.map((p) => ({
+    href: `/blog/${p.slug}`,
+    title: p.title,
+    label: "Blog",
+    date: p.date,
+    image: places[0].image,
+    remote: false,
+  })),
+  ...community.map((p) => ({
+    href: `/community/${p.slug}`,
+    title: p.title,
+    label: categoryBySlug[p.category].label,
+    date: p.date,
+    image: places[2].image,
+    remote: false,
+  })),
+]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 12);
 
 const quickFacts = [
   { label: "Release date", value: gameFacts.releaseDateLabel },
@@ -110,17 +119,6 @@ function SectionHead({
 }
 
 export default function Home() {
-  const lastUpdated = [...community, ...latestCommunity].reduce(
-    (latest, post) => (post.date > latest ? post.date : latest),
-    trailers[0].released,
-  );
-  const lastUpdatedLabel = new Date(lastUpdated).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
-
   return (
     <>
       <JsonLd data={videoGameJsonLd()} />
@@ -138,31 +136,107 @@ export default function Home() {
             The independent GTA VI information hub
           </p>
           <h1 className="mt-6 text-[clamp(40px,6.4vw,74px)] font-semibold leading-[1.02] tracking-[-0.038em]">
-            Everything about Grand Theft Auto VI
+            Everything about GTA 6
           </h1>
-          <p className="serif mt-7 max-w-[620px] text-[21px] leading-[1.6] text-secondary">
-            Release date, characters, the map of Leonida, trailers and a
-            constantly updated FAQ — all the confirmed facts about Rockstar
-            Games&rsquo; new Grand Theft Auto, now out, in one clean place.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-3.5 gap-y-2 text-[13px] leading-tight text-muted">
-            <span>{editorial.author}</span>
-            <span aria-hidden className="dot-sep" />
-            <span>
-              Updated <time dateTime={lastUpdated}>{lastUpdatedLabel}</time>
-            </span>
-            <span aria-hidden className="dot-sep" />
-            <span>Verified against official sources</span>
+        </section>
+
+        {/* Feature cards */}
+        <section aria-label="Featured" className="grid gap-4 sm:grid-cols-2">
+          {featureCards.map((c) => (
+            <Link
+              key={c.href}
+              href={c.href}
+              className="group relative block aspect-video overflow-hidden bg-black"
+            >
+              <Image
+                src={c.image}
+                alt={c.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, 532px"
+                className="object-cover opacity-80 transition-opacity group-hover:opacity-100"
+              />
+              <span className="absolute inset-x-0 bottom-0 grid gap-1 bg-gradient-to-t from-black/85 to-transparent p-5 text-white sm:p-7">
+                <span className="text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">
+                  {c.title}
+                </span>
+                <span className="text-[15px] leading-snug text-white/85">
+                  {c.blurb}
+                </span>
+              </span>
+            </Link>
+          ))}
+        </section>
+
+        {/* Category tiles */}
+        <section aria-labelledby="explore-heading" className="mt-14">
+          <SectionHead id="explore-heading" title="GTA 6 hub" href="/guides" linkLabel="All guides" />
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {tiles.map((t) => (
+              <Link
+                key={t.href}
+                href={t.href}
+                className="group relative block aspect-video overflow-hidden bg-black"
+              >
+                <Image
+                  src={t.image}
+                  alt={t.alt}
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 264px"
+                  className="object-cover opacity-75 transition-opacity group-hover:opacity-100"
+                />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-3 text-base font-semibold text-white sm:text-lg">
+                  {t.title}
+                </span>
+              </Link>
+            ))}
           </div>
         </section>
 
-        <HeroTrailer
-          youtubeId={trailers[0].youtubeId}
-          title={trailers[0].title}
-          releasedLabel={trailers[0].releasedLabel}
-          thumbnail={trailers[0].thumbnail}
-          embeddable={trailers[0].embeddable}
-        />
+        {/* Latest articles */}
+        <section aria-labelledby="articles-heading" className="mt-18">
+          <SectionHead id="articles-heading" title="Latest articles" href="/news" linkLabel="All news" />
+          <div className="mt-6 grid gap-x-5 gap-y-7 sm:grid-cols-2">
+            {latestArticles.map((a) => (
+              <Link key={a.slug} href={`/news/${a.slug}`} className="group grid grid-cols-[132px_minmax(0,1fr)] items-start gap-4 sm:grid-cols-[160px_minmax(0,1fr)]">
+                <span className="relative block aspect-video w-full overflow-hidden bg-surface">
+                  <Image src={a.image} alt={a.imageAlt} fill sizes="160px" className="object-cover" />
+                </span>
+                <span className="grid gap-1.5">
+                  <span className="text-[17px] font-semibold leading-[1.3] tracking-[-0.02em] group-hover:text-accent-deep">
+                    {a.title}
+                  </span>
+                  <span className="text-[13px] text-muted">{a.dateLabel}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link href="/news" className="btn-accent">Show more</Link>
+          </div>
+        </section>
+
+        {/* Latest content */}
+        <section aria-labelledby="content-heading" className="mt-18">
+          <SectionHead id="content-heading" title="Latest GTA 6 content" />
+          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-7 lg:grid-cols-4">
+            {latestContent.map((c) => (
+              <Link key={c.href} href={c.href} className="group grid gap-2">
+                <span className="relative block aspect-video w-full overflow-hidden bg-surface">
+                  {c.remote ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={c.image} alt={c.title} loading="lazy" className="h-full w-full object-cover" />
+                  ) : (
+                    <Image src={c.image} alt="" fill sizes="264px" className="object-cover" />
+                  )}
+                </span>
+                <span className="eyebrow-sm text-accent-deep">{c.label}</span>
+                <span className="text-[16px] font-semibold leading-[1.3] tracking-[-0.02em] group-hover:text-accent-deep">
+                  {c.title}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
 
         {/* Countdown */}
         <section aria-labelledby="countdown-heading" className="mt-18">
@@ -222,101 +296,6 @@ export default function Home() {
           </p>
         </section>
 
-        {/* Explore the guide */}
-        <section aria-labelledby="explore-heading" className="mt-22">
-          <SectionHead
-            id="explore-heading"
-            title="Explore the guide"
-            href="/faq"
-            linkLabel="All guides"
-          />
-          <div>
-            {topics.map((t, i) => (
-              <Link
-                key={t.href}
-                href={t.href}
-                className="grid grid-cols-[36px_minmax(0,1fr)_28px] items-baseline gap-5 border-b border-line py-6.5 transition-colors hover:bg-surface sm:grid-cols-[56px_minmax(0,1fr)_28px]"
-              >
-                <span className="text-xs leading-[1.6] tracking-[0.08em] text-faint">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="grid gap-2">
-                  <span className="text-[22px] font-semibold leading-[1.25] tracking-[-0.025em] sm:text-2xl">
-                    {t.title}
-                  </span>
-                  <span className="serif max-w-[60ch] text-[17px] leading-[1.55] text-tertiary">
-                    {t.blurb}
-                  </span>
-                </span>
-                <span aria-hidden className="text-right text-lg text-accent">
-                  →
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {/* Protagonists */}
-        <section aria-labelledby="protagonists-heading" className="mt-22">
-          <SectionHead
-            id="protagonists-heading"
-            title="The protagonists"
-            href="/characters"
-            linkLabel="All characters"
-          />
-          <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-14">
-            {characters.map((c) => (
-              <article key={c.slug}>
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface">
-                  <Image
-                    src={c.image}
-                    alt={c.imageAlt}
-                    fill
-                    sizes="(max-width: 900px) 100vw, 528px"
-                    className="object-contain"
-                  />
-                </div>
-                <p className="eyebrow-sm mt-5 text-muted">{c.role}</p>
-                <h3 className="mt-3.5 text-3xl font-semibold leading-[1.15] tracking-[-0.03em]">
-                  {c.name}
-                </h3>
-                <p className="serif mt-4 text-lg leading-[1.6] text-secondary">
-                  {c.summary}
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Editions */}
-        <section aria-labelledby="editions-heading" className="mt-22">
-          <SectionHead
-            id="editions-heading"
-            title="Editions & price"
-            href="/editions"
-            linkLabel="Compare editions"
-          />
-          {editions.map((e) => (
-            <Link
-              key={e.slug}
-              href="/editions"
-              className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-8 border-b border-line py-7 transition-colors hover:bg-surface"
-            >
-              <span className="grid gap-2">
-                <span className="text-[22px] font-semibold leading-[1.25] tracking-[-0.025em]">
-                  {e.name}
-                </span>
-                <span className="serif max-w-[62ch] text-[17px] leading-[1.55] text-tertiary">
-                  {e.tagline}
-                </span>
-              </span>
-              <span className="text-[22px] font-semibold leading-[1.25] tabular-nums">
-                {e.price}
-              </span>
-            </Link>
-          ))}
-        </section>
-
         {/* FAQ */}
         <section aria-labelledby="faq-heading" className="mt-22">
           <SectionHead
@@ -340,73 +319,6 @@ export default function Home() {
               </div>
             ))}
           </dl>
-        </section>
-
-        {/* Community */}
-        <section aria-labelledby="community-heading" className="mt-22">
-          <SectionHead
-            id="community-heading"
-            title="Latest from the community"
-            href="/community"
-            linkLabel="All community"
-          />
-          <p className="serif mt-4.5 max-w-[60ch] text-[17px] leading-[1.6] text-muted">
-            Fan theories, debates and trailer breakdowns — unofficial, and clearly labelled.
-          </p>
-          <div className="mt-6">
-            {latestCommunity.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/community/${post.slug}`}
-                className="grid gap-3 border-b border-line py-7 transition-colors hover:bg-surface"
-              >
-                <span className="eyebrow-sm flex items-center gap-3 text-accent-deep">
-                  <span>{categoryBySlug[post.category].label}</span>
-                  <span aria-hidden className="dot-sep" />
-                  <span>{post.dateLabel}</span>
-                </span>
-                <span className="max-w-[34ch] text-[26px] font-semibold leading-[1.25] tracking-[-0.03em]">
-                  {post.title}
-                </span>
-                <span className="serif max-w-[72ch] text-lg leading-[1.6] text-tertiary">
-                  {post.summary}
-                </span>
-                <span className="text-[13px] leading-none text-faint">
-                  {readingTime(post.body)}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {/* Trailer CTA */}
-        <section
-          aria-labelledby="trailer-cta-heading"
-          className="rule-top mt-24 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-end gap-10 pt-12"
-        >
-          <div>
-            <h2
-              id="trailer-cta-heading"
-              className="max-w-[22ch] text-[34px] font-semibold leading-[1.15] tracking-[-0.03em]"
-            >
-              Catch up on the GTA 6 trailers
-            </h2>
-            <p className="serif mt-4.5 max-w-[52ch] text-[19px] leading-[1.62] text-secondary">
-              {trailers[1].description}
-            </p>
-            <Link href="/trailers" className="btn-accent mt-7">
-              Watch every GTA 6 trailer
-            </Link>
-          </div>
-          <div className="relative aspect-video w-full overflow-hidden bg-surface">
-            <Image
-              src={trailers[1].thumbnail}
-              alt={`${trailers[1].title} — official still`}
-              fill
-              sizes="(max-width: 900px) 100vw, 528px"
-              className="object-contain"
-            />
-          </div>
         </section>
       </div>
     </>

@@ -54,6 +54,11 @@ const destinations: Record<string, Item> = {
     title: "Guides & How-To",
     blurb: "Money, heists, collectibles, cars and saves: how-to answers for Grand Theft Auto VI.",
   },
+  money: {
+    href: "/money",
+    title: "Money Methods",
+    blurb: "Three van-looting money methods: duplication near Hamlet, at your apartment and by a fence.",
+  },
   blog: {
     href: "/blog",
     title: "Blog",
@@ -91,7 +96,8 @@ const related: Record<Section, Section[]> = {
   community: ["news", "blog", "releaseDate"],
   blog: ["setting", "guides", "news"],
   faq: ["guides", "releaseDate", "platforms"],
-  guides: ["blog", "releaseDate", "faq"],
+  guides: ["money", "blog", "faq"],
+  money: ["guides", "easterEggs", "setting"],
   releaseDate: ["guides", "platforms", "editions"],
   platforms: ["releaseDate", "guides", "editions"],
 };

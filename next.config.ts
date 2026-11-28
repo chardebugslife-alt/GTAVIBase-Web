@@ -32,7 +32,23 @@ const nextConfig: NextConfig = {
   // Don't advertise the framework (and its version) in every response.
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Map tiles and pin icons never change at the same URL: cache for a year.
+      {
+        source: "/map-tiles-game/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        source: "/map-icons/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      // Marker data: serve from cache for a day, refresh in the background.
+      {
+        source: "/data/map.json",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
+    ];
   },
   // Permanent redirects for pages consolidated into deeper pillar articles, so
   // old inbound links and any indexed URLs keep working (301, preserving SEO).

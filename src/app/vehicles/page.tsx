@@ -12,7 +12,6 @@ import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import {
   vehicleCategories,
   ultimateEditionRides,
-  vehicleDisputes,
   brandParallels,
 } from "@/lib/guide-data";
 
@@ -163,14 +162,6 @@ export default function VehiclesPage() {
                 </Link>{" "}
                 for what each edition includes.
               </p>
-            </div>
-            <div className="max-w-3xl">
-              <h3 className="font-display text-2xl">Where sources disagree</h3>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
-                {vehicleDisputes.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-              </ul>
             </div>
           </div>
 

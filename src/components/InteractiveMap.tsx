@@ -87,6 +87,19 @@ const ISLAND_BOUNDS: [[number, number], [number, number]] = [
 
 const MEDIA_BASE = (process.env.NEXT_PUBLIC_MEDIA_BASE ?? "https://media.gtavibase.com").replace(/\/+$/, "");
 
+// Start downloading the map libraries as soon as this module loads, in parallel
+// with map.json, instead of after it arrives.
+const leafletReady =
+  typeof window === "undefined"
+    ? null
+    : import("leaflet")
+        .then(async (m) => {
+          // The cluster plugin looks for a global L, so set it before loading it.
+          (window as unknown as { L: unknown }).L = m.default;
+          await import("leaflet.markercluster");
+        })
+        .catch(() => null);
+
 export function InteractiveMap() {
   const el = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<MapData | null>(null);
@@ -115,16 +128,20 @@ export function InteractiveMap() {
       .catch(() => setError(true));
   }, []);
 
-  // Material Symbols draw the icons that have no game artwork.
+  // Material Symbols draw the icons that have no game artwork. Request only the
+  // glyphs this map uses (names must be sorted) instead of the full ~3,000-icon font.
   useEffect(() => {
-    if (document.getElementById("msr-font")) return;
+    if (!data || document.getElementById("msr-font")) return;
+    const names = new Set(["location_on", "tune", "chevron_left", "expand_more", "check", "remove", "search", "close"]);
+    for (const c of data.categories) if (!isBlip(c.icon)) names.add(materialName(c.icon));
     const l = document.createElement("link");
     l.id = "msr-font";
     l.rel = "stylesheet";
     l.href =
-      "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block";
+      "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block&icon_names=" +
+      [...names].sort().join(",");
     document.head.appendChild(l);
-  }, []);
+  }, [data]);
 
   const catById = useMemo(
     () => new Map(data?.categories.map((c) => [c.id, c]) ?? []),
@@ -147,9 +164,11 @@ export function InteractiveMap() {
   useEffect(() => {
     if (!data || !el.current) return;
     let map: LeafletNS.Map | undefined;
+    let offWheel: (() => void) | undefined;
     let cancelled = false;
     (async () => {
       const L = (await import("leaflet")).default;
+      await leafletReady;
       if (cancelled || !el.current) return;
       // Game units -> pixels: 1/32 per unit at zoom 0, as in the exported data.
       const crs = L.extend({}, L.CRS.Simple, {
@@ -159,12 +178,44 @@ export function InteractiveMap() {
         crs,
         minZoom: -1,
         maxZoom: 6,
-        zoomSnap: 0.25,
+        zoomSnap: 0.1,
+        zoomDelta: 1,
+        // Wheel/pinch zoom is handled below so it follows the fingers directly.
+        scrollWheelZoom: false,
+        inertiaDeceleration: 2000,
         zoomControl: false,
         attributionControl: false,
         preferCanvas: true,
       });
       L.control.zoom({ position: "bottomright" }).addTo(map);
+
+      // Smooth wheel / two-finger zoom: apply the scroll amount straight to the
+      // zoom each frame, without Leaflet's per-event zoom animation, which made
+      // trackpad pinch and scroll feel laggy. Pinch gestures (ctrlKey) send small
+      // deltas, so they get a larger multiplier than a mouse wheel.
+      const box = el.current;
+      let pending = 0;
+      let anchor: [number, number] = [0, 0];
+      let raf = 0;
+      const onWheel = (e: WheelEvent) => {
+        e.preventDefault();
+        const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
+        pending += -e.deltaY * unit * (e.ctrlKey ? 0.018 : 0.005);
+        const r = box.getBoundingClientRect();
+        anchor = [e.clientX - r.left, e.clientY - r.top];
+        if (!raf)
+          raf = requestAnimationFrame(() => {
+            raf = 0;
+            const z = map!.getZoom() + Math.max(-0.6, Math.min(0.6, pending));
+            pending = 0;
+            map!.setZoomAround(L.point(anchor[0], anchor[1]), z, { animate: false });
+          });
+      };
+      box.addEventListener("wheel", onWheel, { passive: false });
+      offWheel = () => {
+        box.removeEventListener("wheel", onWheel);
+        cancelAnimationFrame(raf);
+      };
       const ro = new ResizeObserver(() => map?.invalidateSize());
       ro.observe(el.current);
       roRef.current = ro;
@@ -173,14 +224,24 @@ export function InteractiveMap() {
       // Centre the island in the space to the right of the filter sidebar.
       const sidebar = window.matchMedia("(min-width: 1024px)").matches ? 320 : 0;
       const island = L.latLngBounds(ISLAND_BOUNDS);
-      const fit = map.getBoundsZoom(island, false, L.point(sidebar + 24, 24));
+      const fit = map.getBoundsZoom(island, false, L.point(sidebar + 8, 8));
+      // Start (and stop zooming out) a little closer than the full-island fit.
+      const startZoom = fit + 0.5;
       map.setMinZoom(fit);
       map.invalidateSize();
-      map.setView(island.getCenter(), fit, { animate: false });
+      map.setView(island.getCenter(), startZoom, { animate: false });
       // Shift the island right so it sits in the middle of the area beside the sidebar.
       map.panBy([-sidebar / 2, 0], { animate: false });
-      map.setMaxBounds(bounds.pad(2));
-      map.options.maxBoundsViscosity = 0.8;
+      // Lock panning to the island so only the map stays in frame. On desktop
+      // the west edge gets the sidebar's width of slack so the zoomed-out view
+      // can sit beside the sidebar instead of under it.
+      const lock = L.latLngBounds(ISLAND_BOUNDS).pad(0.03);
+      if (sidebar) {
+        const west = map.project(lock.getSouthWest(), fit).subtract([sidebar, 0]);
+        lock.extend(map.unproject(west, fit));
+      }
+      map.setMaxBounds(lock);
+      map.options.maxBoundsViscosity = 1;
 
       L.tileLayer(TILE_URL, {
         tileSize: 128,
@@ -190,6 +251,9 @@ export function InteractiveMap() {
         maxZoom: 6,
         noWrap: true,
         bounds,
+        updateWhenZooming: false,
+        updateWhenIdle: false,
+        keepBuffer: 2,
       }).addTo(map);
 
       // Make the plugin find Leaflet, then group nearby markers into zones that
@@ -201,6 +265,8 @@ export function InteractiveMap() {
       const shown = new Set<string>();
       const group = L.markerClusterGroup({
         chunkedLoading: true,
+        animate: false,
+        animateAddingMarkers: false,
         showCoverageOnHover: false,
         spiderfyOnMaxZoom: true,
         maxClusterRadius: 55,
@@ -218,10 +284,10 @@ export function InteractiveMap() {
       const esc = (s: string) =>
         s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
-      for (const m of data.markers) {
-        const cat = catById.get(m.c);
-        const color = cat?.color ?? "#e6007e";
-        const icon = cat && isBlip(cat.icon)
+      // One icon object per category, shared by every marker in it.
+      const iconFor = new Map<string, LeafletNS.Icon | LeafletNS.DivIcon>();
+      const makeIcon = (cat: Category | undefined, color: string) =>
+        cat && isBlip(cat.icon)
           ? L.icon({
               iconUrl: `/map-icons/${cat.icon}.webp`,
               iconSize: [28, 32],
@@ -235,16 +301,22 @@ export function InteractiveMap() {
               iconAnchor: [14, 14],
               popupAnchor: [0, -14],
             });
+
+      for (const m of data.markers) {
+        const cat = catById.get(m.c);
+        let icon = iconFor.get(m.c);
+        if (!icon) iconFor.set(m.c, (icon = makeIcon(cat, cat?.color ?? "#e6007e")));
         const dot = L.marker([m.y, m.x], { icon, title: m.n, riseOnHover: true });
-        const img = m.s
-          ? `<img src="${m.s.startsWith("http") ? m.s : MEDIA_BASE + m.s}" alt="" loading="lazy" style="width:100%;border-radius:6px;margin-bottom:6px" onerror="this.remove()">`
-          : "";
-        const link = m.u
-          ? `<a href="${esc(m.u)}" target="_blank" rel="noopener noreferrer" style="color:#c10068">Source</a>`
-          : "";
-        dot.bindPopup(
-          `<div style="min-width:180px;max-width:240px">${img}<strong>${esc(m.n)}</strong><div style="color:#6f6f6f;font-size:12px">${esc(cat?.name ?? m.c)}</div>${m.d ? `<p style="margin:6px 0 0;font-size:13px;line-height:1.4">${esc(m.d)}</p>` : ""}${link}</div>`,
-        );
+        // Popup HTML is built only when a pin is opened, not for all markers up front.
+        dot.bindPopup(() => {
+          const img = m.s
+            ? `<img src="${m.s.startsWith("http") ? m.s : MEDIA_BASE + m.s}" alt="" loading="lazy" style="width:100%;border-radius:6px;margin-bottom:6px" onerror="this.remove()">`
+            : "";
+          const link = m.u
+            ? `<a href="${esc(m.u)}" target="_blank" rel="noopener noreferrer" style="color:#c10068">Source</a>`
+            : "";
+          return `<div style="min-width:180px;max-width:240px">${img}<strong>${esc(m.n)}</strong><div style="color:#6f6f6f;font-size:12px">${esc(cat?.name ?? m.c)}</div>${m.d ? `<p style="margin:6px 0 0;font-size:13px;line-height:1.4">${esc(m.d)}</p>` : ""}${link}</div>`;
+        });
         (dots.get(m.c) ?? dots.set(m.c, []).get(m.c)!).push(dot);
       }
       const all: LeafletNS.Marker[] = [];
@@ -284,6 +356,7 @@ export function InteractiveMap() {
     })();
     return () => {
       cancelled = true;
+      offWheel?.();
       roRef.current?.disconnect();
       layerRef.current = null;
       api.current = null;

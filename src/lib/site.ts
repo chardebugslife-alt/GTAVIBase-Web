@@ -95,12 +95,23 @@ export const mainNav: NavItem[] = [
   { href: "/faq", label: "FAQ" },
 ];
 
+/** The only links shown in the header (desktop bar and mobile menu). */
+export const headerNav: NavItem[] = [
+  { href: "/map", label: "Map" },
+  { href: "/vehicles", label: "Vehicles" },
+  { href: "/news", label: "News" },
+  { href: "/money", label: "Money Methods" },
+  { href: "/easter-eggs", label: "Easter Eggs" },
+  { href: "/locations", label: "Item Locations" },
+];
+
 /** High-demand guides linked from the footer, mobile menu and sitemap. The
  *  desktop header row is already at its limit, so they stay out of mainNav. */
 export const guideNav: NavItem[] = [
   { href: "/release-date", label: "Release Date" },
   { href: "/platforms", label: "Platforms" },
   { href: "/guides", label: "Guides & How-To" },
+  { href: "/money", label: "Money Methods" },
   { href: "/missions", label: "Missions" },
   { href: "/easter-eggs", label: "Easter Eggs" },
   { href: "/locations", label: "Item Locations" },

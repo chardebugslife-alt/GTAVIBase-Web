@@ -209,12 +209,6 @@ export const ultimateEditionRides = {
   note: "The Enduro and Kayak are listed as Ultimate Edition safehouse vehicles. Reports differ on the rest, including whether the Stanier belongs to the Vintage Vice City Pack or the Ultimate Edition.",
 };
 
-export const vehicleDisputes: string[] = [
-  "Buying cars: reports conflict on whether there are dealerships or every car is stolen then registered. We could not settle it.",
-  "First-person driving: sources conflict on whether it is available.",
-  "Some pre-launch lists use real-world brand names (Ford, RAM, Jeep and others) that the game's own in-house brands replace. We omit those entries.",
-];
-
 export const brandParallels = {
   source: "GTABase",
   note: "This maps the game's in-house brands to real-world makers. Treat it as a guide to the style of each badge rather than a fact.",
