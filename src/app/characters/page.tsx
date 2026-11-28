@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
@@ -296,18 +297,11 @@ export default function CharactersPage() {
           </div>
         </section>
 
-        <section aria-labelledby="character-faq-heading" className="mt-12 max-w-3xl">
+        <section aria-labelledby="character-faq-heading" className="mt-12">
           <h2 id="character-faq-heading" className="font-display text-3xl">
             GTA 6 characters FAQ
           </h2>
-          <div className="mt-6 space-y-3">
-            {characterFaqs.map((f) => (
-              <div key={f.question} className="border border-line bg-surface p-6">
-                <h3 className="font-semibold text-foreground">{f.question}</h3>
-                <p className="mt-3 leading-relaxed text-muted">{f.answer}</p>
-              </div>
-            ))}
-          </div>
+          <FaqGrid items={characterFaqs} className="mt-6" />
           <p className="mt-6 text-muted">
             Want to see them in motion? Every character above appears in the
             official footage on our{" "}

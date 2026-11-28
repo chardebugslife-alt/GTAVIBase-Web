@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { AdInArticle } from "@/components/AdUnit";
 import {
@@ -211,17 +212,7 @@ export default function EditionsPage() {
           <h2 id="editions-faq" className="font-display text-3xl">
             Editions &amp; pricing FAQ
           </h2>
-          <div className="mt-6 space-y-3">
-            {editionFaqs.map((f) => (
-              <div
-                key={f.question}
-                className="border border-line bg-surface p-6"
-              >
-                <h3 className="font-semibold text-foreground">{f.question}</h3>
-                <p className="mt-3 leading-relaxed text-muted">{f.answer}</p>
-              </div>
-            ))}
-          </div>
+          <FaqGrid items={editionFaqs} className="mt-6" />
         </section>
 
         {/* Related internal links */}

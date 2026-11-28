@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { absoluteUrl, editorial } from "@/lib/site";
@@ -164,18 +165,11 @@ export default function CheatsPage() {
           </section>
         ))}
 
-        <section aria-labelledby="faq-h" className="mt-16 max-w-3xl">
+        <section aria-labelledby="faq-h" className="mt-16">
           <h2 id="faq-h" className="font-display text-3xl">
             GTA 6 cheats FAQ
           </h2>
-          <div className="mt-6 space-y-3">
-            {cheatsFaq.map((f) => (
-              <div key={f.question} className="border border-line bg-surface p-6">
-                <h3 className="font-semibold text-foreground">{f.question}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{f.answer}</p>
-              </div>
-            ))}
-          </div>
+          <FaqGrid items={cheatsFaq} className="mt-6" />
         </section>
       </article>
       <RelatedLinks current="cheats" />

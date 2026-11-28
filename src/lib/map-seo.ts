@@ -3,7 +3,7 @@ import mapData from "../../public/data/map.json";
 type Cat = { id: string; name: string; group: string; color: string; icon: string };
 type Mk = { n: string; c: string };
 const data = mapData as unknown as {
-  groups: { id: string; name: string }[];
+  groups: { id: string; name: string; color: string }[];
   categories: Cat[];
   markers: Mk[];
 };
@@ -15,10 +15,12 @@ export type MapCategory = {
   /** Distinct place names, capped; `more` is how many were left out. */
   names: string[];
   more: number;
+  icon: string;
+  color: string;
   /** Deep link that opens the map filtered to this category. */
   href: string;
 };
-export type MapGroup = { id: string; name: string; categories: MapCategory[] };
+export type MapGroup = { id: string; name: string; color: string; categories: MapCategory[] };
 
 const NAME_CAP = 24;
 
@@ -33,6 +35,7 @@ export const mapGroups: MapGroup[] = data.groups
   .map((g) => ({
     id: g.id,
     name: g.name,
+    color: g.color,
     categories: data.categories
       .filter((c) => c.group === g.id && byCat.has(c.id))
       .map((c) => {
@@ -44,6 +47,8 @@ export const mapGroups: MapGroup[] = data.groups
           count: all.length,
           names: distinct.slice(0, NAME_CAP),
           more: Math.max(0, distinct.length - NAME_CAP),
+          icon: c.icon,
+          color: c.color,
           href: `/map?category=${encodeURIComponent(c.id)}`,
         };
       }),

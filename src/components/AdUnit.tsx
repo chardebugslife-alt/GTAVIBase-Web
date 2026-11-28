@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { adsConfig, adsEnabled } from "@/lib/ads";
 
 declare global {
@@ -113,5 +114,35 @@ export function AdInArticle({ className = "" }: { className?: string }) {
       layout="in-article"
       className={className}
     />
+  );
+}
+
+/** Routes that skip the top-of-page banner (full-viewport tools like the map). */
+const NO_TOP_BANNER_ROUTES = ["/map"];
+
+/**
+ * Page-level banner used by the shared layout: one under the header and one
+ * above the footer on every page. Full-viewport pages such as the interactive
+ * map skip the top one so the map stays flush under the header; they still
+ * show the footer banner.
+ */
+export function PageBanner({
+  className = "",
+  position = "bottom",
+}: {
+  className?: string;
+  position?: "top" | "bottom";
+}) {
+  const pathname = usePathname();
+  if (
+    position === "top" &&
+    NO_TOP_BANNER_ROUTES.some((r) => pathname === r || pathname.startsWith(`${r}/`))
+  ) {
+    return null;
+  }
+  return (
+    <div className="mx-auto w-full max-w-6xl px-5">
+      <AdBanner className={className} />
+    </div>
   );
 }

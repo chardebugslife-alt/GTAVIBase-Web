@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FaqGrid } from "@/components/FaqGrid";
 import Image from "next/image";
 import { Countdown } from "@/components/Countdown";
 import { JsonLd } from "@/components/JsonLd";
@@ -304,21 +305,7 @@ export default function Home() {
             href="/faq"
             linkLabel="Full FAQ"
           />
-          <dl>
-            {faqs.slice(0, 4).map((f) => (
-              <div
-                key={f.question}
-                className="grid grid-cols-1 gap-x-12 gap-y-3 border-b border-line py-7 md:grid-cols-[minmax(0,340px)_minmax(0,1fr)]"
-              >
-                <dt className="text-[21px] font-semibold leading-[1.3] tracking-[-0.02em]">
-                  {f.question}
-                </dt>
-                <dd className="serif text-lg leading-[1.62] text-secondary">
-                  {f.answer}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <FaqGrid items={faqs.slice(0, 4)} className="mt-6" />
         </section>
       </div>
     </>

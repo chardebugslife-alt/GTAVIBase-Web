@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { absoluteUrl, editorial } from "@/lib/site";
@@ -315,18 +316,11 @@ export default function PlatformsPage() {
           </p>
         </section>
 
-        <section aria-labelledby="faq-heading" className="mt-12 max-w-3xl">
+        <section aria-labelledby="faq-heading" className="mt-12">
           <h2 id="faq-heading" className="font-display text-3xl">
             GTA 6 platforms FAQ
           </h2>
-          <div className="mt-6 space-y-3">
-            {platformFaqs.map((f) => (
-              <div key={f.question} className="border border-line bg-surface p-6">
-                <h3 className="font-semibold text-foreground">{f.question}</h3>
-                <p className="mt-3 leading-relaxed text-muted">{f.answer}</p>
-              </div>
-            ))}
-          </div>
+          <FaqGrid items={platformFaqs} className="mt-6" />
         </section>
 
         <section aria-labelledby="sources-heading" className="mt-12 border-t border-line pt-6">

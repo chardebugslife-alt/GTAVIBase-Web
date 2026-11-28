@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { JsonLd } from "@/components/JsonLd";
+import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import Link from "next/link";
 import {
@@ -273,18 +274,11 @@ export default function TrailersPage() {
           </div>
         </section>
 
-        <section aria-labelledby="trailer-faq-heading" className="mt-16 max-w-3xl">
+        <section aria-labelledby="trailer-faq-heading" className="mt-16">
           <h2 id="trailer-faq-heading" className="font-display text-3xl">
             GTA 6 trailer FAQ
           </h2>
-          <div className="mt-6 space-y-3">
-            {trailerFaqs.map((f) => (
-              <div key={f.question} className="border border-line bg-surface p-6">
-                <h3 className="font-semibold text-foreground">{f.question}</h3>
-                <p className="mt-3 leading-relaxed text-muted">{f.answer}</p>
-              </div>
-            ))}
-          </div>
+          <FaqGrid items={trailerFaqs} className="mt-6" />
         </section>
       </article>
       <RelatedLinks current="trailers" />

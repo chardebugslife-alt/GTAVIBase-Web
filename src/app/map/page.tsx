@@ -1,11 +1,50 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FaqGrid } from "@/components/FaqGrid";
 import { JsonLd } from "@/components/JsonLd";
 import { InteractiveMap } from "@/components/InteractiveMap";
 import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 import { settingFaqs } from "@/lib/data";
 import { mapGroups, mapTotals, whereAnswer } from "@/lib/map-seo";
+import { GROUP_ICON, isBlip, materialName } from "@/lib/map-icons";
+
+const iconNames = [
+  ...new Set([
+    "chevron_right",
+    ...Object.values(GROUP_ICON),
+    ...mapGroups.flatMap((g) =>
+      g.categories.filter((c) => !isBlip(c.icon)).map((c) => materialName(c.icon)),
+    ),
+  ]),
+]
+  .sort()
+  .join(",");
+
+/** Shared tile: every icon sits on a soft tint of its own colour. */
+const tint = (color: string) => ({
+  background: `color-mix(in srgb, ${color} 14%, transparent)`,
+});
+
+/** Game blip artwork where it exists, otherwise a Material glyph in the category colour. */
+function CategoryIcon({ icon, color }: { icon: string; color: string }) {
+  return (
+    <span
+      aria-hidden
+      className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
+      style={tint(color)}
+    >
+      {isBlip(icon) ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={`/map-icons/${icon}.webp`} alt="" width={26} height={30} loading="lazy" />
+      ) : (
+        <span className="msr text-[26px]" style={{ color }}>
+          {materialName(icon)}
+        </span>
+      )}
+    </span>
+  );
+}
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Map: Where to Find Every Location, Collectible & Secret",
@@ -56,42 +95,65 @@ export default function MapPage() {
       <h1 className="sr-only">GTA 6 Map: where to find every location, collectible and secret</h1>
       <InteractiveMap />
 
+      {/* Material Symbols for categories without game blip artwork; only the
+          glyphs used below are requested (names must be sorted). */}
+      <link
+        rel="stylesheet"
+        href={`https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block&icon_names=${iconNames}`}
+      />
+
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-5 sm:py-16">
-        <h2 className="font-display text-3xl sm:text-4xl">Where can I find&hellip; in GTA 6?</h2>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">
-          The map above plots {mapTotals.markers.toLocaleString("en-US")} locations in{" "}
-          {mapTotals.categories} categories across Vice City and the rest of Leonida. Drag to
-          pan, scroll or pinch to zoom, and use the filters to show or hide any category.
-          Nearby pins group into numbered zones that split apart as you zoom in. Below, every
-          category has a quick answer and a link that opens the map filtered to it. Positions
-          are community-compiled and may change as the game is explored.
+        <h2 className="font-display text-3xl sm:text-4xl">Browse the GTA 6 map by category</h2>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
+          {mapTotals.markers.toLocaleString("en-US")} locations in {mapTotals.categories}{" "}
+          categories across Vice City and Leonida. Pick one to open the map filtered to it.
+          Positions are community-compiled and may change as the game is explored.
         </p>
 
         {mapGroups.map((g) => (
-          <section key={g.id} id={g.id} className="mt-12" aria-labelledby={`${g.id}-h`}>
-            <h2 id={`${g.id}-h`} className="font-display text-2xl sm:text-3xl">
-              {g.name} locations in GTA 6
-            </h2>
-            <div className="mt-5 grid gap-5 md:grid-cols-2">
+          <section key={g.id} id={g.id} className="mt-10" aria-labelledby={`${g.id}-h`}>
+            <div className="flex items-center gap-3 border-b border-line pb-3">
+              <span
+                aria-hidden
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
+                style={tint(g.color)}
+              >
+                <span className="msr text-[26px]" style={{ color: g.color }}>
+                  {GROUP_ICON[g.id] ?? "location_on"}
+                </span>
+              </span>
+              <h2 id={`${g.id}-h`} className="text-xl font-semibold sm:text-2xl">
+                {g.name}
+              </h2>
+              <span className="ml-auto text-sm text-muted">
+                {g.categories.reduce((n, c) => n + c.count, 0).toLocaleString("en-US")} locations
+              </span>
+            </div>
+            <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {g.categories.map((c) => (
-                <article key={c.id} id={c.id} className="rounded-xl border border-line p-5">
-                  <h3 className="text-lg font-semibold">Where to find {c.name.toLowerCase()} in GTA 6</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{whereAnswer(c)}</p>
-                  {c.names.length > 1 && (
-                    <p className="mt-3 text-sm leading-relaxed text-secondary">
-                      {c.names.join(" · ")}
-                      {c.more > 0 ? ` · and ${c.more} more` : ""}
-                    </p>
-                  )}
+                <li key={c.id} id={c.id}>
                   <Link
                     href={c.href}
-                    className="mt-4 inline-block text-sm font-semibold text-accent-deep underline"
+                    title={`Show ${c.name.toLowerCase()} on the GTA 6 map`}
+                    className="group flex items-center gap-3 rounded-xl border border-line px-4 py-3 transition-colors hover:border-accent-deep hover:bg-surface"
                   >
-                    Show {c.name.toLowerCase()} on the map
+                    <CategoryIcon icon={c.icon} color={c.color} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-semibold">{c.name}</span>
+                      <span className="block text-sm text-muted">
+                        {c.count.toLocaleString("en-US")} {c.count === 1 ? "location" : "locations"}
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden
+                      className="msr text-[20px] text-muted transition-transform group-hover:translate-x-0.5"
+                    >
+                      chevron_right
+                    </span>
                   </Link>
-                </article>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         ))}
 
@@ -99,14 +161,7 @@ export default function MapPage() {
           <h2 id="faq-h" className="font-display text-2xl sm:text-3xl">
             GTA 6 map questions
           </h2>
-          <div className="mt-5 space-y-3">
-            {mapFaqs.map((f) => (
-              <details key={f.question} className="rounded-xl border border-line p-4">
-                <summary className="cursor-pointer font-semibold">{f.question}</summary>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{f.answer}</p>
-              </details>
-            ))}
-          </div>
+          <FaqGrid items={mapFaqs} className="mt-5" />
         </section>
       </div>
     </>

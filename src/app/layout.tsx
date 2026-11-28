@@ -6,7 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { ReadingProgress } from "@/components/ReadingProgress";
-import { AdBanner } from "@/components/AdUnit";
+import { PageBanner } from "@/components/AdUnit";
 import { adsConfig, adsEnabled } from "@/lib/ads";
 import { siteConfig, absoluteUrl, sameAsProfiles } from "@/lib/site";
 
@@ -132,18 +132,14 @@ export default function RootLayout({
         <Header />
         {/* In-page banner at the top of every page's content. Renders nothing
             until a horizontal ad slot id is configured. */}
-        <div className="mx-auto w-full max-w-6xl px-5">
-          <AdBanner className="mt-6" />
-        </div>
+        <PageBanner position="top" className="mt-6" />
 
         <main id="main" className="flex-1">
           {children}
         </main>
 
         {/* Unobtrusive site-wide banner above the footer. */}
-        <div className="mx-auto w-full max-w-6xl px-5">
-          <AdBanner className="mt-16" />
-        </div>
+        <PageBanner className="mt-16" />
 
         <Footer />
 

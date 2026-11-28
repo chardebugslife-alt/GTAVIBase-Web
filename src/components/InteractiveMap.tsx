@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type * as LeafletNS from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { GROUP_ICON, isBlip, materialName } from "@/lib/map-icons";
 
 type Group = { id: string; name: string; color: string };
 type Category = { id: string; name: string; group: string; color: string; icon: string };
@@ -46,23 +47,6 @@ const MAP_BOUNDS: [[number, number], [number, number]] = [
   [-9088, -11008],
   [11008, 5119],
 ];
-
-/** Material Symbols stand in for categories that have no game blip artwork. */
-const MATERIAL_ALIAS: Record<string, string> = { "crossed-pistols": "target", "kevlar-vest": "shield" };
-const GROUP_ICON: Record<string, string> = {
-  properties: "home",
-  robberies: "payments",
-  activities: "sports_esports",
-  collectibles: "stars",
-  "collectible-cards": "style",
-  vehicles: "directions_car",
-  weapons: "target",
-  style: "checkroom",
-  "food-drink": "restaurant",
-  "local-places": "location_on",
-};
-const isBlip = (icon: string) => icon.startsWith("game-blip-");
-const materialName = (icon: string) => MATERIAL_ALIAS[icon] ?? icon;
 
 function CatIcon({ cat, size = 22 }: { cat: Category; size?: number }) {
   if (isBlip(cat.icon))
@@ -244,7 +228,25 @@ export function InteractiveMap() {
       map.setMaxBounds(lock);
       map.options.maxBoundsViscosity = 1;
 
+      // Low-detail underlay: the 99 coarsest tiles (~700KB), loaded once up front and
+      // stretched across every zoom, so while
+      // sharper tiles are still arriving the view shows a blurry map rather than
+      // flat sea-coloured gaps.
       L.tileLayer(TILE_URL, {
+        tileSize: 128,
+        zoomOffset: 1,
+        minZoom: -1,
+        maxNativeZoom: 1,
+        maxZoom: 6,
+        noWrap: true,
+        bounds,
+        zIndex: 1,
+        updateWhenIdle: true,
+        keepBuffer: 4,
+      }).addTo(map);
+
+      L.tileLayer(TILE_URL, {
+        zIndex: 2,
         tileSize: 128,
         zoomOffset: 1,
         minZoom: -1,

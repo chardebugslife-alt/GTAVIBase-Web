@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { faqs, editionFaqs } from "@/lib/data";
@@ -25,7 +26,7 @@ export default function FaqPage() {
       />
       <JsonLd data={faqPageJsonLd(allFaqs)} />
 
-      <article className="mx-auto max-w-3xl px-5 py-16">
+      <article className="mx-auto max-w-4xl px-5 py-16">
         <header>
           <p className="text-sm uppercase tracking-wider text-teal">
             GTA VI Guide
@@ -44,16 +45,9 @@ export default function FaqPage() {
           </p>
         </header>
 
-        <div className="mt-12 space-y-3">
-          {allFaqs.map((f) => (
-            <div key={f.question} className="border border-line bg-surface p-6">
-              <h2 className="font-semibold text-foreground">{f.question}</h2>
-              <p className="mt-3 leading-relaxed text-muted">{f.answer}</p>
-            </div>
-          ))}
-        </div>
+        <FaqGrid items={allFaqs} heading="h2" className="mt-12" />
       </article>
-      <RelatedLinks current="faq" className="mx-auto max-w-3xl px-5" />
+      <RelatedLinks current="faq" className="mx-auto max-w-4xl px-5" />
     </>
   );
 }
