@@ -153,11 +153,7 @@ export default function EasterEggsPage() {
           </p>
         </section>
 
-        <SourceList sources={guideSources.eggs} checked={guideDataCheckedLabel}>
-          {" "}
-          Several of these outlets lean on the same social posts, so agreement
-          between them is weaker evidence than it looks.
-        </SourceList>
+        <SourceList sources={guideSources.eggs} />
       </div>
       <RelatedLinks current="easterEggs" className="mx-auto max-w-5xl px-4 sm:px-5" />
     </>

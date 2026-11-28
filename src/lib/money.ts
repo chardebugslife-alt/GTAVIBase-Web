@@ -1,130 +1,67 @@
 /**
- * GTA 6 money-method guide at /money. Compiled from the AvrgGmr video
- * walkthrough; descriptions are restated without added commentary.
+ * GTA 6 money-method guide at /money. Descriptions are restated without added
+ * commentary.
  */
 export type MoneyMethod = {
   id: string;
   name: string;
   /** Keyword-bearing heading shown on the page. */
   heading: string;
-  /** Video timestamps as m:ss strings. */
-  start: string;
-  end: string;
   /** One-sentence quotable summary (also used in structured data). */
   summary: string;
-  /** Numbered steps, restated from the walkthrough. */
+  /** Numbered steps, restated step by step. */
   steps: string[];
-  /** Facts stated in the walkthrough, as short bullets. */
-  facts: string[];
+  /** Optional reference image shown under a step, keyed by step index. */
+  stepImages?: Record<number, { src: string; alt: string }>;
 };
 
 export const moneyUpdated = "2026-11-28";
 export const moneyUpdatedLabel = "November 28, 2026";
 
 export const moneyIntro =
-  "This page lists three money methods for Grand Theft Auto VI that rely on looting vans and respawning their contents. The walkthrough they come from covers each one from Chapter 2 onwards. Each method below gives its summary, steps and video timestamps.";
+  "Looking for the best money method in GTA 6, or the quickest way to make money in GTA6? This van duplication method is a fast GTA VI money glitch that doubles your cash by dropping and picking up your bags. It works from Chapter 2 onwards, and the steps are below.";
 
 export const moneyMethods: MoneyMethod[] = [
   {
     id: "van-duplication",
     name: "Van duplication",
-    heading: "Method 1: Van duplication money method",
-    start: "0:28",
-    end: "6:26",
+    heading: "Van duplication money method",
     summary:
       "Two teddy-bear vans are positioned inside a warehouse near Hamlet to force a duplication, giving four vans to loot for nearly $11,000 every 20 seconds.",
     steps: [
-      "Go to the warehouse near Hamlet shown in the video.",
-      "Position the two teddy-bear vans inside the warehouse as shown.",
-      "The positioning forces a duplication, which results in four vans.",
-      "Loot the four vans.",
+      "Go to the warehouse near Hamlet.",
+      "Take the product from the back of the van.",
+      "Switch character and then switch back. You will notice the product has spawned back.",
+      "Repeat until you have filled both bags up.",
+      "Crouch and drop both bags.",
+      "WITHOUT moving the left analog stick, use the right analog stick to look at your bags and pick them up. You will notice that once you have picked them up, your money has doubled.",
+      "Repeat until the method has been patched by Rockstar.",
     ],
-    facts: [
-      "Payout: nearly $11,000 every 20 seconds.",
-      "Vans: two teddy-bear vans become four after the duplication.",
-      "Location: an iconic warehouse near Hamlet.",
-      "The same section of the video covers creating stash bags of \"infinite\" value: while carrying a full bag, double-tap the loot prompt.",
-    ],
-  },
-  {
-    id: "apartment",
-    name: "At your apartment",
-    heading: "Method 2: Money method at your apartment",
-    start: "6:27",
-    end: "9:13",
-    summary:
-      "Stolen loot vans are parked in the player's apartment parking spaces; the vans' contents respawn after looping around the block or switching characters.",
-    steps: [
-      "Park the stolen loot vans in your apartment parking spaces.",
-      "Loop around the block, or switch characters.",
-      "The vans' contents respawn.",
-      "Loot the vans again.",
-    ],
-    facts: [
-      "Location: the parking spaces at your apartment (safe house).",
-      "Respawn triggers: looping around the block or switching characters.",
-    ],
-  },
-  {
-    id: "fence",
-    name: "By a fence",
-    heading: "Method 3: Money method by a fence",
-    start: "9:14",
-    end: "11:05",
-    summary:
-      "A garage near a fence location (such as Port Gellhorn) is used with the Scooter Bros app: after looting the van, the player drives into the garage and resets the vehicle, which respawns the bricks in the van.",
-    steps: [
-      "Loot the van near a fence location, such as Port Gellhorn.",
-      "Drive the van into the nearby garage.",
-      "Use the Scooter Bros app to reset the vehicle.",
-      "The bricks in the van respawn.",
-      "Loot the van again.",
-    ],
-    facts: [
-      "Location: a garage near a fence, for example at Port Gellhorn.",
-      "Respawn trigger: resetting the vehicle through the Scooter Bros app.",
-      "Character switching is not used in this method.",
-    ],
+    stepImages: {
+      0: {
+        src: "/images/money-van-duplication-step-1.webp",
+        alt: "GTA 6 map showing the warehouse location near Hamlet in South Vice-Dale County",
+      },
+      1: {
+        src: "/images/money-van-duplication-step-2.webp",
+        alt: "Player character taking the product from the back of a teddy-bear van in GTA 6",
+      },
+      2: {
+        src: "/images/money-van-duplication-step-3.webp",
+        alt: "GTA 6 character switch screen showing the Jason and Lucia portraits with the R1 switch prompt",
+      },
+      3: {
+        src: "/images/money-van-duplication-step-4.webp",
+        alt: "Player character looting a teddy-bear van inside the warehouse in GTA 6, with a $12,000 stash and a +$1,200 pickup",
+      },
+      4: {
+        src: "/images/money-van-duplication-step-5.webp",
+        alt: "Player character crouching to drop both bags on the ground in GTA 6",
+      },
+      5: {
+        src: "/images/money-van-duplication-step-6.webp",
+        alt: "Player character carrying both bags after picking them up in GTA 6, with the balance showing $57,600",
+      },
+    },
   },
 ];
-
-export type MoneyFaq = { question: string; answer: string };
-
-export const moneyFaq: MoneyFaq[] = [
-  {
-    question: "How do you make money in GTA 6?",
-    answer:
-      "Three methods covered in one walkthrough are van duplication near Hamlet, looting vans parked at your apartment, and looting a van next to a fence such as Port Gellhorn. Each relies on the contents of loot vans respawning.",
-  },
-  {
-    question: "What is the GTA 6 van duplication method?",
-    answer:
-      "Two teddy-bear vans are positioned inside a warehouse near Hamlet to force a duplication, which results in four vans to loot. The walkthrough reports nearly $11,000 every 20 seconds.",
-  },
-  {
-    question: "Where is the GTA 6 infinite money spot at the apartment?",
-    answer:
-      "The parking spaces at your own apartment. Loot vans parked there respawn their contents after you loop around the block or switch characters.",
-  },
-  {
-    question: "How does the Scooter Bros app work in the fence money method?",
-    answer:
-      "After looting the van, the player drives it into a garage near a fence (for example at Port Gellhorn) and uses the Scooter Bros app to reset the vehicle. The reset respawns the bricks in the van.",
-  },
-  {
-    question: "From which chapter can you use these money methods?",
-    answer:
-      "The walkthrough covers all three methods from Chapter 2 onwards.",
-  },
-  {
-    question: "What is the GTA 6 infinite stash bag?",
-    answer:
-      "A technique in the van-duplication section: while carrying a full bag, double-tapping the loot prompt creates a stash bag of \"infinite\" value.",
-  },
-];
-
-export const moneySource = {
-  title: "GTA 6 money methods walkthrough",
-  publisher: "AvrgGmr (YouTube)",
-  url: "https://www.youtube.com/@avrg-gmr",
-};

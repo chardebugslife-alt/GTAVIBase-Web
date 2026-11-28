@@ -74,14 +74,26 @@ export function AdUnit({
   );
 }
 
+/**
+ * Banner sizing. `format="horizontal"` makes AdSense pick a banner-shaped
+ * creative that fits the container: 320x50/100 on phones, 468 to 728x90 on
+ * tablets, up to 970x90/250 on desktop. `full-width-responsive` is OFF on
+ * purpose: on phones it forces the slot to the full screen width and a square
+ * height (390px tall), which is not a banner. The reserved height covers the
+ * tallest common phone banner (100px) without cropping anything: never clip the
+ * ad itself (maxHeight/overflow tricks breach AdSense policy), so no max height.
+ */
+const BANNER_STYLE: React.CSSProperties = { minHeight: 100 };
+
 /** Wide, responsive banner — good above the footer or between sections. */
 export function AdBanner({ className = "" }: { className?: string }) {
   return (
     <AdUnit
       slot={adsConfig.slots.horizontal}
-      format="auto"
+      format="horizontal"
+      responsive={false}
       className={className}
-      style={{ minHeight: 90, maxHeight: 280 }}
+      style={BANNER_STYLE}
     />
   );
 }
@@ -109,7 +121,7 @@ export function AdSidebar({
 export function AdInArticle({ className = "" }: { className?: string }) {
   // Without a dedicated fluid in-article unit, use the responsive banner unit.
   if (!adsConfig.slots.inArticle) {
-    return <AdUnit slot={adsConfig.slots.horizontal} format="auto" className={className} style={{ minHeight: 90, maxHeight: 280 }} />;
+    return <AdUnit slot={adsConfig.slots.horizontal} format="horizontal" responsive={false} className={className} style={BANNER_STYLE} />;
   }
   return (
     <AdUnit
@@ -126,7 +138,7 @@ export function AdInArticle({ className = "" }: { className?: string }) {
  * itself, so when ads are off the gap disappears with it.
  */
 export function AdBreak({ className = "" }: { className?: string }) {
-  return <AdBanner className={`my-12 ${className}`} />;
+  return <AdBanner className={`my-8 sm:my-12 ${className}`} />;
 }
 
 /** Routes that skip the top-of-page banner (full-viewport tools like the map). */

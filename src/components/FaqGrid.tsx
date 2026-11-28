@@ -1,8 +1,8 @@
 type Faq = { question: string; answer: string };
 
 /**
- * FAQ list, always expanded and laid out in columns (two on tablet and up) so
- * long lists don't stack into one tall column. Cards fill column by column.
+ * FAQ list, always expanded and laid out in two even columns from tablet up
+ * (one on phones). Cards sit in aligned rows and stretch to equal height.
  */
 export function FaqGrid({
   items,
@@ -14,11 +14,11 @@ export function FaqGrid({
   className?: string;
 }) {
   return (
-    <div className={`gap-4 sm:columns-2 ${className}`}>
+    <div className={`grid gap-4 sm:grid-cols-2 ${className}`}>
       {items.map((f) => (
         <div
           key={f.question}
-          className="mb-4 break-inside-avoid border border-line bg-surface p-5"
+          className="border border-line bg-surface p-5"
         >
           <Heading className="font-semibold leading-snug text-foreground">
             {f.question}

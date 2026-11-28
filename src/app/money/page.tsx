@@ -1,35 +1,61 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { JsonLd } from "@/components/JsonLd";
-import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
-import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
+import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { absoluteUrl, editorial } from "@/lib/site";
 import {
   moneyMethods,
-  moneyFaq,
   moneyIntro,
   moneyUpdated,
   moneyUpdatedLabel,
-  moneySource,
 } from "@/lib/money";
 import { AdBreak } from "@/components/AdUnit";
 
-export const metadata: Metadata = pageMetadata({
-  title: "GTA 6 Money Methods: Van Duplication, Apartment & Fence",
-  description:
-    "Three GTA 6 money methods from Chapter 2: van duplication near Hamlet (nearly $11,000 every 20 seconds), vans at your apartment, and the Scooter Bros fence method at Port Gellhorn. Steps and timestamps.",
-  path: "/money",
-});
+const moneyKeywords = [
+  "best money method gta 6",
+  "best money method gta6",
+  "best money method GTA VI",
+  "best way to make money gta 6",
+  "quickest way to make money gta 6",
+  "quickest way to make money gta6",
+  "fastest way to make money gta 6",
+  "fastest money method gta 6",
+  "easiest way to make money gta 6",
+  "gta 6 money method",
+  "gta 6 money glitch",
+  "gta 6 infinite money",
+  "gta 6 infinite money glitch",
+  "gta 6 duplication glitch",
+  "gta 6 money farm",
+  "gta 6 unlimited money",
+  "gta 6 how to get rich fast",
+  "gta 6 make money fast",
+  "gta 6 van duplication",
+  "gta vi money method",
+];
+
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Best Money Method in GTA 6: Quickest Way to Make Money (GTA6)",
+    description:
+      "The best money method in GTA 6 and the quickest way to make money in GTA6: a step-by-step van duplication guide that doubles your cash, from the warehouse near Hamlet.",
+    path: "/money",
+  }),
+  keywords: moneyKeywords,
+};
 
 function moneyJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "GTA 6 Money Methods: Van Duplication, Apartment and Fence",
+    headline: "Best Money Method in GTA 6: Quickest Way to Make Money",
+    alternativeHeadline: "GTA 6 Money Method: Van Duplication",
+    keywords: moneyKeywords.join(", "),
     description:
-      "Three Grand Theft Auto VI money methods that use looting vans and respawning contents.",
+      "A Grand Theft Auto VI money method that uses looting vans and respawning contents.",
     url: absoluteUrl("/money"),
     mainEntityOfPage: absoluteUrl("/money"),
     dateModified: moneyUpdated,
@@ -37,7 +63,6 @@ function moneyJsonLd() {
     about: { "@type": "VideoGame", name: "Grand Theft Auto VI" },
     author: { "@type": "Organization", name: editorial.author },
     publisher: { "@type": "Organization", name: "GTA VI Base", url: absoluteUrl("/") },
-    isBasedOn: moneySource.url,
     hasPart: moneyMethods.map((m) => ({
       "@type": "HowTo",
       name: m.heading,
@@ -62,7 +87,6 @@ export default function MoneyPage() {
         ])}
       />
       <JsonLd data={moneyJsonLd()} />
-      <JsonLd data={faqPageJsonLd(moneyFaq)} />
 
       <article className="mx-auto max-w-4xl px-5 py-16">
         <nav className="text-sm text-muted">
@@ -72,9 +96,8 @@ export default function MoneyPage() {
           / <span className="text-foreground">Money methods</span>
         </nav>
         <header className="mt-3">
-          <p className="text-sm uppercase tracking-wider text-teal">GTA VI Guide</p>
-          <h1 className="mt-2 font-display text-5xl sm:text-6xl">
-            <span className="gradient-text">GTA 6 Money Methods</span>
+          <h1 className="font-display text-5xl sm:text-6xl">
+            <span className="gradient-text">GTA 6 Money Method</span>
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
             {moneyIntro}
@@ -83,56 +106,6 @@ export default function MoneyPage() {
             Updated {moneyUpdatedLabel} &middot; {editorial.author}
           </p>
         </header>
-
-        <section aria-labelledby="summary-h" className="mt-10 max-w-3xl">
-          <h2 id="summary-h" className="font-display text-3xl">
-            Money methods at a glance
-          </h2>
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full border border-line text-left text-sm">
-              <thead className="bg-surface text-foreground">
-                <tr>
-                  <th className="p-3 font-semibold">Method</th>
-                  <th className="p-3 font-semibold">Where</th>
-                  <th className="p-3 font-semibold">Respawn trigger</th>
-                  <th className="p-3 font-semibold">Video</th>
-                </tr>
-              </thead>
-              <tbody className="text-muted">
-                <tr className="border-t border-line">
-                  <td className="p-3">
-                    <a href="#van-duplication" className="text-pink hover:underline">
-                      Van duplication
-                    </a>
-                  </td>
-                  <td className="p-3">Warehouse near Hamlet</td>
-                  <td className="p-3">Duplication of two teddy-bear vans into four</td>
-                  <td className="p-3">0:28&ndash;6:26</td>
-                </tr>
-                <tr className="border-t border-line">
-                  <td className="p-3">
-                    <a href="#apartment" className="text-pink hover:underline">
-                      At your apartment
-                    </a>
-                  </td>
-                  <td className="p-3">Apartment parking spaces</td>
-                  <td className="p-3">Looping the block or switching characters</td>
-                  <td className="p-3">6:27&ndash;9:13</td>
-                </tr>
-                <tr className="border-t border-line">
-                  <td className="p-3">
-                    <a href="#fence" className="text-pink hover:underline">
-                      By a fence
-                    </a>
-                  </td>
-                  <td className="p-3">Garage near a fence (Port Gellhorn)</td>
-                  <td className="p-3">Vehicle reset in the Scooter Bros app</td>
-                  <td className="p-3">9:14&ndash;11:05</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
 
         {moneyMethods.map((m, i) => (
           <Fragment key={m.id}>
@@ -146,51 +119,33 @@ export default function MoneyPage() {
               <h2 id={`${m.id}-h`} className="font-display text-3xl">
                 {m.heading}
               </h2>
-              <p className="mt-1 text-xs uppercase tracking-wider text-teal">
-                Video {m.start} &ndash; {m.end}
-              </p>
               <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">
                 {m.summary}
               </p>
               <h3 className="mt-6 font-semibold text-foreground">Steps</h3>
               <ol className="mt-2 max-w-3xl list-decimal space-y-1.5 pl-6 leading-relaxed text-muted">
-                {m.steps.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
+                {m.steps.map((s, i) => {
+                  const img = m.stepImages?.[i];
+                  return (
+                    <li key={s}>
+                      {s}
+                      {img && (
+                        <Image
+                          src={img.src}
+                          alt={img.alt}
+                          width={2000}
+                          height={1133}
+                          sizes="(min-width: 768px) 768px, 100vw"
+                          className="mt-3 h-auto w-full rounded-xl border border-white/10"
+                        />
+                      )}
+                    </li>
+                  );
+                })}
               </ol>
-              <h3 className="mt-6 font-semibold text-foreground">Details</h3>
-              <ul className="mt-2 max-w-3xl list-disc space-y-1.5 pl-6 leading-relaxed text-muted">
-                {m.facts.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
             </section>
           </Fragment>
         ))}
-
-        <section aria-labelledby="faq-h" className="mt-16">
-          <h2 id="faq-h" className="font-display text-3xl">
-            GTA 6 money methods FAQ
-          </h2>
-          <FaqGrid items={moneyFaq} className="mt-6" />
-        </section>
-
-        <section className="mt-14 border-t border-line pt-6">
-          <h2 className="text-xs uppercase tracking-wider text-teal">Source</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted">
-            Compiled from the{" "}
-            <a
-              href={moneySource.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-pink hover:underline"
-            >
-              {moneySource.title}
-            </a>{" "}
-            by {moneySource.publisher}. Rockstar Games has not published these
-            methods. Last updated {moneyUpdatedLabel}.
-          </p>
-        </section>
       </article>
       <RelatedLinks current="money" />
     </>

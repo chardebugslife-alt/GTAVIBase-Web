@@ -57,7 +57,7 @@ const destinations: Record<string, Item> = {
   money: {
     href: "/money",
     title: "Money Methods",
-    blurb: "Three van-looting money methods: duplication near Hamlet, at your apartment and by a fence.",
+    blurb: "The van duplication money method near Hamlet, step by step.",
   },
   cheats: {
     href: "/cheats",

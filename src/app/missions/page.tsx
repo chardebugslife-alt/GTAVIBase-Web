@@ -158,7 +158,7 @@ export default function MissionsPage() {
           </p>
         </section>
 
-        <SourceList sources={guideSources.missions} checked={guideDataCheckedLabel} />
+        <SourceList sources={guideSources.missions} />
       </div>
       <RelatedLinks current="missions" className="mx-auto max-w-5xl px-4 sm:px-5" />
     </>

@@ -118,14 +118,14 @@ export default function GuidesPage() {
               <h2 id={`${slug(cat)}-h`} className="font-display text-3xl">
                 {cat}
               </h2>
-              <div className="mt-6 gap-4 sm:columns-2">
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 {guideQuestions
                   .filter((q) => q.category === cat)
                   .map((q) => (
                     <div
                       key={q.id}
                       id={q.id}
-                      className="mb-4 break-inside-avoid scroll-mt-24 border border-line bg-surface p-5"
+                      className="scroll-mt-24 border border-line bg-surface p-5"
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <h3 className="font-semibold text-foreground">{q.question}</h3>

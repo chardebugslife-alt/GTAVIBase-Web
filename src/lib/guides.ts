@@ -34,7 +34,7 @@ export const guideQuestions: GuideQuestion[] = [
     category: "Money & progression",
     question: "How to make money fast in GTA 6",
     known:
-      "Rockstar has not published money methods. Three van-looting methods (van duplication near Hamlet, vans at your apartment, and the Scooter Bros fence method) are covered on our money methods page.",
+      "Rockstar has not published money methods. A van-looting method (van duplication near Hamlet) is covered on our money methods page.",
     link: { href: "/money", label: "GTA 6 money methods" },
     status: "live",
   },

@@ -252,3 +252,9 @@ p {
 
 /* Ocean blue behind the map, so any area without tiles blends in (not grey). */
 .leaflet-container { background: #2e90b0; }
+
+/* Collapse an ad frame (label, border and margins) when AdSense has nothing to
+   show, so unfilled slots leave no empty box behind. */
+aside[aria-label="Advertisement"]:has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}

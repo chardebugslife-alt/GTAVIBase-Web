@@ -110,7 +110,6 @@ export default function MapPage() {
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
           {mapTotals.markers.toLocaleString("en-US")} locations in {mapTotals.categories}{" "}
           categories across Vice City and Leonida. Pick one to open the map filtered to it.
-          Positions are community-compiled and may change as the game is explored.
         </p>
 
         {mapGroups.map((g, i) => (
