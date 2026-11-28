@@ -6,16 +6,16 @@ import { InteractiveMap } from "@/components/InteractiveMap";
 import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 import { settingFaqs } from "@/lib/data";
-import { mapGroups, mapTotals, whereAnswer } from "@/lib/map-seo";
+import { mapGroups, mapTotals, whereAnswer, mapMaterialIcons } from "@/lib/map-seo";
 import { GROUP_ICON, isBlip, materialName } from "@/lib/map-icons";
 
+/** One font request for the whole page, shared with the interactive map (id
+ *  "msr-font", which the map checks before adding its own). Names must be sorted. */
 const iconNames = [
   ...new Set([
-    "chevron_right",
+    "location_on", "tune", "chevron_left", "chevron_right", "expand_more", "check", "remove", "search", "close",
     ...Object.values(GROUP_ICON),
-    ...mapGroups.flatMap((g) =>
-      g.categories.filter((c) => !isBlip(c.icon)).map((c) => materialName(c.icon)),
-    ),
+    ...mapMaterialIcons,
   ]),
 ]
   .sort()
@@ -98,6 +98,7 @@ export default function MapPage() {
       {/* Material Symbols for categories without game blip artwork; only the
           glyphs used below are requested (names must be sorted). */}
       <link
+        id="msr-font"
         rel="stylesheet"
         href={`https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block&icon_names=${iconNames}`}
       />

@@ -67,3 +67,12 @@ export function whereAnswer(c: MapCategory): string {
   const use = ` Open the map, tick only "${c.name}" in the filters and every location appears as a pin; zoom in to split the clusters into single spots.`;
   return eg && new Set(c.names).size > 1 ? `${lead} Spots include ${eg}.${use}` : `${lead}${use}`;
 }
+
+/** Material Symbol glyphs needed anywhere on the map page (names unsorted). */
+export const mapMaterialIcons: string[] = [
+  ...new Set(
+    data.categories
+      .filter((c) => !c.icon.startsWith("game-blip-"))
+      .map((c) => ({ "crossed-pistols": "target", "kevlar-vest": "shield" } as Record<string, string>)[c.icon] ?? c.icon),
+  ),
+];

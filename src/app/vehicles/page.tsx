@@ -52,16 +52,10 @@ export default function VehiclesPage() {
 
       <div className="relative mx-auto max-w-5xl px-5 py-16">
         <AdRails />
-        <header>
-          <p className="text-sm uppercase tracking-wider text-teal">
-            GTA VI Guide
-          </p>
-          <h1 className="mt-2 font-display text-5xl sm:text-6xl">
-            <span className="gradient-text">Vehicles</span>
-          </h1>
-        </header>
+        {/* Visually hidden: keeps one h1 on the page for search and screen readers. */}
+        <h1 className="sr-only">GTA 6 Vehicles</h1>
 
-        <section aria-labelledby="db-heading" className="mt-12">
+        <section aria-labelledby="db-heading">
           <h2 id="db-heading" className="font-display text-3xl">
             Vehicle database by class
           </h2>
