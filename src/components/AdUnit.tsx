@@ -108,8 +108,11 @@ export function AdSidebar({
 }) {
   return (
     <AdUnit
-      slot={adsConfig.slots.sidebar}
-      format="vertical"
+      // No dedicated vertical unit yet: reuse the responsive banner unit, which
+      // sizes itself to the 160px rail. Set NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR to a
+      // real vertical unit for better fill.
+      slot={adsConfig.slots.sidebar || adsConfig.slots.horizontal}
+      format={adsConfig.slots.sidebar ? "vertical" : "auto"}
       responsive={false}
       className={className}
       style={{ minHeight: 250, ...style }}

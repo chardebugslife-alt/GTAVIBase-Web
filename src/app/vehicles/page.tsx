@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { mediaKey } from "@/lib/media";
 import { vehicleStats } from "@/lib/vehicle-stats";
+import { vehicleLocations } from "@/lib/vehicle-locations";
+import { VehicleLocationButton } from "@/components/VehicleLocationButton";
 import { Fragment } from "react";
 import Link from "next/link";
 import { AdRails } from "@/components/AdRails";
@@ -43,6 +45,10 @@ function Rating({ label, value }: { label: string; value: number | null }) {
 }
 
 export default function VehiclesPage() {
+  // Only classes with at least one vehicle card are shown.
+  const shown = vehicleCategories.filter((c) =>
+    c.models.some((m) => vehicleStats[slugOf(m)]),
+  );
   return (
     <>
       <JsonLd
@@ -62,10 +68,14 @@ export default function VehiclesPage() {
             Vehicle database by class
           </h2>
           <VehicleFilter
-            classes={vehicleCategories.map((c) => ({ slug: c.slug, label: c.label, count: c.models.length }))}
+            classes={shown.map((c) => ({
+              slug: c.slug,
+              label: c.label,
+              count: c.models.filter((m) => vehicleStats[slugOf(m)]).length,
+            }))}
           />
           <div className="mt-8 space-y-6">
-            {vehicleCategories.map((c, i) => (
+            {shown.map((c, i) => (
 
               <Fragment key={c.slug}>
                 {i > 0 && i % 2 === 0 && <AdBreak />}              <article
@@ -80,7 +90,6 @@ export default function VehiclesPage() {
                   <p className="mt-1 text-sm text-muted">{c.blurb}</p>
                   {(() => {
                     const withCard = c.models.filter((m) => vehicleStats[slugOf(m)]);
-                    const plain = c.models.filter((m) => !vehicleStats[slugOf(m)]);
                     return (
                       <>
                         {withCard.length > 0 && (
@@ -114,23 +123,16 @@ export default function VehiclesPage() {
                                       <Rating label="Handling" value={v.handling} />
                                     </dl>
                                     <CompareButton slug={slugOf(m)} name={v.name} />
+                                    {vehicleLocations[slugOf(m)] && (
+                                      <VehicleLocationButton
+                                        name={v.name}
+                                        images={vehicleLocations[slugOf(m)]}
+                                      />
+                                    )}
                                   </div>
                                 </li>
                               );
                             })}
-                          </ul>
-                        )}
-                        {plain.length > 0 && (
-                          <ul className="mt-4 flex flex-wrap gap-2">
-                            {plain.map((m) => (
-                              <li
-                                key={m}
-                                data-name={m.toLowerCase()}
-                                className="border border-line bg-background px-2.5 py-1 text-sm text-secondary"
-                              >
-                                {m}
-                              </li>
-                            ))}
                           </ul>
                         )}
                       </>

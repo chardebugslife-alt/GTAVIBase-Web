@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdRails } from "@/components/AdRails";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqGrid } from "@/components/FaqGrid";
@@ -28,7 +29,8 @@ export default function FaqPage() {
       />
       <JsonLd data={faqPageJsonLd(allFaqs)} />
 
-      <article className="mx-auto max-w-4xl px-5 py-16">
+      <article className="relative mx-auto max-w-4xl px-5 py-16">
+        <AdRails />
         <header>
           <p className="text-sm uppercase tracking-wider text-teal">
             GTA VI Guide

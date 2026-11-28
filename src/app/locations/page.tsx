@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdRails } from "@/components/AdRails";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
@@ -21,7 +22,8 @@ export default function LocationsPage() {
           { name: "Locations", path: "/locations" },
         ])}
       />
-      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-5 sm:py-16">
+      <div className="relative mx-auto max-w-5xl px-4 py-12 sm:px-5 sm:py-16">
+        <AdRails />
         <p className="text-sm uppercase tracking-wider text-teal">GTA VI Guide</p>
         <h1 className="mt-2 font-display text-4xl sm:text-6xl">
           <span className="gradient-text">Item Locations</span>

@@ -24,12 +24,12 @@ export const moneyIntro =
 export const moneyMethods: MoneyMethod[] = [
   {
     id: "van-duplication",
-    name: "Van duplication",
-    heading: "Van duplication money method",
+    name: "Money Duplication",
+    heading: "Money Duplication",
     summary:
       "Two teddy-bear vans are positioned inside a warehouse near Hamlet to force a duplication, giving four vans to loot for nearly $11,000 every 20 seconds.",
     steps: [
-      "Go to the warehouse near Hamlet.",
+      "Go to the warehouse near Hamlet. Refer to the teal star marker in the image below.",
       "Take the product from the back of the van.",
       "Switch character and then switch back. You will notice the product has spawned back.",
       "Repeat until you have filled both bags up.",

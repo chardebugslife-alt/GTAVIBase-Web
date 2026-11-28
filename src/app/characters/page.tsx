@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdRails } from "@/components/AdRails";
 import Image from "next/image";
 import { Fragment } from "react";
 import Link from "next/link";
@@ -49,7 +50,8 @@ export default function CharactersPage() {
         }}
       />
 
-      <article className="mx-auto max-w-4xl px-5 py-16">
+      <article className="relative mx-auto max-w-4xl px-5 py-16">
+        <AdRails />
         <header>
           <p className="text-sm uppercase tracking-wider text-teal">
             GTA VI Guide

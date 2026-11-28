@@ -258,3 +258,20 @@ p {
 aside[aria-label="Advertisement"]:has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
   display: none;
 }
+
+/* Copy deterrent: no text selection or image dragging; form fields stay usable. */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+img {
+  -webkit-user-drag: none;
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdRails } from "@/components/AdRails";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
@@ -54,7 +55,8 @@ export default async function LocationPage({
           dateModified: loc.updated,
         }}
       />
-      <article className="mx-auto max-w-4xl px-4 py-12 sm:px-5 sm:py-16">
+      <article className="relative mx-auto max-w-4xl px-4 py-12 sm:px-5 sm:py-16">
+        <AdRails />
         <nav className="text-sm text-muted">
           <Link href="/locations" className="hover:underline">
             Locations

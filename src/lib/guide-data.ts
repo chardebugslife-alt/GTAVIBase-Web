@@ -131,7 +131,7 @@ export const vehicleCategories: VehicleCategory[] = [
     slug: "sedans",
     label: "Sedans & coupes",
     blurb: "Everyday traffic: the cars that fill Vice City's streets.",
-    models: ["Emperor", "Intruder", "PMP 700", "Primo", "Stanier", "Stratum", "Tailgater"],
+    models: ["Emperor", "Intruder", "PMP 700", "Primo", "Schafter S", "Stanier", "Stratum", "Tailgater", "Tailgater S"],
   },
   {
     slug: "suvs",
@@ -185,7 +185,7 @@ export const vehicleCategories: VehicleCategory[] = [
     slug: "planes",
     label: "Planes",
     blurb: "Prop planes and jets.",
-    models: ["Dodo", "Duster", "Jet", "Mammatus", "Shamal"],
+    models: ["Dodo", "Lapwing Silver Bullet Mallard"],
   },
   {
     slug: "emergency",

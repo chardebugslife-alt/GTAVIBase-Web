@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdRails } from "@/components/AdRails";
 import { Fragment } from "react";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -63,7 +64,8 @@ export default function CheatsPage() {
       <JsonLd data={cheatsJsonLd()} />
       <JsonLd data={faqPageJsonLd(cheatsFaq)} />
 
-      <article className="mx-auto max-w-4xl px-5 py-16">
+      <article className="relative mx-auto max-w-4xl px-5 py-16">
+        <AdRails />
         <nav className="text-sm text-muted">
           <Link href="/guides" className="hover:underline">
             Guides

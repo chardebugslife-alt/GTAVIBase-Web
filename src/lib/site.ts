@@ -101,6 +101,7 @@ export const headerNav: NavItem[] = [
   { href: "/vehicles", label: "Vehicles" },
   { href: "/news", label: "News" },
   { href: "/money", label: "Money Methods" },
+  { href: "/how-to", label: "How To" },
   { href: "/easter-eggs", label: "Easter Eggs" },
   { href: "/cheats", label: "Cheats" },
 ];
@@ -112,6 +113,7 @@ export const guideNav: NavItem[] = [
   { href: "/platforms", label: "Platforms" },
   { href: "/guides", label: "Guides & How-To" },
   { href: "/money", label: "Money Methods" },
+  { href: "/how-to", label: "How To" },
   { href: "/cheats", label: "Cheat Codes" },
   { href: "/missions", label: "Missions" },
   { href: "/easter-eggs", label: "Easter Eggs" },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdRails } from "@/components/AdRails";
 import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -88,7 +89,8 @@ export default function MoneyPage() {
       />
       <JsonLd data={moneyJsonLd()} />
 
-      <article className="mx-auto max-w-4xl px-5 py-16">
+      <article className="relative mx-auto max-w-4xl px-5 py-16">
+        <AdRails />
         <nav className="text-sm text-muted">
           <Link href="/guides" className="hover:underline">
             Guides
@@ -109,7 +111,6 @@ export default function MoneyPage() {
 
         {moneyMethods.map((m, i) => (
           <Fragment key={m.id}>
-            {i > 0 && i % 2 === 1 && <AdBreak />}
             <section
               key={m.id}
               id={m.id}
@@ -139,6 +140,7 @@ export default function MoneyPage() {
                           className="mt-3 h-auto w-full rounded-xl border border-white/10"
                         />
                       )}
+                      {(i === 2 || i === 5) && <AdBreak className="list-none" />}
                     </li>
                   );
                 })}

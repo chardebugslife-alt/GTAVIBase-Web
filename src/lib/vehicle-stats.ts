@@ -30,6 +30,66 @@ export const vehicleStatsSource = {
 };
 
 export const vehicleStats: Record<string, VehicleStat> = {
+  "tempesta": {
+    "model": "Tempesta",
+    "name": "Pegassi Tempesta",
+    "maker": "Pegassi",
+    "cls": "Super",
+    "seats": null,
+    "drive": null,
+    "basedOn": null,
+    "speed": null,
+    "accel": null,
+    "handling": null,
+    "offroad": null,
+    "strength": null,
+    "image": "/images/vehicles/pegassi-tempesta.webp"
+  },
+  "schafter-s": {
+    "model": "Schafter S",
+    "name": "Benefactor Schafter S",
+    "maker": "Benefactor",
+    "cls": "Sedans",
+    "seats": null,
+    "drive": null,
+    "basedOn": null,
+    "speed": null,
+    "accel": null,
+    "handling": null,
+    "offroad": null,
+    "strength": null,
+    "image": "/images/vehicles/benefactor-schafter-s.webp"
+  },
+  "tailgater-s": {
+    "model": "Tailgater S",
+    "name": "Obey Tailgater S",
+    "maker": "Obey",
+    "cls": "Sedans",
+    "seats": null,
+    "drive": null,
+    "basedOn": null,
+    "speed": null,
+    "accel": null,
+    "handling": null,
+    "offroad": null,
+    "strength": null,
+    "image": "/images/vehicles/obey-tailgater-s.webp"
+  },
+  "lapwing-silver-bullet-mallard": {
+    "model": "Lapwing Silver Bullet Mallard",
+    "name": "Lapwing Silver Bullet Mallard",
+    "maker": null,
+    "cls": "Planes",
+    "seats": null,
+    "drive": null,
+    "basedOn": null,
+    "speed": null,
+    "accel": null,
+    "handling": null,
+    "offroad": null,
+    "strength": null,
+    "image": "/images/vehicle-locations/lapwing-silver-bullet-mallard-card.webp"
+  },
   "banshee": {
     "model": "Banshee",
     "name": "Bravado Banshee",
@@ -523,7 +583,7 @@ export const vehicleStats: Record<string, VehicleStat> = {
     "handling": 5.1,
     "offroad": 4.5,
     "strength": 3,
-    "image": "vehicles/astron.webp"
+    "image": "/images/vehicles/pfister-astron.webp"
   },
   "baller": {
     "model": "Baller",
@@ -568,7 +628,7 @@ export const vehicleStats: Record<string, VehicleStat> = {
     "handling": 3.9,
     "offroad": 5,
     "strength": 3,
-    "image": "vehicles/dubsta.webp"
+    "image": "/images/vehicles/benefactor-dubsta.webp"
   },
   "granger": {
     "model": "Granger",

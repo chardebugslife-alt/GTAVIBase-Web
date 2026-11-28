@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdRails } from "@/components/AdRails";
 import { Fragment } from "react";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -118,7 +119,8 @@ export default function PlatformsPage() {
       <JsonLd data={platformsJsonLd()} />
       <JsonLd data={faqPageJsonLd(platformFaqs)} />
 
-      <article className="mx-auto max-w-4xl px-5 py-16">
+      <article className="relative mx-auto max-w-4xl px-5 py-16">
+        <AdRails />
         <header>
           <p className="text-sm uppercase tracking-wider text-teal">
             GTA VI Guide

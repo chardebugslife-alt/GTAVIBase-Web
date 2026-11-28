@@ -18,6 +18,8 @@ const map = mediaMap as Record<string, string>;
  */
 /** URL for an object we upload directly to the bucket (no Rockstar original). */
 export function mediaKey(key: string): string {
+  // Site-relative paths (files in /public) pass through untouched.
+  if (key.startsWith("/")) return key;
   return `${MEDIA_BASE}/${key}`;
 }
 

@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { ReadingProgress } from "@/components/ReadingProgress";
+import { CopyGuard } from "@/components/CopyGuard";
 import { PageBanner } from "@/components/AdUnit";
 import { adsConfig, adsEnabled } from "@/lib/ads";
 import { siteConfig, absoluteUrl, sameAsProfiles } from "@/lib/site";
@@ -123,6 +124,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col">
         <JsonLd data={siteJsonLd()} />
         <ReadingProgress />
+        <CopyGuard />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-pink focus:px-4 focus:py-2 focus:text-white"

@@ -10,12 +10,12 @@ import { AdSidebar } from "@/components/AdUnit";
 export function AdRails() {
   return (
     <>
-      <div className="absolute inset-y-0 right-full mr-4 hidden w-40 min-[1400px]:block">
+      <div className="absolute inset-y-0 right-full mr-4 hidden w-40 pt-8 min-[1400px]:block">
         <div className="sticky top-24">
           <AdSidebar style={{ minHeight: 600, width: 160 }} />
         </div>
       </div>
-      <div className="absolute inset-y-0 left-full ml-4 hidden w-40 min-[1400px]:block">
+      <div className="absolute inset-y-0 left-full ml-4 hidden w-40 pt-8 min-[1400px]:block">
         <div className="sticky top-24">
           <AdSidebar style={{ minHeight: 600, width: 160 }} />
         </div>

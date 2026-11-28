@@ -16,7 +16,7 @@ export const adsConfig = {
     // above-footer banners. Hardcoded default so every deploy serves it.
     horizontal: process.env.NEXT_PUBLIC_ADSENSE_SLOT_HORIZONTAL || "6000193210",
     // Tall vertical units for the side of the page.
-    sidebar: process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR ?? "",
+    sidebar: process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR || "6989182112",
     // Fluid "in-article" units that blend into a content column.
     inArticle: process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE ?? "",
   },

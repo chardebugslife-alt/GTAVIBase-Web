@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl, mainNav, guideNav } from "@/lib/site";
 import { news, community } from "@/lib/data";
 import { blogPosts } from "@/lib/blog";
+import { howToArticles } from "@/lib/how-to";
 import { itemLocations } from "@/lib/locations";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -29,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority:
       item.href === "/"
         ? 1
-        : item.href === "/release-date" || item.href === "/platforms" || item.href === "/guides" || item.href === "/money" || item.href === "/cheats"
+        : item.href === "/release-date" || item.href === "/platforms" || item.href === "/guides" || item.href === "/money" || item.href === "/how-to" || item.href === "/cheats"
           ? 0.9
           : 0.8,
   }));
@@ -74,5 +75,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...pages, ...extraPages, ...articles, ...communityPosts, ...blog, ...locations];
+  const howTos: MetadataRoute.Sitemap = howToArticles.map((a) => ({
+    url: absoluteUrl(`/how-to/${a.slug}`),
+    lastModified: new Date(a.updated),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [...pages, ...extraPages, ...articles, ...communityPosts, ...blog, ...howTos, ...locations];
 }

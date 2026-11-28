@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdRails } from "@/components/AdRails";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -69,7 +70,8 @@ export default async function NewsArticlePage({
       <JsonLd data={newsArticleJsonLd(article)} />
       {eventJsonLd && <JsonLd data={eventJsonLd} />}
 
-      <article className="mx-auto max-w-3xl px-5 py-16">
+      <article className="relative mx-auto max-w-3xl px-5 py-16">
+        <AdRails />
         <nav className="text-sm text-muted">
           <Link href="/news" className="text-pink hover:underline">
             ← All news
