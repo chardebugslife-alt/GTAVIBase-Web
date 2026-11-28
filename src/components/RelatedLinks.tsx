@@ -59,6 +59,11 @@ const destinations: Record<string, Item> = {
     title: "Money Methods",
     blurb: "Three van-looting money methods: duplication near Hamlet, at your apartment and by a fence.",
   },
+  cheats: {
+    href: "/cheats",
+    title: "Cheat Codes",
+    blurb: "Every GTA 6 cheat with its D-Pad code, effect and unlock requirement.",
+  },
   blog: {
     href: "/blog",
     title: "Blog",
@@ -96,8 +101,9 @@ const related: Record<Section, Section[]> = {
   community: ["news", "blog", "releaseDate"],
   blog: ["setting", "guides", "news"],
   faq: ["guides", "releaseDate", "platforms"],
-  guides: ["money", "blog", "faq"],
-  money: ["guides", "easterEggs", "setting"],
+  guides: ["money", "cheats", "blog"],
+  money: ["guides", "cheats", "easterEggs"],
+  cheats: ["money", "guides", "easterEggs"],
   releaseDate: ["guides", "platforms", "editions"],
   platforms: ["releaseDate", "guides", "editions"],
 };

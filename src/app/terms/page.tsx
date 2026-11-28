@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/terms",
 });
 
-const CONTACT_EMAIL = "charuhasen@gmail.com";
+const CONTACT_EMAIL = "valoriteuk@gmail.com";
 const LAST_UPDATED = "July 3, 2026";
 
 export default function TermsPage() {

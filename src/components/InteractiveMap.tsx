@@ -386,7 +386,7 @@ export function InteractiveMap() {
 
   const cats = data?.categories ?? [];
   return (
-    <div className="relative isolate z-0 h-[calc(100dvh-108px)] min-h-[520px] overflow-hidden bg-[#2e90b0]">
+    <div className="relative isolate z-0 h-[calc(100dvh-64px)] min-h-[520px] overflow-hidden bg-[#2e90b0]">
       <aside
         aria-label="Map filters"
         className={`absolute inset-y-0 left-0 z-[1000] flex w-[min(20rem,88vw)] flex-col bg-[#0b0d10]/80 text-white shadow-2xl backdrop-blur-md transition-transform ${panel ? "translate-x-0" : "-translate-x-full"}`}

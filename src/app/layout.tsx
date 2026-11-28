@@ -130,6 +130,12 @@ export default function RootLayout({
           Skip to content
         </a>
         <Header />
+        {/* In-page banner at the top of every page's content. Renders nothing
+            until a horizontal ad slot id is configured. */}
+        <div className="mx-auto w-full max-w-6xl px-5">
+          <AdBanner className="mt-6" />
+        </div>
+
         <main id="main" className="flex-1">
           {children}
         </main>

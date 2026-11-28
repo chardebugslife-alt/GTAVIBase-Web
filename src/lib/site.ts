@@ -102,7 +102,7 @@ export const headerNav: NavItem[] = [
   { href: "/news", label: "News" },
   { href: "/money", label: "Money Methods" },
   { href: "/easter-eggs", label: "Easter Eggs" },
-  { href: "/locations", label: "Item Locations" },
+  { href: "/cheats", label: "Cheats" },
 ];
 
 /** High-demand guides linked from the footer, mobile menu and sitemap. The
@@ -112,6 +112,7 @@ export const guideNav: NavItem[] = [
   { href: "/platforms", label: "Platforms" },
   { href: "/guides", label: "Guides & How-To" },
   { href: "/money", label: "Money Methods" },
+  { href: "/cheats", label: "Cheat Codes" },
   { href: "/missions", label: "Missions" },
   { href: "/easter-eggs", label: "Easter Eggs" },
   { href: "/locations", label: "Item Locations" },

@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
 });
 
-const CONTACT_EMAIL = "charuhasen@gmail.com";
+const CONTACT_EMAIL = "valoriteuk@gmail.com";
 const LAST_UPDATED = "August 19, 2026";
 
 /**

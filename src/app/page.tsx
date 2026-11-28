@@ -40,7 +40,7 @@ const tiles = [
   { href: "/trailers", title: "Trailers", image: trailers[1].thumbnail, alt: `${trailers[1].title} official still` },
   { href: "/editions", title: "Editions & Price", image: editions[0].image, alt: `${editions[0].name} artwork` },
   { href: "/release-date", title: "Release Date", image: trailers[0].thumbnail, alt: `${trailers[0].title} official still` },
-  { href: "/platforms", title: "Platforms", image: places[0].image, alt: places[0].imageAlt },
+  { href: "/cheats", title: "Cheats", image: vehicleRoundup[4].image, alt: vehicleRoundup[4].imageAlt },
   { href: "/guides", title: "Guides & How-To", image: characters[1].image, alt: characters[1].imageAlt },
 ];
 

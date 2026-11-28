@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
 });
 
-const CONTACT_EMAIL = "hello@gtavibase.com";
+const CONTACT_EMAIL = "valoriteuk@gmail.com";
 
 const SHELL = "mx-auto max-w-[1120px] px-5 sm:px-7";
 const MEASURE = "mx-auto max-w-[680px]";
