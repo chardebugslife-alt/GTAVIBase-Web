@@ -13,7 +13,7 @@ export const siteConfig = {
   ),
   tagline: "Your information hub for Grand Theft Auto VI",
   description:
-    "GTA VI Base is the go-to information hub for Grand Theft Auto VI — release date, characters Lucia and Jason, the state of Leonida and Vice City, trailers, platforms and a constantly updated FAQ.",
+    "GTA VI Base (GTA 6 Base, also searched as GTA Base) is the go-to information hub for Grand Theft Auto VI — release date, characters Lucia and Jason, the state of Leonida and Vice City, trailers, platforms and a constantly updated FAQ.",
   locale: "en_US",
   // The real X account (see socialLinks). Drives twitter:site / twitter:creator.
   twitter: "@avrggmryt",
@@ -29,6 +29,17 @@ export const siteConfig = {
     "Rockstar Games",
     "GTA 6 trailer",
     "GTA VI platforms",
+    "GTA Base",
+    "GTA 6 Base",
+    "GTA VI Base",
+    "GTA6 Base",
+    "GTAVIBase",
+    "GTA Base GTA 6",
+    "GTA Base vehicles",
+    "GTA Base cars",
+    "GTA Base website",
+    "GTA Base guide",
+    "GTA Base release date",
   ],
 } as const;
 

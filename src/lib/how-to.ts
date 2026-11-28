@@ -54,9 +54,9 @@ export const howToArticles: HowToArticle[] = [
   {
     slug: "repair-vehicle",
     title: "How to Repair Your Vehicle in GTA 6",
-    seoTitle: "How to Repair Your Vehicle in GTA 6 (Scooter Bros App)",
+    seoTitle: "How to Repair Your Vehicle in GTA 6 (Scooter Bros, 2026/2027)",
     description:
-      "How to repair a damaged vehicle in GTA 6 with the Scooter Bros app: five steps with screenshots, plus the repair cost.",
+      "Fix your damaged car in GTA 6 in five quick steps with screenshots, using the Scooter Bros app. Includes the repair cost.",
     keywords: [
       "how to repair vehicle gta 6",
       "how to repair car gta 6",
@@ -142,7 +142,7 @@ export const howToArticles: HowToArticle[] = [
   {
     slug: "get-helicopters-and-planes",
     title: "How to Get Helicopters and Planes in GTA 6",
-    seoTitle: "How to Get Helicopters and Planes in GTA 6 (Locations & Controls)",
+    seoTitle: "How to Get Helicopters and Planes in GTA 6 (2026/2027 Guide)",
     description:
       "How to get a helicopter or plane in GTA 6: where to find aircraft, how to steal one, seaplanes, flying controls, and whether you can own them.",
     keywords: [

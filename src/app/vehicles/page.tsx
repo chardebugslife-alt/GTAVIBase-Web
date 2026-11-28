@@ -19,12 +19,28 @@ import {
 } from "@/lib/guide-data";
 import { AdBreak } from "@/components/AdUnit";
 
-export const metadata: Metadata = pageMetadata({
-  title: "GTA 6 Vehicles: Cars, Bikes, Boats & Aircraft",
+export const metadata: Metadata = {
+  ...pageMetadata({
+  title: "GTA 6 Vehicles & Cars List (GTA Base Vehicles Guide)",
   description:
-    "Every GTA 6 vehicle category with the models players have found since launch: sports cars, supercars, muscle, SUVs, bikes, boats, helicopters, planes and police vehicles, plus Ultimate Edition rides.",
+    "Browse every GTA 6 vehicle found so far: supercars, sports cars, SUVs, bikes, boats, helicopters and planes. Compare models and see map locations.",
   path: "/vehicles",
-});
+  }),
+  keywords: [
+    "gta base vehicles",
+    "gta base cars",
+    "gta base vehicles gta 6",
+    "gta 6 base vehicles",
+    "gta 6 vehicles",
+    "gta 6 cars",
+    "gta 6 car list",
+    "gta vi vehicles",
+    "gta6 vehicles",
+    "gta 6 planes",
+    "gta 6 helicopters",
+    "gta 6 supercars",
+  ],
+};
 
 const slugOf = (n: string) =>
   n.replace(/\(.*?\)/g, "").replace(/'/g, "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

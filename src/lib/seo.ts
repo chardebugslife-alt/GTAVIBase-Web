@@ -27,7 +27,8 @@ export function pageMetadata({
   publishedTime?: string;
 }): Metadata {
   const url = absoluteUrl(path);
-  const images = image ? [{ url: image }] : undefined;
+  const ogImage = image ?? absoluteUrl("/opengraph-image");
+  const images = [{ url: ogImage }];
   return {
     title,
     description,
@@ -46,7 +47,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: image ? [image] : undefined,
+      images: [ogImage],
     },
   };
 }

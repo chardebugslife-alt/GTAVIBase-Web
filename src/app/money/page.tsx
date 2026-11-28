@@ -40,10 +40,11 @@ const moneyKeywords = [
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Best Money Method in GTA 6: Quickest Way to Make Money (GTA6)",
+    title: "Best Money Method in GTA 6 (2026/2027): Quickest Way to Make Money",
     description:
-      "The best money method in GTA 6 and the quickest way to make money in GTA6: a step-by-step van duplication guide that doubles your cash, from the warehouse near Hamlet.",
+      "Double your cash fast: the best money method in GTA 6, step by step with screenshots. The quickest way to make money in GTA6, from the warehouse near Hamlet.",
     path: "/money",
+    image: "/images/money-van-duplication-step-6.webp",
   }),
   keywords: moneyKeywords,
 };
