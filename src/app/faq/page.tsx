@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqGrid } from "@/components/FaqGrid";
+import { AdBreak } from "@/components/AdUnit";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { faqs, editionFaqs } from "@/lib/data";
@@ -14,6 +15,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const allFaqs = [...faqs, ...editionFaqs];
+const half = Math.ceil(allFaqs.length / 2);
 
 export default function FaqPage() {
   return (
@@ -45,7 +47,9 @@ export default function FaqPage() {
           </p>
         </header>
 
-        <FaqGrid items={allFaqs} heading="h2" className="mt-12" />
+        <FaqGrid items={allFaqs.slice(0, half)} heading="h2" className="mt-12" />
+        <AdBreak />
+        <FaqGrid items={allFaqs.slice(half)} heading="h2" />
       </article>
       <RelatedLinks current="faq" className="mx-auto max-w-4xl px-5" />
     </>

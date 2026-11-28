@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { FaqGrid } from "@/components/FaqGrid";
 import Image from "next/image";
@@ -18,6 +19,7 @@ import {
   places,
   vehicleRoundup,
 } from "@/lib/data";
+import { AdBreak } from "@/components/AdUnit";
 
 const categoryBySlug = Object.fromEntries(
   communityCategories.map((c) => [c.slug, c]),
@@ -194,6 +196,8 @@ export default function Home() {
         </section>
 
         {/* Latest articles */}
+        <AdBreak />
+
         <section aria-labelledby="articles-heading" className="mt-18">
           <SectionHead id="articles-heading" title="Latest articles" href="/news" linkLabel="All news" />
           <div className="mt-6 grid gap-x-5 gap-y-7 sm:grid-cols-2">
@@ -240,6 +244,8 @@ export default function Home() {
         </section>
 
         {/* Countdown */}
+        <AdBreak />
+
         <section aria-labelledby="countdown-heading" className="mt-18">
           <div className="rule-top flex flex-wrap items-baseline justify-between gap-6">
             <h2 id="countdown-heading" className="eyebrow">
@@ -279,6 +285,8 @@ export default function Home() {
         </section>
 
         {/* Overview */}
+        <AdBreak />
+
         <section className="mt-22 max-w-[680px]">
           <h2 className="text-[32px] font-semibold leading-[1.15] tracking-[-0.03em]">
             What is GTA VI?

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqGrid } from "@/components/FaqGrid";
@@ -6,6 +7,7 @@ import { RelatedLinks } from "@/components/RelatedLinks";
 import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { absoluteUrl, editorial } from "@/lib/site";
 import { platformFaqs } from "@/lib/data";
+import { AdBreak } from "@/components/AdUnit";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Platforms: PS5, Xbox, PC & PS4 Explained",
@@ -193,6 +195,8 @@ export default function PlatformsPage() {
           </div>
         </section>
 
+        <AdBreak />
+
         <section aria-labelledby="pc-heading" className="mt-12 max-w-3xl">
           <h2 id="pc-heading" className="font-display text-3xl">
             Is GTA 6 coming to PC?
@@ -268,6 +272,8 @@ export default function PlatformsPage() {
           </div>
         </section>
 
+        <AdBreak />
+
         <section aria-labelledby="storage-heading" className="mt-12 max-w-3xl">
           <h2 id="storage-heading" className="font-display text-3xl">
             GTA 6 file size, preload and physical copies
@@ -315,6 +321,8 @@ export default function PlatformsPage() {
             happened.
           </p>
         </section>
+
+        <AdBreak />
 
         <section aria-labelledby="faq-heading" className="mt-12">
           <h2 id="faq-heading" className="font-display text-3xl">

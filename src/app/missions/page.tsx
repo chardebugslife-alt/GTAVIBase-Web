@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
@@ -11,6 +12,7 @@ import {
   guideDataChecked,
   guideDataCheckedLabel,
 } from "@/lib/guide-data";
+import { AdBreak } from "@/components/AdUnit";
 
 // Spoiler-free on purpose: this text appears in search snippets.
 export const metadata: Metadata = pageMetadata({
@@ -75,60 +77,63 @@ export default function MissionsPage() {
             flashback to a robbery, and is counted inside Chapter 1 by some guides.
           </p>
           <div className="mt-6 space-y-4">
-            {chapters.map((c) => (
-              <details
-                key={c.number}
-                className="group border border-line bg-surface"
-              >
-                <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-x-4 gap-y-1 p-4 sm:p-6">
-                  <span className="font-display text-xl sm:text-2xl">
-                    Chapter {c.number}
-                    <span className="text-muted"> &middot; reveal title</span>
-                  </span>
-                  <span className="text-sm text-muted">{c.count} missions</span>
-                </summary>
-                <div className="border-t border-line p-4 sm:p-6">
-                  <h3 className="font-display text-xl text-foreground sm:text-2xl">
-                    {c.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-muted">{c.setting}</p>
-                  <p className="mt-2 text-sm text-muted">{c.countNote}</p>
-                  <ol className="mt-5 grid list-decimal gap-x-8 gap-y-1.5 pl-6 text-sm text-secondary sm:grid-cols-2 lg:grid-cols-3">
-                    {c.missions.map((m) => (
-                      <li key={m}>{m}</li>
-                    ))}
-                  </ol>
-                  {c.optional.length > 0 && (
-                    <>
-                      <h4 className="mt-6 text-xs uppercase tracking-wider text-teal">
-                        Optional or missable
-                      </h4>
-                      <ul className="mt-2 flex flex-wrap gap-2">
-                        {c.optional.map((m) => (
-                          <li
-                            key={m}
-                            className="border border-line px-3 py-1.5 text-sm text-secondary"
-                          >
-                            {m}
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                  {c.spoilers.length > 0 && (
-                    <details className="mt-6 border border-line bg-background p-4">
-                      <summary className="cursor-pointer text-sm font-semibold text-pink">
-                        Show plot-sensitive notes
-                      </summary>
-                      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
-                        {c.spoilers.map((s) => (
-                          <li key={s}>{s}</li>
-                        ))}
-                      </ul>
-                    </details>
-                  )}
-                </div>
-              </details>
+            {chapters.map((c, i) => (
+
+              <Fragment key={c.number}>
+                {i > 0 && i % 3 === 0 && <AdBreak />}              <details
+                  key={c.number}
+                  className="group border border-line bg-surface"
+                >
+                  <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-x-4 gap-y-1 p-4 sm:p-6">
+                    <span className="font-display text-xl sm:text-2xl">
+                      Chapter {c.number}
+                      <span className="text-muted"> &middot; reveal title</span>
+                    </span>
+                    <span className="text-sm text-muted">{c.count} missions</span>
+                  </summary>
+                  <div className="border-t border-line p-4 sm:p-6">
+                    <h3 className="font-display text-xl text-foreground sm:text-2xl">
+                      {c.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-muted">{c.setting}</p>
+                    <p className="mt-2 text-sm text-muted">{c.countNote}</p>
+                    <ol className="mt-5 grid list-decimal gap-x-8 gap-y-1.5 pl-6 text-sm text-secondary sm:grid-cols-2 lg:grid-cols-3">
+                      {c.missions.map((m) => (
+                        <li key={m}>{m}</li>
+                      ))}
+                    </ol>
+                    {c.optional.length > 0 && (
+                      <>
+                        <h4 className="mt-6 text-xs uppercase tracking-wider text-teal">
+                          Optional or missable
+                        </h4>
+                        <ul className="mt-2 flex flex-wrap gap-2">
+                          {c.optional.map((m) => (
+                            <li
+                              key={m}
+                              className="border border-line px-3 py-1.5 text-sm text-secondary"
+                            >
+                              {m}
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                    {c.spoilers.length > 0 && (
+                      <details className="mt-6 border border-line bg-background p-4">
+                        <summary className="cursor-pointer text-sm font-semibold text-pink">
+                          Show plot-sensitive notes
+                        </summary>
+                        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+                          {c.spoilers.map((s) => (
+                            <li key={s}>{s}</li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+                  </div>
+                </details>
+              </Fragment>
             ))}
           </div>
         </section>

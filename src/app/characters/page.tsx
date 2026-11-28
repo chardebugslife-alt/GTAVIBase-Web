@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Fragment } from "react";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqGrid } from "@/components/FaqGrid";
@@ -12,6 +13,7 @@ import {
   characterFaqs,
   ONLY_IN_LEONIDA_URL,
 } from "@/lib/data";
+import { AdBreak } from "@/components/AdUnit";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Characters: Lucia, Jason & Full Cast",
@@ -193,6 +195,8 @@ export default function CharactersPage() {
           </div>
         </section>
 
+        <AdBreak />
+
         <section aria-labelledby="duo-heading" className="mt-16 max-w-3xl">
           <h2 id="duo-heading" className="font-display text-3xl">
             Two protagonists — a series first
@@ -246,6 +250,8 @@ export default function CharactersPage() {
             </p>
           </div>
         </section>
+
+        <AdBreak />
 
         <section aria-labelledby="unknown-heading" className="mt-12 max-w-3xl">
           <h2 id="unknown-heading" className="font-display text-3xl">

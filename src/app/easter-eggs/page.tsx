@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Fragment } from "react";
 import Link from "next/link";
 import { mediaKey } from "@/lib/media";
 import { JsonLd } from "@/components/JsonLd";
@@ -12,6 +13,7 @@ import {
   guideDataChecked,
   guideDataCheckedLabel,
 } from "@/lib/guide-data";
+import { AdBreak } from "@/components/AdUnit";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Easter Eggs and Secrets",
@@ -83,29 +85,32 @@ export default function EasterEggsPage() {
             Reported by multiple sources
           </h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-            {open.map((e) => (
-              <li key={e.slug} id={e.slug} className="flex flex-col border border-line bg-surface pb-4 sm:pb-5">
-                <EggImage e={e} />
-                <div className="px-4 pt-3 sm:px-5">
-                <h3 className="font-display text-xl text-foreground">{e.name}</h3>
-                <p className="mt-1 text-xs uppercase tracking-wider text-teal">
-                  Nod to: {e.references}
-                </p>
-                <dl className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
-                  <div>
-                    <dt className="inline font-semibold text-foreground">Where: </dt>
-                    <dd className="inline">{e.where}</dd>
+            {open.map((e, i) => (
+
+              <Fragment key={e.slug}>
+                {i > 0 && i % 4 === 0 && <li className="sm:col-span-2"><AdBreak /></li>}              <li key={e.slug} id={e.slug} className="flex flex-col border border-line bg-surface pb-4 sm:pb-5">
+                  <EggImage e={e} />
+                  <div className="px-4 pt-3 sm:px-5">
+                  <h3 className="font-display text-xl text-foreground">{e.name}</h3>
+                  <p className="mt-1 text-xs uppercase tracking-wider text-teal">
+                    Nod to: {e.references}
+                  </p>
+                  <dl className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
+                    <div>
+                      <dt className="inline font-semibold text-foreground">Where: </dt>
+                      <dd className="inline">{e.where}</dd>
+                    </div>
+                    <div>
+                      <dt className="inline font-semibold text-foreground">How: </dt>
+                      <dd className="inline">{e.how}</dd>
+                    </div>
+                  </dl>
+                  <p className="mt-3 text-xs text-muted">
+                    Reported by {e.sources} of the sources we checked.
+                  </p>
                   </div>
-                  <div>
-                    <dt className="inline font-semibold text-foreground">How: </dt>
-                    <dd className="inline">{e.how}</dd>
-                  </div>
-                </dl>
-                <p className="mt-3 text-xs text-muted">
-                  Reported by {e.sources} of the sources we checked.
-                </p>
-                </div>
-              </li>
+                </li>
+              </Fragment>
             ))}
           </ul>
 

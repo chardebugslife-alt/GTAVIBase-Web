@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Fragment } from "react";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqGrid } from "@/components/FaqGrid";
@@ -13,6 +14,7 @@ import {
 } from "@/lib/seo";
 import { editions, editionsInfo, editionFaqs } from "@/lib/data";
 import { gameFacts } from "@/lib/site";
+import { AdBreak } from "@/components/AdUnit";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Price: Standard $79.99, Ultimate $99.99",
@@ -208,6 +210,8 @@ export default function EditionsPage() {
         </section>
 
         {/* FAQ — targets edition/pricing questions for search & answer engines */}
+        <AdBreak />
+
         <section aria-labelledby="editions-faq" className="mt-16">
           <h2 id="editions-faq" className="font-display text-3xl">
             Editions &amp; pricing FAQ

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqGrid } from "@/components/FaqGrid";
@@ -13,6 +14,7 @@ import {
   moneyUpdatedLabel,
   moneySource,
 } from "@/lib/money";
+import { AdBreak } from "@/components/AdUnit";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Money Methods: Van Duplication, Apartment & Fence",
@@ -132,35 +134,38 @@ export default function MoneyPage() {
           </div>
         </section>
 
-        {moneyMethods.map((m) => (
-          <section
-            key={m.id}
-            id={m.id}
-            aria-labelledby={`${m.id}-h`}
-            className="mt-14 scroll-mt-24"
-          >
-            <h2 id={`${m.id}-h`} className="font-display text-3xl">
-              {m.heading}
-            </h2>
-            <p className="mt-1 text-xs uppercase tracking-wider text-teal">
-              Video {m.start} &ndash; {m.end}
-            </p>
-            <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">
-              {m.summary}
-            </p>
-            <h3 className="mt-6 font-semibold text-foreground">Steps</h3>
-            <ol className="mt-2 max-w-3xl list-decimal space-y-1.5 pl-6 leading-relaxed text-muted">
-              {m.steps.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ol>
-            <h3 className="mt-6 font-semibold text-foreground">Details</h3>
-            <ul className="mt-2 max-w-3xl list-disc space-y-1.5 pl-6 leading-relaxed text-muted">
-              {m.facts.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
-          </section>
+        {moneyMethods.map((m, i) => (
+          <Fragment key={m.id}>
+            {i > 0 && i % 2 === 1 && <AdBreak />}
+            <section
+              key={m.id}
+              id={m.id}
+              aria-labelledby={`${m.id}-h`}
+              className="mt-14 scroll-mt-24"
+            >
+              <h2 id={`${m.id}-h`} className="font-display text-3xl">
+                {m.heading}
+              </h2>
+              <p className="mt-1 text-xs uppercase tracking-wider text-teal">
+                Video {m.start} &ndash; {m.end}
+              </p>
+              <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">
+                {m.summary}
+              </p>
+              <h3 className="mt-6 font-semibold text-foreground">Steps</h3>
+              <ol className="mt-2 max-w-3xl list-decimal space-y-1.5 pl-6 leading-relaxed text-muted">
+                {m.steps.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ol>
+              <h3 className="mt-6 font-semibold text-foreground">Details</h3>
+              <ul className="mt-2 max-w-3xl list-disc space-y-1.5 pl-6 leading-relaxed text-muted">
+                {m.facts.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+            </section>
+          </Fragment>
         ))}
 
         <section aria-labelledby="faq-h" className="mt-16">

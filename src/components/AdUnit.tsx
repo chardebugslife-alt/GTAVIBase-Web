@@ -81,7 +81,7 @@ export function AdBanner({ className = "" }: { className?: string }) {
       slot={adsConfig.slots.horizontal}
       format="auto"
       className={className}
-      style={{ minHeight: 90 }}
+      style={{ minHeight: 90, maxHeight: 280 }}
     />
   );
 }
@@ -107,6 +107,10 @@ export function AdSidebar({
 
 /** Fluid in-article unit that blends into a content column. */
 export function AdInArticle({ className = "" }: { className?: string }) {
+  // Without a dedicated fluid in-article unit, use the responsive banner unit.
+  if (!adsConfig.slots.inArticle) {
+    return <AdUnit slot={adsConfig.slots.horizontal} format="auto" className={className} style={{ minHeight: 90, maxHeight: 280 }} />;
+  }
   return (
     <AdUnit
       slot={adsConfig.slots.inArticle}
@@ -115,6 +119,14 @@ export function AdInArticle({ className = "" }: { className?: string }) {
       className={className}
     />
   );
+}
+
+/**
+ * Banner placed between content sections on long pages. Margin lives on the ad
+ * itself, so when ads are off the gap disappears with it.
+ */
+export function AdBreak({ className = "" }: { className?: string }) {
+  return <AdBanner className={`my-12 ${className}`} />;
 }
 
 /** Routes that skip the top-of-page banner (full-viewport tools like the map). */

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
+import { Fragment } from "react";
 import Link from "next/link";
 import {
   pageMetadata,
@@ -11,6 +12,7 @@ import {
   videoObjectJsonLd,
 } from "@/lib/seo";
 import { trailers, trailerFaqs } from "@/lib/data";
+import { AdBreak } from "@/components/AdUnit";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Trailer: Every Official GTA VI Trailer",
@@ -195,6 +197,8 @@ export default function TrailersPage() {
             .
           </p>
         </section>
+
+        <AdBreak />
 
         <section aria-labelledby="about-heading" className="mt-16 max-w-3xl">
           <h2 id="about-heading" className="font-display text-3xl">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqGrid } from "@/components/FaqGrid";
@@ -16,6 +17,7 @@ import {
   cheatsWarnings,
   cheatCount,
 } from "@/lib/cheats";
+import { AdBreak } from "@/components/AdUnit";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Cheat Codes: Every Cheat for PS5 & Xbox Series X|S",
@@ -125,44 +127,47 @@ export default function CheatsPage() {
           ))}
         </nav>
 
-        {cheatGroups.map((g) => (
-          <section
-            key={g.id}
-            id={g.id}
-            aria-labelledby={`${g.id}-h`}
-            className="mt-14 scroll-mt-24"
-          >
-            <h2 id={`${g.id}-h`} className="font-display text-3xl">
-              GTA 6 {g.label.toLowerCase()}
-            </h2>
-            <p className="mt-2 text-muted">{g.blurb}</p>
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full border border-line text-left text-sm">
-                <thead className="bg-surface text-foreground">
-                  <tr>
-                    <th className="p-3 font-semibold">Cheat</th>
-                    <th className="p-3 font-semibold">Effect</th>
-                    <th className="p-3 font-semibold">Unlock</th>
-                    <th className="p-3 font-semibold">D-Pad code (PS5 &amp; Xbox)</th>
-                  </tr>
-                </thead>
-                <tbody className="text-muted">
-                  {g.cheats.map((c) => (
-                    <tr key={c.name} className="border-t border-line align-top">
-                      <th scope="row" className="p-3 font-semibold text-foreground">
-                        {c.name}
-                      </th>
-                      <td className="p-3">{c.effect}</td>
-                      <td className="p-3">{c.unlock}</td>
-                      <td className="whitespace-nowrap p-3 font-mono text-foreground">
-                        {c.code}
-                      </td>
+        {cheatGroups.map((g, i) => (
+
+          <Fragment key={g.id}>
+            {i > 0 && i % 2 === 0 && <AdBreak />}          <section
+              key={g.id}
+              id={g.id}
+              aria-labelledby={`${g.id}-h`}
+              className="mt-14 scroll-mt-24"
+            >
+              <h2 id={`${g.id}-h`} className="font-display text-3xl">
+                GTA 6 {g.label.toLowerCase()}
+              </h2>
+              <p className="mt-2 text-muted">{g.blurb}</p>
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full border border-line text-left text-sm">
+                  <thead className="bg-surface text-foreground">
+                    <tr>
+                      <th className="p-3 font-semibold">Cheat</th>
+                      <th className="p-3 font-semibold">Effect</th>
+                      <th className="p-3 font-semibold">Unlock</th>
+                      <th className="p-3 font-semibold">D-Pad code (PS5 &amp; Xbox)</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+                  </thead>
+                  <tbody className="text-muted">
+                    {g.cheats.map((c) => (
+                      <tr key={c.name} className="border-t border-line align-top">
+                        <th scope="row" className="p-3 font-semibold text-foreground">
+                          {c.name}
+                        </th>
+                        <td className="p-3">{c.effect}</td>
+                        <td className="p-3">{c.unlock}</td>
+                        <td className="whitespace-nowrap p-3 font-mono text-foreground">
+                          {c.code}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </Fragment>
         ))}
 
         <section aria-labelledby="faq-h" className="mt-16">

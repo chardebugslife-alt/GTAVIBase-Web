@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import { Countdown } from "@/components/Countdown";
 import { JsonLd } from "@/components/JsonLd";
@@ -7,6 +8,7 @@ import { RelatedLinks } from "@/components/RelatedLinks";
 import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { absoluteUrl, gameFacts, editorial } from "@/lib/site";
 import { releaseDateFaqs } from "@/lib/data";
+import { AdBreak } from "@/components/AdUnit";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Release Date: Out Nov 19, 2026",
@@ -205,6 +207,8 @@ export default function ReleaseDatePage() {
           </table>
         </section>
 
+        <AdBreak />
+
         <section aria-labelledby="delays-heading" className="mt-14 max-w-3xl">
           <h2 id="delays-heading" className="font-display text-3xl">
             How the GTA 6 release date moved
@@ -265,6 +269,8 @@ export default function ReleaseDatePage() {
             </p>
           </div>
         </section>
+
+        <AdBreak />
 
         <section aria-labelledby="platform-dates-heading" className="mt-12 max-w-3xl">
           <h2 id="platform-dates-heading" className="font-display text-3xl">
@@ -343,6 +349,8 @@ export default function ReleaseDatePage() {
           </ol>
         </section>
 
+        <AdBreak />
+
         <section aria-labelledby="unknown-heading" className="mt-12 max-w-3xl">
           <h2 id="unknown-heading" className="font-display text-3xl">
             What is still unconfirmed
@@ -361,6 +369,8 @@ export default function ReleaseDatePage() {
           </h2>
           <FaqGrid items={releaseDateFaqs} className="mt-6" />
         </section>
+
+        <AdBreak />
 
         <section aria-labelledby="sources-heading" className="mt-12 border-t border-line pt-6">
           <h2 id="sources-heading" className="text-xs uppercase tracking-wider text-teal">

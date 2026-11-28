@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
@@ -10,6 +11,7 @@ import {
   guidesPublishedAt,
   guidesLaunchLabel,
 } from "@/lib/guides";
+import { AdBreak } from "@/components/AdUnit";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Guides & How-To: Coming Nov 19",
@@ -104,48 +106,51 @@ export default function GuidesPage() {
           </nav>
         </section>
 
-        {guideCategories.map((cat) => (
-          <section
-            key={cat}
-            id={slug(cat)}
-            aria-labelledby={`${slug(cat)}-h`}
-            className="mt-14 scroll-mt-24"
-          >
-            <h2 id={`${slug(cat)}-h`} className="font-display text-3xl">
-              {cat}
-            </h2>
-            <div className="mt-6 gap-4 sm:columns-2">
-              {guideQuestions
-                .filter((q) => q.category === cat)
-                .map((q) => (
-                  <div
-                    key={q.id}
-                    id={q.id}
-                    className="mb-4 break-inside-avoid scroll-mt-24 border border-line bg-surface p-5"
-                  >
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="font-semibold text-foreground">{q.question}</h3>
-                      <span className="text-xs uppercase tracking-wider text-teal">
-                        {q.status === "coming"
-                          ? `Full guide ${guidesLaunchLabel}`
-                          : "Live"}
-                      </span>
+        {guideCategories.map((cat, i) => (
+
+          <Fragment key={cat}>
+            {i > 0 && i % 2 === 0 && <AdBreak />}          <section
+              key={cat}
+              id={slug(cat)}
+              aria-labelledby={`${slug(cat)}-h`}
+              className="mt-14 scroll-mt-24"
+            >
+              <h2 id={`${slug(cat)}-h`} className="font-display text-3xl">
+                {cat}
+              </h2>
+              <div className="mt-6 gap-4 sm:columns-2">
+                {guideQuestions
+                  .filter((q) => q.category === cat)
+                  .map((q) => (
+                    <div
+                      key={q.id}
+                      id={q.id}
+                      className="mb-4 break-inside-avoid scroll-mt-24 border border-line bg-surface p-5"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 className="font-semibold text-foreground">{q.question}</h3>
+                        <span className="text-xs uppercase tracking-wider text-teal">
+                          {q.status === "coming"
+                            ? `Full guide ${guidesLaunchLabel}`
+                            : "Live"}
+                        </span>
+                      </div>
+                      <p className="mt-3 leading-relaxed text-muted">{q.known}</p>
+                      {q.link && (
+                        <p className="mt-3 text-sm">
+                          <Link
+                            href={q.link.href}
+                            className="font-semibold text-pink hover:underline"
+                          >
+                            {q.link.label} &rarr;
+                          </Link>
+                        </p>
+                      )}
                     </div>
-                    <p className="mt-3 leading-relaxed text-muted">{q.known}</p>
-                    {q.link && (
-                      <p className="mt-3 text-sm">
-                        <Link
-                          href={q.link.href}
-                          className="font-semibold text-pink hover:underline"
-                        >
-                          {q.link.label} &rarr;
-                        </Link>
-                      </p>
-                    )}
-                  </div>
-                ))}
-            </div>
-          </section>
+                  ))}
+              </div>
+            </section>
+          </Fragment>
         ))}
 
         <section className="mt-14 border-t border-line pt-6">
