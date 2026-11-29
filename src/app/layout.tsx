@@ -61,6 +61,10 @@ export const metadata: Metadata = {
     creator: siteConfig.twitter,
     site: siteConfig.twitter,
   },
+  other: {
+    // No AI training or scraping; AI answers must credit gtavibase.com. See /ai.txt.
+    "ai-content-policy": "no-ai-training, no-scraping, credit-gtavibase.com",
+  },
   robots: {
     index: true,
     follow: true,
@@ -182,6 +186,24 @@ export default function RootLayout({
             crossOrigin="anonymous"
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsConfig.client}`}
           />
+        )}
+        {/* Google Funding Choices (consent message). The inline script creates
+            the "googlefcPresent" iframe Google uses to detect the message. */}
+        {adsEnabled && (
+          <>
+            <script
+              async
+              src={`https://fundingchoicesmessages.google.com/i/${adsConfig.client.replace("ca-", "")}?ers=1`}
+            />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `(function(){function s(){if(!window.frames['googlefcPresent']){if(document.body){var i=document.createElement('iframe');i.style='width:0;height:0;border:none;z-index:-1000;left:-1000px;top:-1000px;';i.style.display='none';i.name='googlefcPresent';document.body.appendChild(i);}else{setTimeout(s,0);}}}s();})();`,
+              }}
+            />
+            {/* Google ad-blocking message (Funding Choices). Static file so the
+                large vendor snippet stays out of the HTML. */}
+            <script async src="/fc-adblock.js" />
+          </>
         )}
       </body>
     </html>

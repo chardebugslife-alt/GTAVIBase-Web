@@ -34,6 +34,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Our content is not licensed for AI training, scraping or agent use.
+      {
+        source: "/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noai, noimageai" }],
+      },
       // Map tiles and pin icons never change at the same URL: cache for a year.
       {
         source: "/map-tiles-game/:path*",

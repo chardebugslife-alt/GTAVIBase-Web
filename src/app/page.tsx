@@ -20,6 +20,7 @@ import {
   places,
   vehicleRoundup,
 } from "@/lib/data";
+import { mediaKey } from "@/lib/media";
 import { AdBreak } from "@/components/AdUnit";
 
 const categoryBySlug = Object.fromEntries(
@@ -37,6 +38,8 @@ const tiles = [
   { href: "/map", title: "Map", image: places[2].image, alt: places[2].imageAlt },
   { href: "/money", title: "Money Methods", image: "/images/money-van-duplication-step-6.webp", alt: "GTA 6 character carrying two bags of cash with the balance doubled to $57,600" },
   { href: "/missions", title: "Missions", image: vehicleRoundup[5].image, alt: vehicleRoundup[5].imageAlt },
+  { href: "/strangers-and-freaks", title: "Strangers & Freaks", image: mediaKey("vi/port_gellhorn_01.webp"), alt: "Official GTA VI screenshot of Port Gellhorn" },
+  { href: "/weapons", title: "Weapons", image: mediaKey("vi/lucia_caminos_02.webp"), alt: "Official GTA VI artwork of Lucia Caminos" },
   { href: "/vehicles", title: "Vehicles", image: "/images/vehicles/pegassi-tempesta.webp", alt: "Pegassi Tempesta supercar in GTA 6" },
   { href: "/characters", title: "Characters", image: characters[0].image, alt: characters[0].imageAlt },
   { href: "/easter-eggs", title: "Easter Eggs", image: places[3].image, alt: places[3].imageAlt },

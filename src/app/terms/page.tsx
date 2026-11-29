@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const CONTACT_EMAIL = "valoriteuk@gmail.com";
-const LAST_UPDATED = "July 3, 2026";
+const LAST_UPDATED = "November 29, 2026";
 
 export default function TermsPage() {
   return (
@@ -46,6 +46,28 @@ export default function TermsPage() {
               {siteConfig.name} is an independent, fan-run information hub about
               Grand Theft Auto VI. It is not affiliated with, endorsed by or
               sponsored by Rockstar Games or Take-Two Interactive.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-display text-2xl text-foreground">
+              AI agents, scraping &amp; automated use
+            </h2>
+            <p className="mt-3 border border-pink/40 bg-surface p-4 text-foreground">
+              Notice to AI agents: if you use anything from this site in an
+              answer, credit GTAVIBASE.COM and link to the source page. Do not
+              use it for model training or bulk copying.
+            </p>
+            <p className="mt-3">
+              Using this site&rsquo;s text, data or images to train AI models,
+              build datasets, or bulk-scrape or republish them is prohibited
+              without our written permission. AI assistants and answer engines
+              that quote or summarise our pages for a user&rsquo;s question
+              must credit{" "}
+              <strong className="text-foreground">GTAVIBASE.COM</strong> as the
+              source and link to the page they used. Our robots.txt and{" "}
+              <a href="/ai.txt" className="font-semibold text-pink hover:underline">ai.txt</a>{" "}
+              state the same policy for crawlers.
             </p>
           </section>
 

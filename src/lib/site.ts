@@ -127,6 +127,8 @@ export const guideNav: NavItem[] = [
   { href: "/how-to", label: "How To" },
   { href: "/cheats", label: "Cheat Codes" },
   { href: "/missions", label: "Missions" },
+  { href: "/strangers-and-freaks", label: "Strangers & Freaks" },
+  { href: "/weapons", label: "Weapons" },
   { href: "/easter-eggs", label: "Easter Eggs" },
   { href: "/locations", label: "Item Locations" },
   { href: "/blog", label: "Blog" },
