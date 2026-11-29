@@ -1,3 +1,4 @@
+import { AdRails } from "@/components/AdRails";
 import { Fragment } from "react";
 import Link from "next/link";
 import { FaqGrid } from "@/components/FaqGrid";
@@ -33,18 +34,18 @@ const featureCards = [
 
 /** 16:9 image tiles linking to each section (gtabase-style category grid). */
 const tiles = [
-  { href: "/map", title: "Map", image: places[1].image, alt: places[1].imageAlt },
-  { href: "/money", title: "Money Methods", image: places[4].image, alt: places[4].imageAlt },
+  { href: "/map", title: "Map", image: places[2].image, alt: places[2].imageAlt },
+  { href: "/money", title: "Money Methods", image: "/images/money-van-duplication-step-6.webp", alt: "GTA 6 character carrying two bags of cash with the balance doubled to $57,600" },
   { href: "/missions", title: "Missions", image: vehicleRoundup[5].image, alt: vehicleRoundup[5].imageAlt },
-  { href: "/vehicles", title: "Vehicles", image: vehicleRoundup[0].image, alt: vehicleRoundup[0].imageAlt },
+  { href: "/vehicles", title: "Vehicles", image: "/images/vehicles/pegassi-tempesta.webp", alt: "Pegassi Tempesta supercar in GTA 6" },
   { href: "/characters", title: "Characters", image: characters[0].image, alt: characters[0].imageAlt },
   { href: "/easter-eggs", title: "Easter Eggs", image: places[3].image, alt: places[3].imageAlt },
   { href: "/locations", title: "Item Locations", image: places[5].image, alt: places[5].imageAlt },
   { href: "/trailers", title: "Trailers", image: trailers[1].thumbnail, alt: `${trailers[1].title} official still` },
   { href: "/editions", title: "Editions & Price", image: editions[0].image, alt: `${editions[0].name} artwork` },
   { href: "/release-date", title: "Release Date", image: trailers[0].thumbnail, alt: `${trailers[0].title} official still` },
-  { href: "/cheats", title: "Cheats", image: vehicleRoundup[4].image, alt: vehicleRoundup[4].imageAlt },
-  { href: "/guides", title: "Guides & How-To", image: characters[1].image, alt: characters[1].imageAlt },
+  { href: "/cheats", title: "Cheats", image: vehicleRoundup[6].image, alt: vehicleRoundup[6].imageAlt },
+  { href: "/guides", title: "Guides & How-To", image: "/images/how-to-repair-vehicle-thumb.webp", alt: "Repairing a damaged vehicle in GTA 6 with the Scooter Bros app" },
 ];
 
 /** Latest articles: news, newest first. */
@@ -132,7 +133,8 @@ export default function Home() {
         }}
       />
 
-      <div className={SHELL}>
+      <div className={`${SHELL} relative`}>
+        <AdRails wide />
         {/* Hero */}
         <section className="max-w-[860px] pb-14 pt-16 sm:pt-21">
           <p className="eyebrow text-accent-deep">
