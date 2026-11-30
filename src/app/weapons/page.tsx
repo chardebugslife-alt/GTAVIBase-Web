@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Analysis } from "@/components/Analysis";
 import { AdRails } from "@/components/AdRails";
 import { AdBreak } from "@/components/AdUnit";
 import { FaqGrid } from "@/components/FaqGrid";
 import { PageFigure } from "@/components/PageFigure";
 import { JsonLd } from "@/components/JsonLd";
+import { WeaponDatabase } from "@/components/WeaponDatabase";
+import { weapons as weaponList } from "@/lib/weapon-stats";
 import { RelatedLinks } from "@/components/RelatedLinks";
+import { absoluteUrl } from "@/lib/site";
 import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -69,6 +73,21 @@ const facts = [
 
 const faqs = [
   {
+    question: "How many weapons are there in GTA 6?",
+    answer:
+      "We list 200 weapons across nine classes: handguns, SMGs, shotguns, assault rifles, tactical rifles, LMGs, sniper rifles, launchers, throwables and melee. 126 of them are unique variants.",
+  },
+  {
+    question: "What is the most expensive weapon in GTA 6?",
+    answer:
+      "Of the 77 weapons with a known price, the Boomer launcher is the most expensive at $12,000, followed by the M350 at $10,000 and the Bruiser Super400 shotgun at $5,930.",
+  },
+  {
+    question: "What is the best weapon in GTA 6?",
+    answer:
+      "On our own 0 to 10 estimate scale, the H-AT scores highest at 9.6, then the Boomer and GLR40 at 9.2. These are estimates, not Rockstar figures, and ratings can change after launch.",
+  },
+  {
     question: "How many weapons can you carry in GTA 6?",
     answer:
       "Two concealed handguns and two long guns, similar to Red Dead Redemption 2.",
@@ -111,6 +130,21 @@ export default function WeaponsPage() {
       <JsonLd
         data={{
           "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "GTA 6 weapon database",
+          numberOfItems: weaponList.length,
+          itemListElement: weaponList.map((w, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: w.name,
+            description: `${w.name} is a ${w.cls.toLowerCase()} weapon in GTA 6${w.maker ? ` made by ${w.maker}` : ""}${w.basedOn ? `, based on the ${w.basedOn}` : ""}.`,
+            image: absoluteUrl(w.image),
+          })),
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
           "@type": "WebPage",
           name: "GTA 6 Weapons Guide",
           about: "Weapons, ammo and gunplay rules in Grand Theft Auto VI",
@@ -131,6 +165,7 @@ export default function WeaponsPage() {
           <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2 text-sm">
             {[
               ["#classes", "Weapon classes"],
+              ["#database", "Weapon database"],
               ["#ammo", "Ammo types"],
               ["#rules", "Key rules"],
               ["#faq", "FAQ"],
@@ -181,6 +216,21 @@ export default function WeaponsPage() {
           </ul>
         </section>
 
+        <section id="database" aria-labelledby="database-heading" className="mt-14 scroll-mt-24">
+          <h2 id="database-heading" className="font-display text-2xl sm:text-3xl">
+            Weapon database
+          </h2>
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted">
+            All {weaponList.length} weapons spotted so far, with class, maker, price
+            where known and the real-world gun each one resembles. Ratings are
+            estimates on a 0 to 10 scale, not official figures. Search, filter by
+            class or sort to compare.
+          </p>
+          <div className="mt-5">
+            <WeaponDatabase />
+          </div>
+        </section>
+
         <AdBreak />
 
         <section id="ammo" aria-labelledby="ammo-heading" className="mt-14 scroll-mt-24">
@@ -228,6 +278,24 @@ export default function WeaponsPage() {
             .
           </p>
         </section>
+
+        <Analysis heading="What the numbers say about choosing a gun">
+          <p>
+            Shotguns average 7.6 out of 10 on our scale, well above handguns
+            (4.5), SMGs (4.2) and assault rifles (5.2). Handguns are the biggest
+            class by far, with 53 entries, but most of the pack sits in the
+            middle of the table, so the sidearm you pick matters less than the
+            long gun you pair it with.
+          </p>
+          <p>
+            Price is only loosely tied to quality. The Shortstraw shotgun scores
+            8.0 for $1,625, while the $12,000 Boomer scores 9.2. Past a few
+            thousand dollars you are paying for explosive power, not a better
+            all-round weapon. Since 126 of the 200 weapons are unique variants
+            that cannot be modified, expect the best-in-class picks to come from
+            exploring, not shopping.
+          </p>
+        </Analysis>
 
         <section id="faq" aria-labelledby="faq-heading" className="mt-14 scroll-mt-24">
           <h2 id="faq-heading" className="font-display text-2xl sm:text-3xl">
