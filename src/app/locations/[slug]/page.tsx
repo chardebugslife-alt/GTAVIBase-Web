@@ -77,16 +77,6 @@ export default async function LocationPage({
             allowFullScreen
           />
         </div>
-        <p className="mt-2 text-sm text-muted">
-          <a
-            href={`https://youtu.be/${loc.youtubeId}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-pink hover:underline"
-          >
-            Watch on YouTube
-          </a>
-        </p>
 
         <div className="mt-8 max-w-3xl space-y-4 text-lg leading-relaxed text-muted">
           {loc.body.map((p) => (

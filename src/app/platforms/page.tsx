@@ -59,39 +59,6 @@ const platforms = [
   },
 ];
 
-const sources = [
-  {
-    title: "Pre-Load Grand Theft Auto VI Now",
-    publisher: "Rockstar Games Newswire",
-    url: "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now",
-  },
-  {
-    title: "Grand Theft Auto VI — Official Site",
-    publisher: "Rockstar Games",
-    url: "https://www.rockstargames.com/VI",
-  },
-  {
-    title: "Grand Theft Auto VI — Rockstar Store",
-    publisher: "Rockstar Store",
-    url: "https://store.rockstargames.com/game/buy-gta-vi",
-  },
-  {
-    title: "GTA 6 Will Not Stream To PC Through Xbox, Despite Earlier Report",
-    publisher: "GameSpot",
-    url: "https://www.gamespot.com/articles/gta-6-will-not-stream-to-pc-through-xbox-despite-earlier-report/",
-  },
-  {
-    title: "Rockstar confirms there will be no disc version of GTA 6 at launch",
-    publisher: "VGC",
-    url: "https://www.videogameschronicle.com/news/rockstar-confirms-there-will-be-no-disc-version-of-gta6-at-launch/",
-  },
-  {
-    title:
-      "GTA 6 at 60fps is \"unlikely\" on console and will be \"genuinely challenging\" on PC, tech analysts say",
-    publisher: "GamesRadar+",
-    url: "https://www.gamesradar.com/games/grand-theft-auto/gta-6-at-60fps-is-unlikely-on-console-and-will-be-genuinely-challenging-on-pc-tech-analysts-say/",
-  },
-];
 
 function platformsJsonLd() {
   return {
@@ -334,24 +301,6 @@ export default function PlatformsPage() {
         </section>
 
         <section aria-labelledby="sources-heading" className="mt-12 border-t border-line pt-6">
-          <h2 id="sources-heading" className="text-xs uppercase tracking-wider text-teal">
-            Sources
-          </h2>
-          <ul className="mt-3 space-y-1 text-sm text-muted">
-            {sources.map((src) => (
-              <li key={src.url}>
-                <a
-                  href={src.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-pink hover:underline"
-                >
-                  {src.title}
-                </a>{" "}
-                &mdash; {src.publisher}
-              </li>
-            ))}
-          </ul>
           <p className="mt-3 text-sm text-muted">
             Written by {editorial.author}. Platform status comes from Rockstar
             Games; press reporting and analyst readings are labelled as such and

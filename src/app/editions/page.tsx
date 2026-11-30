@@ -188,19 +188,6 @@ export default function EditionsPage() {
                     </li>
                   ))}
                 </ul>
-
-                <a
-                  href={editionsInfo.storeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`mt-6 inline-flex justify-center rounded-full px-4 py-2 text-sm font-semibold transition-opacity hover:opacity-90 ${
-                    e.featured
-                      ? "bg-accent text-white"
-                      : "border border-line text-foreground"
-                  }`}
-                >
-                  View on the Rockstar Store
-                </a>
               </div>
             ))}
           </div>
@@ -250,37 +237,6 @@ export default function EditionsPage() {
             </Link>
             .
           </p>
-        </section>
-
-        {/* Sources & credits — Rockstar-only policy */}
-        <section
-          aria-labelledby="sources"
-          className="mt-12 border-t border-line pt-6"
-        >
-          <h2
-            id="sources"
-            className="font-display text-sm uppercase tracking-wider text-teal"
-          >
-            Sources &amp; credits
-          </h2>
-          <p className="mt-2 text-sm text-muted">
-            Editions and pricing are drawn from official Rockstar Games sources.
-          </p>
-          <ul className="mt-4 space-y-3">
-            {editionsInfo.sources.map((source) => (
-              <li key={source.url} className="text-sm">
-                <a
-                  href={source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-pink hover:underline"
-                >
-                  {source.title}
-                </a>
-                <span className="text-muted"> — {source.publisher}</span>
-              </li>
-            ))}
-          </ul>
         </section>
       </article>
       <RelatedLinks current="editions" />

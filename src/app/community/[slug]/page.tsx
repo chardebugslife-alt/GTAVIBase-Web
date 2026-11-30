@@ -60,7 +60,6 @@ export default async function CommunityPostPage({
   if (!post) notFound();
 
   const category = categoryBySlug[post.category];
-  const links = [post.source, ...(post.moreLinks ?? [])];
   const isPress = post.category === "industry-watch";
 
   return (
@@ -191,36 +190,6 @@ export default async function CommunityPostPage({
               </ul>
             </section>
           )}
-
-          <section aria-labelledby="discussion" className="mt-14 pb-5">
-            <h2 id="discussion" className="eyebrow text-muted">
-              {isPress ? "References" : "Join the discussion"}
-            </h2>
-            <p className="serif mt-3.5 text-base leading-[1.6] text-muted">
-              {isPress
-                ? "The reporting this summary draws on. Links open in a new tab — we don't control their content."
-                : "This conversation is happening on external, fan-run platforms. Links open in a new tab — we don't control their content."}
-            </p>
-            <ul className="mt-5.5 grid gap-px bg-line">
-              {links.map((link) => (
-                <li key={link.url} className="bg-background">
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-5 py-4.5 transition-colors hover:bg-surface"
-                  >
-                    <span className="serif text-[17px] leading-[1.45]">
-                      {link.title}
-                    </span>
-                    <span className="whitespace-nowrap text-xs uppercase leading-none tracking-[0.1em] text-faint">
-                      {link.publisher}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
         </article>
       </div>
       <RelatedLinks current="community" className={SHELL} />

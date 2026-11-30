@@ -35,25 +35,6 @@ export function Footer() {
           <p className="serif mt-4 max-w-[32ch] text-base leading-relaxed text-tertiary">
             {siteConfig.tagline}. Independent and fan-run.
           </p>
-
-          <a
-            href="https://www.buymeacoffee.com/averagegamer"
-            rel="noopener noreferrer nofollow"
-            target="_blank"
-            className="mt-6 inline-block transition-opacity hover:opacity-90"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element -- rendered by
-                Buy Me a Coffee's own button image API; next/image would optimise
-                a third-party asset we don't control. */}
-            <img
-              src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=averagegamer&button_colour=E6007E&font_colour=ffffff&font_family=Poppins&outline_colour=ffffff&coffee_colour=FFDD00"
-              alt="Buy me a coffee"
-              width={217}
-              height={60}
-              loading="lazy"
-              className="h-10 w-auto"
-            />
-          </a>
         </div>
 
         <nav aria-label="Footer">
@@ -76,20 +57,6 @@ export function Footer() {
             <li>Developer: {gameFacts.developer}</li>
             <li>Setting: Vice City, Leonida</li>
             <li>PS5 &amp; Xbox Series X|S</li>
-          </ul>
-
-          <ColumnHeading className="mt-8">Official</ColumnHeading>
-          <ul className="mt-5 grid gap-3 text-[15px] leading-tight">
-            <li>
-              <a
-                href="https://www.rockstargames.com/VI"
-                rel="noopener noreferrer nofollow"
-                target="_blank"
-                className={footerLink}
-              >
-                Rockstar Games
-              </a>
-            </li>
           </ul>
         </div>
 

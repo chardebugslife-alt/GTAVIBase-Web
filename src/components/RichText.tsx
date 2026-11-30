@@ -32,15 +32,7 @@ export function RichText({ text }: { text: string }) {
             {m[2]}
           </Link>
         ) : (
-          <a
-            key={key++}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={className}
-          >
-            {m[2]}
-          </a>
+          <span key={key++}>{m[2]}</span>
         ),
       );
     } else if (m[4] !== undefined) {

@@ -33,14 +33,7 @@ export function Byline({
     <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 border-y border-line py-5 text-[13px] leading-tight text-muted">
       <span>
         {author ? (
-          <a
-            href={author.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-foreground hover:text-accent-deep"
-          >
-            {author.name}
-          </a>
+          <span className="font-medium text-foreground">{author.name}</span>
         ) : (
           <Link
             href="/about"

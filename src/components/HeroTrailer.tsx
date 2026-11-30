@@ -33,7 +33,6 @@ export function HeroTrailer({
   const src =
     `https://www.youtube-nocookie.com/embed/${youtubeId}` +
     `?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
-  const watchUrl = `https://www.youtube.com/watch?v=${youtubeId}`;
 
   // The poster is identical either way; only what the click does changes.
   const poster = (
@@ -66,15 +65,11 @@ export function HeroTrailer({
 
       <div className="relative aspect-video w-full overflow-hidden bg-black">
         {!embeddable ? (
-          <a
-            href={watchUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Watch ${title} on YouTube`}
+          <div
             className="group absolute inset-0 block h-full w-full"
           >
             {poster}
-          </a>
+          </div>
         ) : playing ? (
           <iframe
             className="h-full w-full"

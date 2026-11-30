@@ -119,14 +119,7 @@ export default async function NewsArticlePage({
             className="object-contain"
           />
           <figcaption className="absolute bottom-0 right-0 bg-black/60 px-2 py-1 text-[10px] text-muted">
-            <a
-              href={article.imageCreditUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:underline"
-            >
-              {article.imageCredit}
-            </a>
+            {article.imageCredit}
           </figcaption>
         </figure>
 
@@ -150,14 +143,6 @@ export default async function NewsArticlePage({
                 label={article.event.name}
               />
             </div>
-            <a
-              href={article.event.watchUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-block text-sm font-semibold text-pink hover:underline"
-            >
-              {article.event.watchLabel} →
-            </a>
           </section>
         )}
 
@@ -209,15 +194,7 @@ export default async function NewsArticlePage({
                       />
                     </div>
                     <figcaption className="mt-3 text-sm leading-relaxed text-faint">
-                      {figure.caption}{" "}
-                      <a
-                        href={figure.creditUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:underline"
-                      >
-                        {figure.credit}
-                      </a>
+                      {figure.caption} {figure.credit}
                     </figcaption>
                   </figure>
                 ))}
@@ -294,45 +271,6 @@ export default async function NewsArticlePage({
             </h2>
             <FaqGrid items={article.faq} className="mt-6" />
           </section>
-        )}
-
-        {article.sources.length === 0 ? (
-          article.sourceNote && (
-            <p className="mt-12 border-t border-line pt-6 text-sm text-muted">
-              {article.sourceNote}
-            </p>
-          )
-        ) : (
-        <section
-          aria-labelledby="sources"
-          className="mt-12 border-t border-line pt-6"
-        >
-          <h2
-            id="sources"
-            className="font-display text-sm uppercase tracking-wider text-teal"
-          >
-            Sources &amp; credits
-          </h2>
-          <p className="mt-2 text-sm text-muted">
-            {article.sourceNote ??
-              "Every fact on this page is drawn from official Rockstar Games sources."}
-          </p>
-          <ul className="mt-4 space-y-3">
-            {article.sources.map((source) => (
-              <li key={source.url} className="text-sm">
-                <a
-                  href={source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-pink hover:underline"
-                >
-                  {source.title}
-                </a>
-                <span className="text-muted"> — {source.publisher}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
         )}
       </article>
       <RelatedLinks current="news" className="mx-auto max-w-3xl px-5" />

@@ -85,28 +85,6 @@ const timeline = [
   },
 ];
 
-const sources = [
-  {
-    title: "Grand Theft Auto VI is Now Set to Launch November 19, 2026",
-    publisher: "Rockstar Games Newswire",
-    url: "https://www.rockstargames.com/newswire/article/ak3ak31a49a221/grand-theft-auto-vi-is-now-set-to-launch-november-19-2026",
-  },
-  {
-    title: "Grand Theft Auto VI is Now Coming May 26, 2026 (superseded)",
-    publisher: "Rockstar Games Newswire",
-    url: "https://www.rockstargames.com/newswire/article/258aa538o412ok/grand-theft-auto-vi-is-now-coming-may-26-2026",
-  },
-  {
-    title: "Grand Theft Auto VI — Official Site",
-    publisher: "Rockstar Games",
-    url: "https://www.rockstargames.com/VI",
-  },
-  {
-    title: "Grand Theft Auto VI — Rockstar Store",
-    publisher: "Rockstar Store",
-    url: "https://store.rockstargames.com/game/buy-gta-vi",
-  },
-];
 
 function releaseDateJsonLd() {
   return {
@@ -375,24 +353,6 @@ export default function ReleaseDatePage() {
         <AdBreak />
 
         <section aria-labelledby="sources-heading" className="mt-12 border-t border-line pt-6">
-          <h2 id="sources-heading" className="text-xs uppercase tracking-wider text-teal">
-            Sources
-          </h2>
-          <ul className="mt-3 space-y-1 text-sm text-muted">
-            {sources.map((src) => (
-              <li key={src.url}>
-                <a
-                  href={src.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-pink hover:underline"
-                >
-                  {src.title}
-                </a>{" "}
-                &mdash; {src.publisher}
-              </li>
-            ))}
-          </ul>
           <p className="mt-3 text-sm text-muted">
             Written by {editorial.author}. Every date on this page comes from
             Rockstar Games&rsquo; own announcements.

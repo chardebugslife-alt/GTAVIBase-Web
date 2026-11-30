@@ -14,7 +14,6 @@ import {
   blogAuthor,
   blogPlainText,
   headingId,
-  IMAGE_CREDIT,
   type BlogBlock,
 } from "@/lib/blog";
 
@@ -253,96 +252,6 @@ export default async function BlogPostPage({
               </div>
             ))}
           </div>
-
-          {post.videos && post.videos.length > 0 && (
-            <section aria-labelledby="watch" className="rule-top mt-16">
-              <h2 id="watch" className="eyebrow">
-                Watch the video
-              </h2>
-              <ul className="mt-2">
-                {post.videos.map((v) => (
-                  <li key={v.title} className="border-b border-line">
-                    {v.url ? (
-                      <a
-                        href={v.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-5 py-4.5 transition-colors hover:bg-surface"
-                      >
-                        <span className="serif text-[17px] leading-[1.45]">
-                          {v.title}
-                        </span>
-                        <span className="whitespace-nowrap text-xs uppercase leading-none tracking-[0.1em] text-faint">
-                          {v.length ?? "Video"} ↗
-                        </span>
-                      </a>
-                    ) : (
-                      <span className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-5 py-4.5 text-muted">
-                        <span className="serif text-[17px] leading-[1.45]">
-                          {v.title}
-                        </span>
-                        <span className="whitespace-nowrap text-xs uppercase leading-none tracking-[0.1em] text-faint">
-                          Coming soon
-                        </span>
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {post.related && post.related.length > 0 && (
-            <section aria-labelledby="related" className="rule-top mt-16">
-              <h2 id="related" className="eyebrow">
-                Related on GTA VI Base
-              </h2>
-              <ul>
-                {post.related.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="flex justify-between gap-5 border-b border-line py-5 text-[19px] font-semibold leading-[1.3] tracking-[-0.02em] transition-colors hover:bg-surface"
-                    >
-                      <span>{link.label}</span>
-                      <span aria-hidden className="text-faint">
-                        →
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {post.sources && post.sources.length > 0 && (
-            <section aria-labelledby="sources" className="mt-14 pb-5">
-              <h2 id="sources" className="eyebrow text-muted">
-                Sources &amp; credits
-              </h2>
-              <ul className="serif mt-4 grid gap-2.5 text-base leading-[1.55] text-muted">
-                {post.sources.map((s) => (
-                  <li key={s.label}>
-                    {s.url ? (
-                      <a
-                        href={s.url}
-                        target="_blank"
-                        rel="noopener noreferrer nofollow"
-                        className="underline underline-offset-4 hover:text-accent-deep"
-                      >
-                        {s.label}
-                      </a>
-                    ) : (
-                      s.label
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <p className="serif mt-5 text-sm leading-[1.6] text-faint">
-                {IMAGE_CREDIT}
-              </p>
-            </section>
-          )}
         </article>
       </div>
       <RelatedLinks current="blog" className={SHELL} />

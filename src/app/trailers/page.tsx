@@ -131,11 +131,7 @@ export default function TrailersPage() {
               </p>
               <div className="relative mt-4 aspect-video w-full overflow-hidden border border-line bg-black">
                 {t.embeddable === false ? (
-                  <a
-                    href={`https://www.youtube.com/watch?v=${t.youtubeId}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Watch ${t.title} on YouTube`}
+                  <div
                     className="group absolute inset-0 block h-full w-full"
                   >
                     <Image
@@ -147,9 +143,9 @@ export default function TrailersPage() {
                     />
                     <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                     <span className="absolute bottom-4 left-4 rounded-full bg-white/95 px-4 py-2 text-[13px] font-medium text-foreground">
-                      Watch on YouTube
+                      Official trailer still
                     </span>
-                  </a>
+                  </div>
                 ) : (
                   <iframe
                     className="h-full w-full"
@@ -191,7 +187,7 @@ export default function TrailersPage() {
             >
               {shortTitle(latest.title)}
             </a>{" "}
-            above. It is expected to be the last trailer before the game launches
+            above. It was the last trailer before the game launched
             on{" "}
             <Link href="/release-date" className="font-semibold text-pink hover:underline">
               November 19

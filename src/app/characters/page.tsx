@@ -12,7 +12,6 @@ import {
   characters,
   supportingCast,
   characterFaqs,
-  ONLY_IN_LEONIDA_URL,
 } from "@/lib/data";
 import { AdBreak } from "@/components/AdUnit";
 
@@ -158,14 +157,7 @@ export default function CharactersPage() {
             Lucia and Jason&rsquo;s Leonida: the smugglers and drifters of the
             Keys at one end, the music money of Vice City at the other. The
             write-ups below are ours; the source is Rockstar&rsquo;s own{" "}
-            <a
-              href={ONLY_IN_LEONIDA_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-pink hover:underline"
-            >
-              Only in Leonida
-            </a>{" "}
+            Only in Leonida{" "}
             pages.
           </p>
 

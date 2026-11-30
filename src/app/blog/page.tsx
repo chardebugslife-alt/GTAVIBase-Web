@@ -66,14 +66,7 @@ export default function BlogPage() {
           </h1>
           <p className="serif mt-6 max-w-[60ch] text-xl leading-[1.65] text-secondary">
             The written versions of the{" "}
-            <a
-              href={blogAuthor.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent-deep underline underline-offset-4"
-            >
-              {blogAuthor.name}
-            </a>{" "}
+            {blogAuthor.name}{" "}
             videos, expanded and sourced. They mix Rockstar&apos;s own material
             with interviews Rockstar staff gave to the press, and label every
             guess as a guess. For Rockstar-only facts, see the{" "}

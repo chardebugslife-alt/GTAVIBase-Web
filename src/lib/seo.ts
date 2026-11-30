@@ -98,13 +98,6 @@ export function newsArticleJsonLd(a: NewsArticle): Record<string, unknown> {
       description: editorial.role,
     },
     publisher,
-    isBasedOn: a.sources.map((s) => s.url),
-    citation: a.sources.map((s) => ({
-      "@type": "CreativeWork",
-      name: s.title,
-      url: s.url,
-      publisher: { "@type": "Organization", name: s.publisher },
-    })),
     about: {
       "@type": "VideoGame",
       name: gameFacts.title,
@@ -157,7 +150,6 @@ export function articleEventJsonLd(a: NewsArticle): Record<string, unknown> | nu
  *  subject, without presenting the content as reported fact. */
 export function communityPostJsonLd(p: CommunityPost): Record<string, unknown> {
   const url = absoluteUrl(`/community/${p.slug}`);
-  const links = [p.source, ...(p.moreLinks ?? [])];
   const publisher = {
     "@type": "Organization",
     name: siteConfig.name,
@@ -181,13 +173,6 @@ export function communityPostJsonLd(p: CommunityPost): Record<string, unknown> {
       description: editorial.role,
     },
     publisher,
-    isBasedOn: links.map((l) => l.url),
-    citation: links.map((l) => ({
-      "@type": "CreativeWork",
-      name: l.title,
-      url: l.url,
-      publisher: { "@type": "Organization", name: l.publisher },
-    })),
     about: {
       "@type": "VideoGame",
       name: gameFacts.title,
@@ -200,7 +185,6 @@ export function communityPostJsonLd(p: CommunityPost): Record<string, unknown> {
  *  published by the site, citing the sources the post draws on. */
 export function blogPostingJsonLd(p: BlogPost): Record<string, unknown> {
   const url = absoluteUrl(`/blog/${p.slug}`);
-  const cited = (p.sources ?? []).filter((s) => s.url);
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -223,15 +207,6 @@ export function blogPostingJsonLd(p: BlogPost): Record<string, unknown> {
       url: siteConfig.url,
       logo: { "@type": "ImageObject", url: absoluteUrl("/icon.svg") },
     },
-    ...(cited.length
-      ? {
-          citation: cited.map((s) => ({
-            "@type": "CreativeWork",
-            name: s.label,
-            url: s.url,
-          })),
-        }
-      : {}),
     about: {
       "@type": "VideoGame",
       name: gameFacts.title,
