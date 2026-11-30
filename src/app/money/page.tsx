@@ -150,22 +150,31 @@ export default function MoneyPage() {
             </section>
           </Fragment>
         ))}
-        <Analysis heading="How to think about a duplication method">
+        <Analysis heading="Will the duplication method survive? What players are reporting">
           <p>
-            A cash duplication is the most fragile kind of guide. It depends on
-            a specific interaction between character switching and carried
-            items, and Rockstar patches those quickly, which is why this page
-            says to repeat the steps only until the method is fixed. Treat any
-            figure here as a snapshot, not a plan: the useful habit is to take
-            the money early, spend it on things you will keep, and never build
-            a route around the method surviving the next update.
+            The question on everyone&rsquo;s mind after update 1.003.000 was
+            whether Rockstar had closed the stash-bag duplication and the Hamlet
+            warehouse loot respawn. Testing reported on the day of the update
+            says the bag duplication still works, and the official patch notes
+            mention neither exploit. That is useful but narrow: it tells us the
+            update did not target them, not that they are safe.
           </p>
           <p>
-            It also changes how you should spend. Cash that arrives this fast
-            is worth less than cash earned slowly, because the things worth
-            buying in a story game are limited. Prioritise what unlocks
-            options, such as vehicles and properties you will use, over
-            collecting for its own sake.
+            Our read is that the window is short. Rockstar appears to be
+            shipping updates about once a week, and a method that doubles cash
+            every few seconds is exactly the kind of thing a later fix removes
+            quietly. The sensible approach is to treat it as a one-time boost.
+            Take the money early, spend it on things you will keep, and do not
+            build a route around the method surviving the next update. Cash
+            that arrives this fast also loses its value quickly in a story
+            game with a limited number of things worth buying, so prioritise
+            what unlocks options over collecting for its own sake.
+          </p>
+          <p>
+            One caution from the same reports: a separate duplication bug on the
+            catering truck mission is not this method, and Rockstar&rsquo;s
+            advice for it is simply to relaunch the game after installing the
+            update. Do not mix the two up when something looks wrong.
           </p>
         </Analysis>
 

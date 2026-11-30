@@ -294,26 +294,34 @@ export default function PlatformsPage() {
 
         <AdBreak />
 
-        <Analysis heading="Why 30fps and no PC version are one decision">
+        <Analysis heading="The 30fps debate: where players split">
           <p>
-            Most of the platform debate comes down to a single choice: build the
-            game around one fixed hardware target and tune everything to it. A
-            30fps goal on PS5 and Xbox Series X|S buys room for the things
-            Rockstar has put on screen, which is dense crowds, detailed traffic
-            and a city that streams without loading screens. It also explains
-            why the PS5 Pro gets better image quality and ray-traced shadows
-            rather than a higher frame rate: spending the extra power on clarity
-            is the safe way to improve a game whose simulation is already the
-            bottleneck.
+            Rockstar&rsquo;s wording was &ldquo;targeting 30 frames per
+            second,&rdquo; and the reaction divided into two camps. One side,
+            including players with long hours on PS5 Pro, argues that 30fps is
+            perfectly playable in a game like this and that a 60fps mode would
+            force cuts to ray tracing and other effects the game was built
+            around. The other side wants a performance option as a matter of
+            principle, especially PS5 Pro owners who expected one, and points
+            to how smooth the series has felt after later upgrades.
           </p>
           <p>
-            The same logic applies to the missing platforms. Cloud play on Xbox
-            One at Series S settings and no PS4 version both point to a game
-            that was not designed to scale down. A PC release is still
-            unannounced, and we would treat any date for it as unknown until
-            Rockstar states one. For buyers the practical advice is simple: pick
-            the console you already own, and do not wait on a version that has
-            not been promised.
+            We think the sceptics of a 60fps mode have the better technical
+            argument. The game keeps a lot on screen at once, with dense traffic,
+            crowds and aircraft, so the limit is likely the simulation as well as
+            the graphics. That would explain why the PS5 Pro gets better image
+            quality and ray-traced shadows rather than more frames. It does not
+            make the complaints wrong: for some players frame rate is the whole
+            experience. We have not found reliable post-launch survey data on
+            how players feel after actually playing, so treat the debate as
+            unsettled, and expect a performance mode to be a patch-era question
+            rather than a launch one.
+          </p>
+          <p>
+            The missing platforms follow the same logic. Cloud play on Xbox One
+            and no PS4 version point to a game not designed to scale down, and a
+            PC release is still unannounced. Pick the console you already own and
+            do not wait on a version that has not been promised.
           </p>
         </Analysis>
 

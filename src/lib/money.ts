@@ -15,8 +15,8 @@ export type MoneyMethod = {
   stepImages?: Record<number, { src: string; alt: string }>;
 };
 
-export const moneyUpdated = "2026-11-28";
-export const moneyUpdatedLabel = "November 28, 2026";
+export const moneyUpdated = "2026-11-30";
+export const moneyUpdatedLabel = "November 30, 2026";
 
 export const moneyIntro =
   "Looking for the best money method in GTA 6, or the quickest way to make money in GTA6? This van duplication method is a fast GTA VI money glitch that doubles your cash by dropping and picking up your bags. It works from Chapter 2 onwards, and the steps are below.";
