@@ -31,7 +31,7 @@ const destinations: Record<string, Item> = {
   },
   news: {
     href: "/news",
-    title: "News",
+    title: "News & Updates",
     blurb: "The latest confirmed updates straight from Rockstar Games.",
   },
   community: {

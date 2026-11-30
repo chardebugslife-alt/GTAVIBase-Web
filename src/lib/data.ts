@@ -9,6 +9,7 @@
 
 import type { NavItem } from "@/lib/site";
 import { media } from "@/lib/media";
+import { update1003Notes, type PatchNoteSection } from "@/lib/update-notes";
 
 export type Character = {
   slug: string;
@@ -521,6 +522,15 @@ export type NewsArticle = {
   sourceNote?: string;
   /** Optional internal cross-links to related guide pages on this site. */
   related?: NavItem[];
+  /** Optional verbatim patch-note lists, rendered as bullet lists after the body. */
+  patchNotes?: PatchNoteSection[];
+  patchNotesHeading?: string;
+  /** Optional Q&A block; rendered on the page and emitted as FAQPage JSON-LD. */
+  faq?: Faq[];
+  /** Overrides the default "<title> — GTA VI News & Updates" <title> tag. */
+  metaTitle?: string;
+  /** Search phrases people use for this story (meta keywords). */
+  keywords?: string[];
 };
 
 const RS_VI: NewsSource = {
@@ -532,6 +542,106 @@ const RS_VI: NewsSource = {
 const CDN = "https://media-rockstargames-com.akamaized.net/tina-uploads/posts";
 
 export const news: NewsArticle[] = [
+  {
+    slug: "gta-6-update-1-003-000-patch-notes",
+    date: "2026-11-30",
+    dateLabel: "November 30, 2026",
+    updated: "2026-11-30",
+    updatedDateLabel: "November 30, 2026",
+    title: "GTA 6 Update 1.003.000 Patch Notes: Full List of Fixes and Changes",
+    metaTitle: "GTA 6 Update 1.003.000 Patch Notes: All Fixes, Size and PS5/Xbox",
+    keywords: [
+      "GTA 6 update", "GTA 6 patch notes", "GTA 6 update 1.003.000", "GTA 6 title update 930.087.001", "930.087.001", "GTA 6 update 1.03", "GTA 6 latest update",
+      "GTA 6 title update", "GTA 6 update size", "GTA 6 PS5 update", "GTA 6 Xbox update", "GTA 6 PC update",
+      "GTA 6 bug fixes", "GTA 6 weather fix", "GTA 6 crash fix", "GTA 6 catering truck bug", "GTA 6 update November 30",
+      "GTA VI patch notes", "GTA 6 what's new", "GTA 6 update not showing",
+    ],
+    summary:
+      "GTA 6 Title Update 930.087.001 (update 1.003.000) patch notes in full: all 117 fixes for PS5 and Xbox Series X|S, from mission blockers, weather and crashes to NPCs, police, stores and graphics. Size, release time, PC status and FAQ.",
+    image: media(`${CDN}/39akk424a9oo53/e470e29da13848abd31dfd8ea0e95a0eeffd0511.jpg`),
+    imageAlt: "Grand Theft Auto VI artwork for the 1.003.000 update and patch notes",
+    imageCredit: "© Rockstar Games",
+    imageCreditUrl:
+      "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available",
+    keyPoints: [
+      "GTA 6 update 1.003.000 is rolling out on November 30, 2026 for PlayStation 5 and Xbox Series X|S, in phases through the day.",
+      "It is the largest post-launch patch so far, and arrives about a week after the previous update.",
+      "Download size is roughly 1.18 GB on PS5 and about 2.3 GB on Xbox Series X|S.",
+      "The notes list 117 fixes across ten groups: headline fixes, player, partner, NPC, police, stores and clothing, gameplay, graphics, vehicles and UI.",
+      "A Catering Truck mission bug is fixed, and rebooting the game clears the duplicated mission.",
+      "Weather that stalled or changed too fast and Chapter 2 time of day not advancing are both addressed.",
+      "No PC version has been announced, and the notes list no new content or new features.",
+    ],
+    body: [
+      "Rockstar has started rolling out GTA 6 update 1.003.000 on PlayStation 5 and Xbox Series X|S. It lands on November 30, 2026, roughly a week after the previous patch, and it is by some distance the biggest post-launch update the game has had. This is a fix-focused release: there is no new mission, mode or map area in the notes, only a long list of problems being cleaned up. The notes are headed Title Update 930.087.001, and the same patch is being reported as update 1.003.000. The complete list is below, item for item.",
+      "## Download size and rollout",
+      "On PS5 the update is a little over 1 GB (about 1.18 GB). On Xbox Series X|S it is larger, at about 2.3 GB. The patch is being pushed out in phases across the day, so it may not appear on your console at the same moment as it does for other players. If it has not shown up, check for updates from the game's menu on your console and try again later.",
+      "## Update 1.003.000 on every platform",
+      "PlayStation 5: yes, about 1.18 GB. Xbox Series X|S: yes, about 2.3 GB. PC: there is no PC version of GTA 6 yet, so there is no PC update; Rockstar has not announced a PC release date. PS4 and Xbox One: GTA 6 is not available on them, so they do not get this patch. The update is automatic if your console has automatic game updates switched on; otherwise open the game and accept the update prompt.",
+    ],
+    patchNotes: update1003Notes,
+    patchNotesHeading: "Full patch notes: every fix in Title Update 930.087.001 (PS5 / Xbox Series X|S)",
+    faq: [
+      {
+        question: "What is in the latest GTA 6 update?",
+        answer:
+          "GTA 6 update 1.003.000, released November 30, 2026, is a fix-focused patch with 117 listed fixes in ten groups. It targets story and mission progress blockers, weather and time of day, crashes and black screens, audio, NPC and partner AI, police and wanted levels, stores and clothing, graphics, vehicle physics and UI bugs. It adds no new missions, modes or map areas.",
+      },
+      {
+        question: "What is the GTA 6 update 1.003.000 file size?",
+        answer:
+          "About 1.18 GB on PS5 and about 2.3 GB on Xbox Series X|S. Sizes can differ slightly by region and by what is already installed.",
+      },
+      {
+        question: "When does the GTA 6 update come out?",
+        answer:
+          "Update 1.003.000 started rolling out on November 30, 2026, in phases through the day, so it may reach some consoles later than others. It arrived about a week after the previous patch.",
+      },
+      {
+        question: "Is there a GTA 6 update for PC?",
+        answer:
+          "No. GTA 6 has only been released on PlayStation 5 and Xbox Series X|S, and Rockstar has not announced a PC version or date, so there is no PC patch.",
+      },
+      {
+        question: "Why is my GTA 6 update not showing up?",
+        answer:
+          "The rollout is phased, so it may not be live for your console yet. Check for updates from the game's options on PS5 (or Manage game and add-ons on Xbox), turn on automatic updates, make sure you have free storage, and try again later.",
+      },
+      {
+        question: "Did the update fix the weather and time of day bugs?",
+        answer:
+          "The notes list several fixes for weather that stalled or changed too quickly, and for time of day not advancing in Chapter 2. Some players still saw weather issues after the previous update, so it is worth testing after you install.",
+      },
+      {
+        question: "Does the update fix crashes and black screens?",
+        answer:
+          "Yes. The notes list fixes for multiple black-screen soft locks, a large number of crashes, and missing or out-of-sync audio, plus a wrong 'unable to autosave' warning.",
+      },
+      {
+        question: "How do I fix the duplicated Catering Truck mission?",
+        answer:
+          "Update to 1.003.000 and restart the game. The notes say rebooting clears the Catering Truck mission appearing twice and blocking completion.",
+      },
+      {
+        question: "Does the update add new content or change weapons, cars or money?",
+        answer:
+          "No new content is listed. It does fix problems with weapons (invisible, floating or unequippable), vehicles (clipping, wrong weight, falling through the ground), store prices, owned clothing and blocked BuckMe interest payments.",
+      },
+      {
+        question: "Are there known issues with update 1.003.000?",
+        answer:
+          "The notes list none. We will update this page if Rockstar publishes known issues or a follow-up patch.",
+      },
+    ],
+    sources: [],
+    sourceNote:
+      "Patch details summarised from the 1.003.000 release notes and written in our own words. Rollout timing and sizes can vary by region and console.",
+    related: [
+      { href: "/guides", label: "GTA 6 guides: settings, tips and more" },
+      { href: "/missions", label: "GTA 6 missions guide" },
+      { href: "/release-date", label: "GTA VI is out: launch timeline" },
+    ],
+  },
   {
     slug: "gta-6-the-album-now-available",
     date: "2026-11-20",

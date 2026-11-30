@@ -8,9 +8,9 @@ import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { news } from "@/lib/data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "GTA 6 News: Latest Confirmed Updates",
+  title: "GTA 6 News & Updates: Patch Notes and Announcements",
   description:
-    "The latest confirmed Grand Theft Auto VI news and announcements from Rockstar Games, including the release window, trailers and platform details.",
+    "Latest Grand Theft Auto VI news and updates: new patch notes and fixes, Rockstar announcements, trailers, soundtrack and platform details.",
   path: "/news",
 });
 
@@ -20,7 +20,7 @@ export default function NewsPage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "News", path: "/news" },
+          { name: "News & Updates", path: "/news" },
         ])}
       />
 
@@ -31,11 +31,11 @@ export default function NewsPage() {
             GTA VI Guide
           </p>
           <h1 className="mt-2 font-display text-5xl sm:text-6xl">
-            <span className="gradient-text">News</span>
+            <span className="gradient-text">News &amp; Updates</span>
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-            Confirmed Grand Theft Auto VI updates, newest first. We only track
-            official information from Rockstar Games — no rumors or leaks.
+            Grand Theft Auto VI news, patch notes and game updates, newest first.
+            No rumors or leaks.
           </p>
         </header>
 

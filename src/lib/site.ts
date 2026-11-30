@@ -101,7 +101,7 @@ export const mainNav: NavItem[] = [
   { href: "/vehicles", label: "Vehicles" },
   { href: "/trailers", label: "Trailers" },
   { href: "/editions", label: "Editions & Price" },
-  { href: "/news", label: "News" },
+  { href: "/news", label: "News & Updates" },
   { href: "/community", label: "Community" },
   { href: "/faq", label: "FAQ" },
 ];
@@ -110,7 +110,7 @@ export const mainNav: NavItem[] = [
 export const headerNav: NavItem[] = [
   { href: "/map", label: "Map" },
   { href: "/vehicles", label: "Vehicles" },
-  { href: "/news", label: "News" },
+  { href: "/news", label: "News & Updates" },
   { href: "/money", label: "Money Methods" },
   { href: "/how-to", label: "How To" },
   { href: "/easter-eggs", label: "Easter Eggs" },

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { Byline } from "@/components/Byline";
 import { Countdown } from "@/components/Countdown";
@@ -14,6 +15,7 @@ import {
   newsArticleJsonLd,
   articleEventJsonLd,
   isPastEvent,
+  faqPageJsonLd,
 } from "@/lib/seo";
 import { news } from "@/lib/data";
 
@@ -37,14 +39,17 @@ export async function generateMetadata({
   const article = getArticle(slug);
   if (!article) return {};
 
-  return pageMetadata({
-    title: `${article.title} — GTA VI News`,
+  return {
+    ...pageMetadata({
+    title: article.metaTitle ?? `${article.title} — GTA VI News & Updates`,
     description: article.summary,
     path: `/news/${article.slug}`,
     image: article.image,
     type: "article",
     publishedTime: article.date,
-  });
+    }),
+    ...(article.keywords ? { keywords: article.keywords } : {}),
+  };
 }
 
 export default async function NewsArticlePage({
@@ -63,18 +68,19 @@ export default async function NewsArticlePage({
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "News", path: "/news" },
+          { name: "News & Updates", path: "/news" },
           { name: article.title, path: `/news/${article.slug}` },
         ])}
       />
       <JsonLd data={newsArticleJsonLd(article)} />
       {eventJsonLd && <JsonLd data={eventJsonLd} />}
+      {article.faq && <JsonLd data={faqPageJsonLd(article.faq)} />}
 
       <article className="relative mx-auto max-w-3xl px-5 py-16">
         <AdRails />
         <nav className="text-sm text-muted">
           <Link href="/news" className="text-pink hover:underline">
-            ← All news
+            ← All news &amp; updates
           </Link>
         </nav>
 
@@ -247,6 +253,56 @@ export default async function NewsArticlePage({
           </section>
         )}
 
+        {article.patchNotes && (
+          <section aria-labelledby="patch-notes" className="mt-12">
+            <h2
+              id="patch-notes"
+              className="font-display text-3xl leading-snug"
+            >
+              {article.patchNotesHeading ?? "Patch notes"}
+            </h2>
+            {article.patchNotes.map((section) => (
+              <div key={section.heading} className="mt-8">
+                <h3 className="font-display text-xl text-foreground">
+                  {section.heading}
+                </h3>
+                <ul className="mt-3 list-disc space-y-2 pl-6 text-base leading-relaxed text-muted marker:text-pink">
+                  {section.items.map((item) =>
+                    typeof item === "string" ? (
+                      <li key={item}>{item}</li>
+                    ) : (
+                      <li key={item.text}>
+                        {item.text}
+                        <ul className="mt-2 list-[circle] space-y-1 pl-6">
+                          {item.sub.map((sub) => (
+                            <li key={sub}>{sub}</li>
+                          ))}
+                        </ul>
+                      </li>
+                    ),
+                  )}
+                </ul>
+              </div>
+            ))}
+          </section>
+        )}
+
+        {article.faq && (
+          <section aria-labelledby="faq-h" className="mt-14">
+            <h2 id="faq-h" className="font-display text-3xl">
+              Frequently asked questions
+            </h2>
+            <FaqGrid items={article.faq} className="mt-6" />
+          </section>
+        )}
+
+        {article.sources.length === 0 ? (
+          article.sourceNote && (
+            <p className="mt-12 border-t border-line pt-6 text-sm text-muted">
+              {article.sourceNote}
+            </p>
+          )
+        ) : (
         <section
           aria-labelledby="sources"
           className="mt-12 border-t border-line pt-6"
@@ -277,6 +333,7 @@ export default async function NewsArticlePage({
             ))}
           </ul>
         </section>
+        )}
       </article>
       <RelatedLinks current="news" className="mx-auto max-w-3xl px-5" />
     </>
