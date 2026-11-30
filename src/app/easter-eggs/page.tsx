@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { AdRails } from "@/components/AdRails";
-import Image from "next/image";
 import { Fragment } from "react";
 import Link from "next/link";
-import { mediaKey } from "@/lib/media";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { SourceList, SpoilerNotice } from "@/components/SourceList";
@@ -15,6 +13,7 @@ import {
   guideDataCheckedLabel,
 } from "@/lib/guide-data";
 import { AdBreak } from "@/components/AdUnit";
+import { GeneratedArt } from "@/components/GeneratedArt";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Easter Eggs and Secrets",
@@ -27,17 +26,10 @@ function EggImage({ e }: { e: (typeof easterEggs)[number] }) {
   return (
     <figure className="m-0">
       <div className="relative aspect-video w-full overflow-hidden bg-black">
-        <Image
-          src={mediaKey(e.image)}
-          alt={`Official Rockstar art of ${e.imagePlace}, where the ${e.name} secret is reported`}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px"
-          className="object-contain"
-        />
+        <GeneratedArt seed={e.imagePlace} alt={`Illustration for the ${e.imagePlace} area, where the ${e.name} secret is reported`} />
       </div>
       <figcaption className="px-4 pt-2 text-[11px] leading-snug text-muted sm:px-5">
-        Area: {e.imagePlace}. Official art &copy; Rockstar Games; it shows the
-        region, not the secret itself.
+        Area: {e.imagePlace}. Decorative illustration, not a screenshot of the secret.
       </figcaption>
     </figure>
   );

@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { itemLocations } from "@/lib/locations";
+import { GeneratedArt } from "@/components/GeneratedArt";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Item Locations: Where to Find Everything",
@@ -36,12 +37,7 @@ export default function LocationsPage() {
           {itemLocations.map((l) => (
             <li key={l.slug} className="border border-line bg-surface">
               <Link href={`/locations/${l.slug}`} className="block p-4 hover:bg-background">
-                <img
-                  src={`https://i.ytimg.com/vi/${l.youtubeId}/hqdefault.jpg`}
-                  alt={`${l.name} location in GTA 6`}
-                  loading="lazy"
-                  className="aspect-video w-full object-cover"
-                />
+                <span className="relative block aspect-video w-full overflow-hidden"><GeneratedArt seed={l.name} alt={`${l.name} location in GTA 6`} /></span>
                 <h2 className="mt-3 font-display text-xl text-foreground">{l.name}</h2>
                 <p className="mt-1 text-sm text-muted">{l.summary}</p>
               </Link>

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { AdRails } from "@/components/AdRails";
-import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { news } from "@/lib/data";
+import { GeneratedArt } from "@/components/GeneratedArt";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 News & Updates: Patch Notes and Announcements",
@@ -47,13 +47,7 @@ export default function NewsPage() {
                 className="group block overflow-hidden border border-line bg-surface transition-colors hover:border-accent hover:bg-surface sm:flex"
               >
                 <div className="relative aspect-video w-full shrink-0 bg-black sm:aspect-auto sm:w-56">
-                  <Image
-                    src={item.image}
-                    alt={item.imageAlt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, 224px"
-                    className="object-contain"
-                  />
+                  <GeneratedArt seed={item.title} alt={item.imageAlt} />
                 </div>
                 <article className="p-7">
                   <time

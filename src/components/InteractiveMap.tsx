@@ -312,9 +312,7 @@ export function InteractiveMap() {
         const dot = L.marker([m.y, m.x], { icon, title: m.n, riseOnHover: true });
         // Popup HTML is built only when a pin is opened, not for all markers up front.
         dot.bindPopup(() => {
-          const img = m.s
-            ? `<img src="${m.s.startsWith("http") ? m.s : MEDIA_BASE + m.s}" alt="" loading="lazy" style="width:100%;border-radius:6px;margin-bottom:6px" onerror="this.remove()">`
-            : "";
+          const img = "";
           const link = "";
           return `<div style="min-width:180px;max-width:240px">${img}<strong>${esc(m.n)}</strong><div style="color:#6f6f6f;font-size:12px">${esc(cat?.name ?? m.c)}</div>${m.d ? `<p style="margin:6px 0 0;font-size:13px;line-height:1.4">${esc(m.d)}</p>` : ""}${link}</div>`;
         });

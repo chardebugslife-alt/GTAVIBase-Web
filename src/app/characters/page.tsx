@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { AdRails } from "@/components/AdRails";
-import Image from "next/image";
 import { Fragment } from "react";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -14,6 +13,7 @@ import {
   characterFaqs,
 } from "@/lib/data";
 import { AdBreak } from "@/components/AdUnit";
+import { GeneratedArt } from "@/components/GeneratedArt";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Characters: Lucia, Jason & Full Cast",
@@ -107,16 +107,7 @@ export default function CharactersPage() {
               className="overflow-hidden border border-line bg-surface"
             >
               <figure className="relative aspect-[16/9] w-full bg-black">
-                <Image
-                  src={c.image}
-                  alt={c.imageAlt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 768px"
-                  className="object-contain"
-                />
-                <figcaption className="absolute bottom-0 right-0 bg-black/60 px-2 py-1 text-[10px] text-muted">
-                  {c.imageCredit}
-                </figcaption>
+                <GeneratedArt seed={c.name} alt={`${c.name} illustration`} />
               </figure>
               <div className="p-7">
               <p className="text-xs uppercase tracking-wider text-teal">
@@ -165,13 +156,7 @@ export default function CharactersPage() {
             {supportingCast.map((c) => (
               <article key={c.slug} id={c.slug}>
                 <figure className="relative aspect-[16/9] w-full overflow-hidden bg-black">
-                  <Image
-                    src={c.image}
-                    alt={c.imageAlt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, 400px"
-                    className="object-contain"
-                  />
+                  <GeneratedArt seed={c.name} alt={`${c.name} illustration`} />
                   <figcaption className="absolute bottom-0 right-0 bg-black/60 px-2 py-1 text-[10px] text-muted">
                     &copy; Rockstar Games
                   </figcaption>

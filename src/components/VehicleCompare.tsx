@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import Image from "next/image";
-import { mediaKey } from "@/lib/media";
 import { vehicleStats, type VehicleStat } from "@/lib/vehicle-stats";
+import { GeneratedArt } from "@/components/GeneratedArt";
 
 const MAX = 3;
 
@@ -94,13 +93,7 @@ export function CompareTray() {
                   {list.map((v) => (
                     <th key={v.model} scope="col" className="px-2 pb-3 text-left align-bottom">
                       <div className="relative aspect-video w-full overflow-hidden bg-black">
-                        <Image
-                          src={mediaKey(v.image)}
-                          alt=""
-                          fill
-                          sizes="(max-width: 640px) 33vw, 300px"
-                          className="object-contain"
-                        />
+                        <GeneratedArt seed={v.name} />
                       </div>
                       <span className="mt-2 block font-semibold leading-tight text-foreground">
                         {v.name}

@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
+import { GeneratedArt } from "@/components/GeneratedArt";
 
 type Props = {
   youtubeId: string;
@@ -25,7 +25,7 @@ export function HeroTrailer({
   youtubeId,
   title,
   releasedLabel,
-  thumbnail,
+  thumbnail: _thumbnail,
   embeddable = true,
 }: Props) {
   const [playing, setPlaying] = useState(false);
@@ -37,14 +37,7 @@ export function HeroTrailer({
   // The poster is identical either way; only what the click does changes.
   const poster = (
     <>
-      <Image
-        src={thumbnail}
-        alt={`${title} — official still`}
-        fill
-        preload
-        sizes="(max-width: 768px) 100vw, 1152px"
-        className="object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-      />
+      <GeneratedArt seed={title} alt={`${title} — trailer cover`} />
       {/* Darkening + play affordance. */}
       <span className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
       <span className="absolute left-1/2 top-1/2 flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent transition-transform duration-300 group-hover:scale-110">

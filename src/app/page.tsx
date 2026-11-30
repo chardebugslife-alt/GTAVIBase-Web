@@ -2,7 +2,6 @@ import { AdRails } from "@/components/AdRails";
 import { Fragment } from "react";
 import Link from "next/link";
 import { FaqGrid } from "@/components/FaqGrid";
-import Image from "next/image";
 import { Countdown } from "@/components/Countdown";
 import { JsonLd } from "@/components/JsonLd";
 import { videoGameJsonLd, videoObjectJsonLd } from "@/lib/seo";
@@ -22,6 +21,7 @@ import {
 } from "@/lib/data";
 import { mediaKey } from "@/lib/media";
 import { AdBreak } from "@/components/AdUnit";
+import { GeneratedArt } from "@/components/GeneratedArt";
 
 const categoryBySlug = Object.fromEntries(
   communityCategories.map((c) => [c.slug, c]),
@@ -156,13 +156,7 @@ export default function Home() {
               href={c.href}
               className="group relative block aspect-video overflow-hidden bg-black"
             >
-              <Image
-                src={c.image}
-                alt={c.alt}
-                fill
-                sizes="(max-width: 640px) 100vw, 532px"
-                className="object-cover opacity-80 transition-opacity group-hover:opacity-100"
-              />
+              <GeneratedArt seed={c.title} alt={c.alt} />
               <span className="absolute inset-x-0 bottom-0 grid gap-1 bg-gradient-to-t from-black/85 to-transparent p-5 text-white sm:p-7">
                 <span className="text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">
                   {c.title}
@@ -185,13 +179,7 @@ export default function Home() {
                 href={t.href}
                 className="group relative block aspect-video overflow-hidden bg-black"
               >
-                <Image
-                  src={t.image}
-                  alt={t.alt}
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 264px"
-                  className="object-cover opacity-75 transition-opacity group-hover:opacity-100"
-                />
+                <GeneratedArt seed={t.title} alt={t.alt} />
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-3 text-base font-semibold text-white sm:text-lg">
                   {t.title}
                 </span>
@@ -209,7 +197,7 @@ export default function Home() {
             {latestArticles.map((a) => (
               <Link key={a.slug} href={`/news/${a.slug}`} className="group grid grid-cols-[132px_minmax(0,1fr)] items-start gap-4 sm:grid-cols-[160px_minmax(0,1fr)]">
                 <span className="relative block aspect-video w-full overflow-hidden bg-surface">
-                  <Image src={a.image} alt={a.imageAlt} fill sizes="160px" className="object-cover" />
+                  <GeneratedArt seed={a.title} alt={a.imageAlt} />
                 </span>
                 <span className="grid gap-1.5">
                   <span className="text-[17px] font-semibold leading-[1.3] tracking-[-0.02em] group-hover:text-accent-deep">
@@ -232,12 +220,7 @@ export default function Home() {
             {latestContent.map((c) => (
               <Link key={c.href} href={c.href} className="group grid gap-2">
                 <span className="relative block aspect-video w-full overflow-hidden bg-surface">
-                  {c.remote ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={c.image} alt={c.title} loading="lazy" className="h-full w-full object-cover" />
-                  ) : (
-                    <Image src={c.image} alt="" fill sizes="264px" className="object-cover" />
-                  )}
+                  <GeneratedArt seed={c.title} />
                 </span>
                 <span className="eyebrow-sm text-accent-deep">{c.label}</span>
                 <span className="text-[16px] font-semibold leading-[1.3] tracking-[-0.02em] group-hover:text-accent-deep">

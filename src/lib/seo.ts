@@ -85,7 +85,7 @@ export function newsArticleJsonLd(a: NewsArticle): Record<string, unknown> {
     "@type": "NewsArticle",
     headline: a.title,
     description: a.summary,
-    image: [a.image, ...(a.figures ?? []).map((f) => f.src)],
+    image: [absoluteUrl("/opengraph-image")],
     datePublished: a.date,
     dateModified: a.updated ?? a.date,
     inLanguage: "en-US",
@@ -128,7 +128,7 @@ export function articleEventJsonLd(a: NewsArticle): Record<string, unknown> | nu
     eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
     isLiveBroadcast: true,
     inLanguage: "en-US",
-    image: [a.image],
+    image: [absoluteUrl("/opengraph-image")],
     location: {
       "@type": "VirtualLocation",
       name: e.watchLabel,
@@ -260,7 +260,7 @@ export function videoObjectJsonLd(t: Trailer): Record<string, unknown> {
     description: t.description,
     uploadDate: t.uploadedAt,
     duration: t.duration,
-    thumbnailUrl: [t.thumbnail],
+    thumbnailUrl: [absoluteUrl("/opengraph-image")],
     embedUrl: `https://www.youtube.com/embed/${t.youtubeId}`,
     contentUrl: `https://www.youtube.com/watch?v=${t.youtubeId}`,
     publisher: {

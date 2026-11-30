@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { AdRails } from "@/components/AdRails";
-import Image from "next/image";
 import { Fragment } from "react";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -16,6 +15,7 @@ import {
 import { editions, editionsInfo, editionFaqs } from "@/lib/data";
 import { gameFacts } from "@/lib/site";
 import { AdBreak } from "@/components/AdUnit";
+import { GeneratedArt } from "@/components/GeneratedArt";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Price: Standard $79.99, Ultimate $99.99",
@@ -136,16 +136,7 @@ export default function EditionsPage() {
                 }`}
               >
                 <figure className="relative -mx-6 -mt-6 mb-5 aspect-[16/9] overflow-hidden border-b border-line bg-black">
-                  <Image
-                    src={e.image}
-                    alt={e.imageAlt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 400px"
-                    className="object-contain"
-                  />
-                  <figcaption className="absolute bottom-0 right-0 bg-black/60 px-2 py-1 text-[10px] text-muted">
-                    {e.imageCredit}
-                  </figcaption>
+                  <GeneratedArt seed={e.name} alt={`${e.name} illustration`} />
                 </figure>
 
                 <div className="flex items-center justify-between gap-3">

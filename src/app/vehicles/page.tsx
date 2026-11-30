@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { mediaKey } from "@/lib/media";
 import { vehicleStats } from "@/lib/vehicle-stats";
 import { vehicleLocations } from "@/lib/vehicle-locations";
 import { VehicleLocationButton } from "@/components/VehicleLocationButton";
@@ -18,6 +16,7 @@ import {
   brandParallels,
 } from "@/lib/guide-data";
 import { AdBreak } from "@/components/AdUnit";
+import { GeneratedArt } from "@/components/GeneratedArt";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -115,13 +114,7 @@ export default function VehiclesPage() {
                               return (
                                 <li key={m} data-name={m.toLowerCase()} className="border border-line bg-background">
                                   <div className="relative aspect-video w-full overflow-hidden bg-black">
-                                    <Image
-                                      src={mediaKey(v.image)}
-                                      alt={`${v.name}, a ${v.cls ?? c.label} in Grand Theft Auto VI`}
-                                      fill
-                                      sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 360px"
-                                      className="object-contain"
-                                    />
+                                    <GeneratedArt seed={v.name} alt={`${v.name}, a ${v.cls ?? c.label} in Grand Theft Auto VI`} />
                                   </div>
                                   <div className="p-3">
                                     <h4 className="font-semibold leading-tight text-foreground">{v.name}</h4>

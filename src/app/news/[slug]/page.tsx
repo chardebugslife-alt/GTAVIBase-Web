@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { AdRails } from "@/components/AdRails";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
@@ -18,6 +17,7 @@ import {
   faqPageJsonLd,
 } from "@/lib/seo";
 import { news } from "@/lib/data";
+import { GeneratedArt } from "@/components/GeneratedArt";
 
 type Params = { slug: string };
 
@@ -44,7 +44,6 @@ export async function generateMetadata({
     title: article.metaTitle ?? `${article.title} — GTA VI News & Updates`,
     description: article.summary,
     path: `/news/${article.slug}`,
-    image: article.image,
     type: "article",
     publishedTime: article.date,
     }),
@@ -110,17 +109,7 @@ export default async function NewsArticlePage({
         </header>
 
         <figure className="relative mt-8 aspect-[16/9] w-full overflow-hidden border border-line bg-black">
-          <Image
-            src={article.image}
-            alt={article.imageAlt}
-            fill
-            priority
-            sizes="(max-width: 768px) 100vw, 768px"
-            className="object-contain"
-          />
-          <figcaption className="absolute bottom-0 right-0 bg-black/60 px-2 py-1 text-[10px] text-muted">
-            {article.imageCredit}
-          </figcaption>
+          <GeneratedArt seed={article.title} alt={article.imageAlt} />
         </figure>
 
         {article.event && !isPastEvent(article.event.startsAt) && (
@@ -185,16 +174,10 @@ export default async function NewsArticlePage({
                 .map((figure) => (
                   <figure key={figure.src} className="pt-3">
                     <div className="relative aspect-[16/9] w-full overflow-hidden border border-line bg-black">
-                      <Image
-                        src={figure.src}
-                        alt={figure.alt}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 768px"
-                        className="object-contain"
-                      />
+                      <GeneratedArt seed={figure.alt} alt={figure.alt} />
                     </div>
                     <figcaption className="mt-3 text-sm leading-relaxed text-faint">
-                      {figure.caption} {figure.credit}
+                      {figure.caption}
                     </figcaption>
                   </figure>
                 ))}

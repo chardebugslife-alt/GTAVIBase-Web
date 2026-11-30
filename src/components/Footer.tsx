@@ -117,16 +117,12 @@ export function Footer() {
           endorsed by, or sponsored by Rockstar Games or Take-Two Interactive.
           &ldquo;Grand Theft Auto,&rdquo; &ldquo;GTA,&rdquo; &ldquo;Vice
           City&rdquo; and all related marks, logos and characters are trademarks
-          of their respective owners. Promotional images, trailers and artwork
-          are the copyright of Rockstar Games and are used here for the purpose
-          of news reporting, commentary and identification under fair use, always
-          credited to their owner. If you own material shown here and have a
+          of their respective owners. Pictures on this site are original illustrations made for it, and official trailers are embedded from Rockstar Games&rsquo; own channel. If you own material shown here and have a
           concern, please{" "}
           <Link href="/contact" className="text-tertiary hover:text-accent-deep">
             contact us
           </Link>
-          . © {new Date().getFullYear()} {siteConfig.name}. All game content ©
-          Rockstar Games.
+          . © {new Date().getFullYear()} {siteConfig.name}. Game titles and characters belong to their owners.
         </p>
       </div>
     </footer>

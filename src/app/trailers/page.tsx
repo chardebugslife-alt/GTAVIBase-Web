@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { AdRails } from "@/components/AdRails";
-import Image from "next/image";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
@@ -14,6 +13,7 @@ import {
 } from "@/lib/seo";
 import { trailers, trailerFaqs } from "@/lib/data";
 import { AdBreak } from "@/components/AdUnit";
+import { GeneratedArt } from "@/components/GeneratedArt";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Trailer: Every Official GTA VI Trailer",
@@ -134,13 +134,7 @@ export default function TrailersPage() {
                   <div
                     className="group absolute inset-0 block h-full w-full"
                   >
-                    <Image
-                      src={t.thumbnail}
-                      alt={`${t.title} — official still`}
-                      fill
-                      sizes="(max-width: 896px) 100vw, 896px"
-                      className="object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
+                    <GeneratedArt seed={t.title} alt={`${t.title} — trailer cover`} />
                     <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                     <span className="absolute bottom-4 left-4 rounded-full bg-white/95 px-4 py-2 text-[13px] font-medium text-foreground">
                       Official trailer still
