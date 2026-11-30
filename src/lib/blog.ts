@@ -85,7 +85,9 @@ export const blogAuthor = {
 export const IMAGE_CREDIT =
   "Image and footage credit: Rockstar Games (trailers, screenshots and press media), unless stated otherwise.";
 
-export const blogPosts: BlogPost[] = [
+import { retiredBlog } from "./retired";
+
+const allBlogPosts: BlogPost[] = [
   {
     slug: "gta-6-map-guide-leonida",
     title: "GTA 6 Map Guide: Leonida, Region by Region",
@@ -600,6 +602,8 @@ export const blogPosts: BlogPost[] = [
     ],
   },
 ];
+
+export const blogPosts: BlogPost[] = allBlogPosts.filter((p) => !(p.slug in retiredBlog));
 
 /** Newest first. */
 export const sortedBlogPosts = [...blogPosts].sort((a, b) =>

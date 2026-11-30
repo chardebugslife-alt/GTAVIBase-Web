@@ -21,6 +21,7 @@ import {
 } from "@/lib/data";
 import { mediaKey } from "@/lib/media";
 import { AdBreak } from "@/components/AdUnit";
+import { PhotoOrArt } from "@/components/PhotoOrArt";
 import { GeneratedArt } from "@/components/GeneratedArt";
 
 const categoryBySlug = Object.fromEntries(
@@ -156,7 +157,7 @@ export default function Home() {
               href={c.href}
               className="group relative block aspect-video overflow-hidden bg-black"
             >
-              <GeneratedArt seed={c.title} alt={c.alt} />
+              <PhotoOrArt src={c.image} seed={c.title} alt={c.alt} sizes="(max-width: 640px) 100vw, 532px" />
               <span className="absolute inset-x-0 bottom-0 grid gap-1 bg-gradient-to-t from-black/85 to-transparent p-5 text-white sm:p-7">
                 <span className="text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">
                   {c.title}
@@ -179,7 +180,7 @@ export default function Home() {
                 href={t.href}
                 className="group relative block aspect-video overflow-hidden bg-black"
               >
-                <GeneratedArt seed={t.title} alt={t.alt} />
+                <PhotoOrArt src={t.image} seed={t.title} alt={t.alt} sizes="(max-width: 1024px) 50vw, 264px" />
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-3 text-base font-semibold text-white sm:text-lg">
                   {t.title}
                 </span>
@@ -220,7 +221,7 @@ export default function Home() {
             {latestContent.map((c) => (
               <Link key={c.href} href={c.href} className="group grid gap-2">
                 <span className="relative block aspect-video w-full overflow-hidden bg-surface">
-                  <GeneratedArt seed={c.title} />
+                  <PhotoOrArt src={c.image} seed={c.title} sizes="264px" />
                 </span>
                 <span className="eyebrow-sm text-accent-deep">{c.label}</span>
                 <span className="text-[16px] font-semibold leading-[1.3] tracking-[-0.02em] group-hover:text-accent-deep">

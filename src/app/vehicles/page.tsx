@@ -77,6 +77,13 @@ export default function VehiclesPage() {
         <AdRails />
         {/* Visually hidden: keeps one h1 on the page for search and screen readers. */}
         <h1 className="sr-only">GTA 6 Vehicles</h1>
+        <p className="mb-8 border border-line bg-surface p-4 text-sm text-muted">
+          Not sure which to pick?{" "}
+          <Link href="/vehicles/picker" className="font-semibold text-pink hover:underline">
+            Use the vehicle picker
+          </Link>{" "}
+          to rank cars for a getaway, a heist run or a trip off-road.
+        </p>
 
         <section aria-labelledby="db-heading">
           <h2 id="db-heading" className="font-display text-3xl">

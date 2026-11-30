@@ -7,6 +7,7 @@
  * Oct 2026). We deliberately avoid unconfirmed leaks.
  */
 
+import { retiredNews, retiredCommunity } from "./retired";
 import type { NavItem } from "@/lib/site";
 import { media } from "@/lib/media";
 import { update1003Notes, type PatchNoteSection } from "@/lib/update-notes";
@@ -541,7 +542,7 @@ const RS_VI: NewsSource = {
 
 const CDN = "https://media-rockstargames-com.akamaized.net/tina-uploads/posts";
 
-export const news: NewsArticle[] = [
+const allNews: NewsArticle[] = [
   {
     slug: "gta-6-update-1-003-000-patch-notes",
     date: "2026-11-30",
@@ -1416,6 +1417,8 @@ export const news: NewsArticle[] = [
   },
 ];
 
+export const news: NewsArticle[] = allNews.filter((a) => !(a.slug in retiredNews));
+
 /**
  * Editions & pricing. Confirmed by Rockstar Games alongside the June 25, 2026
  * pre-order launch. Prices are the US digital MSRP in USD; contents and price
@@ -1973,7 +1976,7 @@ const HUB_FORUMS: CommunityLink = {
   kind: "Forum",
 };
 
-export const community: CommunityPost[] = [
+const allCommunity: CommunityPost[] = [
   {
     slug: "how-big-is-the-map",
     evidence:
@@ -2770,6 +2773,8 @@ export const community: CommunityPost[] = [
     ],
   },
 ];
+
+export const community: CommunityPost[] = allCommunity.filter((p) => !(p.slug in retiredCommunity));
 
 /* ---------------------------------------------------------------------------
  * Named models, as compiled by the press.

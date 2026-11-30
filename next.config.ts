@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { retiredNews, retiredCommunity, retiredBlog } from "./src/lib/retired";
 
 /**
  * Security response headers applied to every route. These are framework- and
@@ -59,6 +60,9 @@ const nextConfig: NextConfig = {
   // old inbound links and any indexed URLs keep working (301, preserving SEO).
   async redirects() {
     return [
+      ...Object.entries(retiredNews).map(([slug, destination]) => ({ source: `/news/${slug}`, destination, permanent: true })),
+      ...Object.entries(retiredCommunity).map(([slug, destination]) => ({ source: `/community/${slug}`, destination, permanent: true })),
+      ...Object.entries(retiredBlog).map(([slug, destination]) => ({ source: `/blog/${slug}`, destination, permanent: true })),
       {
         // Map & Setting was folded into the interactive map.
         source: "/setting",

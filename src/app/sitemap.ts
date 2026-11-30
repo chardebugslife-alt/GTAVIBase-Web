@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const extraPages: MetadataRoute.Sitemap = [
+    "/vehicles/picker",
     "/about",
     "/contact",
     "/privacy",
