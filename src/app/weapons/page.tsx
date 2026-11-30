@@ -75,7 +75,7 @@ const faqs = [
   {
     question: "How many weapons are there in GTA 6?",
     answer:
-      "We list 200 weapons across nine classes: handguns, SMGs, shotguns, assault rifles, tactical rifles, LMGs, sniper rifles, launchers, throwables and melee. 126 of them are unique variants.",
+      "We list 200 weapons across ten classes: handguns, SMGs, shotguns, assault rifles, tactical rifles, LMGs, sniper rifles, launchers, throwables and melee. 126 of them are unique variants.",
   },
   {
     question: "What is the most expensive weapon in GTA 6?",
