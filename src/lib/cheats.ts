@@ -1,5 +1,5 @@
 /**
- * GTA 6 cheat-code reference at /cheats. Compiled from the GTABase PS5 cheat
+ * GTA 6 cheat-code reference at /cheats. Compiled from a PS5 cheat
  * list; effects and unlock requirements are restated in our own words. Codes
  * are D-Pad inputs, so they are identical on PS5 and Xbox Series X|S.
  */
@@ -207,11 +207,5 @@ export const cheatsFaq = [
     answer: "No. Cheats are single-player only.",
   },
 ];
-
-export const cheatsSource = {
-  title: "GTA 6 cheats (PS5 cheat codes)",
-  publisher: "GTABase",
-  url: "https://www.gtabase.com/gta-6/gta-6-cheats-ps5-cheat-codes",
-};
 
 export const cheatCount = cheatGroups.reduce((n, g) => n + g.cheats.length, 0);

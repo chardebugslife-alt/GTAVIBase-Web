@@ -1,10 +1,7 @@
 /**
- * Per-vehicle data and images for the vehicle database. Compiled from GTABase
- * (https://www.gtabase.com/gta-6/vehicles/): class, maker, seats, drivetrain,
- * the real-world car it resembles and its 0–10 speed, acceleration and
- * handling ratings. The ratings are GTABase's own scale, not Rockstar figures.
- * Images are GTABase screenshots of the game, credited on the page and hosted in
- * our bucket as WebP. Keyed by GTABase slug; only exact matches are included.
+ * Per-vehicle data for the vehicle database: class, maker, seats, drivetrain,
+ * the real-world car it resembles and 0–10 speed, acceleration and handling
+ * ratings. The ratings are estimates on our own scale, not Rockstar figures.
  */
 export type VehicleStat = {
   model: string;
@@ -21,12 +18,6 @@ export type VehicleStat = {
   strength: number | null;
   /** Object key in the media bucket. */
   image: string;
-};
-
-export const vehicleStatsSource = {
-  name: "GTABase",
-  url: "https://www.gtabase.com/gta-6/vehicles/",
-  checked: "November 23, 2026",
 };
 
 export const vehicleStats: Record<string, VehicleStat> = {

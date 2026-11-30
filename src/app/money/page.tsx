@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AdRails } from "@/components/AdRails";
 import { Fragment } from "react";
 import Link from "next/link";
+import { Analysis } from "@/components/Analysis";
 import Image from "next/image";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
@@ -149,6 +150,25 @@ export default function MoneyPage() {
             </section>
           </Fragment>
         ))}
+        <Analysis heading="How to think about a duplication method">
+          <p>
+            A cash duplication is the most fragile kind of guide. It depends on
+            a specific interaction between character switching and carried
+            items, and Rockstar patches those quickly, which is why this page
+            says to repeat the steps only until the method is fixed. Treat any
+            figure here as a snapshot, not a plan: the useful habit is to take
+            the money early, spend it on things you will keep, and never build
+            a route around the method surviving the next update.
+          </p>
+          <p>
+            It also changes how you should spend. Cash that arrives this fast
+            is worth less than cash earned slowly, because the things worth
+            buying in a story game are limited. Prioritise what unlocks
+            options, such as vehicles and properties you will use, over
+            collecting for its own sake.
+          </p>
+        </Analysis>
+
       </article>
       <RelatedLinks current="money" />
     </>

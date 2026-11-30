@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AdRails } from "@/components/AdRails";
 import { Fragment } from "react";
 import Link from "next/link";
+import { Analysis } from "@/components/Analysis";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
@@ -292,6 +293,29 @@ export default function PlatformsPage() {
         </section>
 
         <AdBreak />
+
+        <Analysis heading="Why 30fps and no PC version are one decision">
+          <p>
+            Most of the platform debate comes down to a single choice: build the
+            game around one fixed hardware target and tune everything to it. A
+            30fps goal on PS5 and Xbox Series X|S buys room for the things
+            Rockstar has put on screen, which is dense crowds, detailed traffic
+            and a city that streams without loading screens. It also explains
+            why the PS5 Pro gets better image quality and ray-traced shadows
+            rather than a higher frame rate: spending the extra power on clarity
+            is the safe way to improve a game whose simulation is already the
+            bottleneck.
+          </p>
+          <p>
+            The same logic applies to the missing platforms. Cloud play on Xbox
+            One at Series S settings and no PS4 version both point to a game
+            that was not designed to scale down. A PC release is still
+            unannounced, and we would treat any date for it as unknown until
+            Rockstar states one. For buyers the practical advice is simple: pick
+            the console you already own, and do not wait on a version that has
+            not been promised.
+          </p>
+        </Analysis>
 
         <section aria-labelledby="faq-heading" className="mt-12">
           <h2 id="faq-heading" className="font-display text-3xl">

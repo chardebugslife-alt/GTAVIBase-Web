@@ -34,7 +34,7 @@ const featureCards = [
   { href: "/money", title: "Money Methods", blurb: "The fastest ways to earn cash.", image: "/images/money-methods.webp", alt: "Jason in a black tank top and cap with a duffel bag, next to a $9,999,999 balance and four +$1,000,000 payouts" },
 ];
 
-/** 16:9 image tiles linking to each section (gtabase-style category grid). */
+/** 16:9 image tiles linking to each section. */
 const tiles = [
   { href: "/map", title: "Map", image: places[2].image, alt: places[2].imageAlt },
   { href: "/money", title: "Money Methods", image: "/images/money-van-duplication-step-6.webp", alt: "GTA 6 character carrying two bags of cash with the balance doubled to $57,600" },

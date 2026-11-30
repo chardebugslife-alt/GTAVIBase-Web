@@ -24,11 +24,6 @@ export const guideSources: Record<"vehicles" | "missions" | "eggs", GuideSource[
       publisher: "AllThings.how",
       url: "https://allthings.how/every-gta-6-vehicle-confirmed-and-leaked-so-far-cars-bikes-boats-planes/",
     },
-    {
-      title: "GTA 6 Cars & Vehicles Database",
-      publisher: "GTABase",
-      url: "https://www.gtabase.com/gta-6/vehicles/",
-    },
   ],
   missions: [
     {
@@ -89,7 +84,7 @@ export type VehicleCategory = {
 };
 
 export const vehicleCounts = {
-  note: "Sources count differently. Games.gg lists 557 database entries (277 base models plus 280 \"Standout\" variants); GTABase says about 590 vehicles in total. Treat both as a floor that is still moving.",
+  note: "Counts differ between trackers: one lists 557 database entries (277 base models plus 280 \"Standout\" variants) while others put the total near 590. Treat both as a floor that is still moving.",
   base: "~277–300",
   total: "557–590",
 };
@@ -210,7 +205,6 @@ export const ultimateEditionRides = {
 };
 
 export const brandParallels = {
-  source: "GTABase",
   note: "This maps the game's in-house brands to real-world makers. Treat it as a guide to the style of each badge rather than a fact.",
   pairs: [
     ["Albany", "Cadillac"], ["Annis", "Nissan"], ["Benefactor", "Mercedes-Benz"],

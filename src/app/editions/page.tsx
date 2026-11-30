@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AdRails } from "@/components/AdRails";
 import { Fragment } from "react";
 import Link from "next/link";
+import { Analysis } from "@/components/Analysis";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
@@ -188,6 +189,26 @@ export default function EditionsPage() {
             announced for launch.
           </p>
         </section>
+
+        <Analysis heading="Who the $20 Ultimate Edition upgrade is for">
+          <p>
+            The Ultimate Edition costs $20 more than Standard and, by Rockstar&rsquo;s
+            own list, adds three premium vehicles, personalised weapons,
+            exclusive apparel and tattoos, two Ultimate-only businesses and a
+            month of GTA+. Almost all of it is cosmetic or convenience content,
+            and none of it changes the story. If you play to finish the
+            campaign and do not care about extra cars and clothing, Standard is
+            the complete game.
+          </p>
+          <p>
+            Two details tip the decision. The Ultimate Edition is digital only,
+            so anyone who wants a disc is choosing Standard by default. And
+            because the month of GTA+ comes with any digital purchase around
+            launch, it is not a reason on its own to pay the difference. The
+            upgrade makes sense for players who already know they will spend
+            their time customising characters and cars.
+          </p>
+        </Analysis>
 
         {/* FAQ — targets edition/pricing questions for search & answer engines */}
         <AdBreak />

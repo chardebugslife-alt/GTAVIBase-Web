@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AdRails } from "@/components/AdRails";
 import { Fragment } from "react";
 import Link from "next/link";
+import { Analysis } from "@/components/Analysis";
 import { Countdown } from "@/components/Countdown";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqGrid } from "@/components/FaqGrid";
@@ -342,6 +343,27 @@ export default function ReleaseDatePage() {
             page the day Rockstar announces any of them.
           </p>
         </section>
+
+        <Analysis heading="What two delays and a hit date tell us">
+          <p>
+            The timeline reads differently once you stop treating it as a list
+            of dates. Rockstar&rsquo;s first firm date, May 26, 2026, was
+            announced in a trailer and later withdrawn. The second, November 19,
+            was set in a plain announcement and then kept through pre-orders,
+            pre-load and retail. That is the pattern of a studio that waited
+            until it could promise a date it could hit, and the quiet run-up (a
+            long film in August, one short trailer in October, pre-load nine
+            days early) fits a plan with no slack left to burn.
+          </p>
+          <p>
+            The lesson is how to read future dates. Dates tied to a commitment,
+            such as retail shipping, pre-load and a deadline on a pre-order
+            bonus, have proven far more reliable than dates that appear only in
+            trailers. When the December score release and any later content
+            plans arrive, weigh them the same way: a store listing or stated
+            deadline is a commitment, a trailer end card is a hope.
+          </p>
+        </Analysis>
 
         <section aria-labelledby="faq-heading" className="mt-12">
           <h2 id="faq-heading" className="font-display text-3xl">
