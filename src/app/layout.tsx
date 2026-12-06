@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { ReadingProgress } from "@/components/ReadingProgress";
+import { Analytics } from "@/components/Analytics";
 import { CopyGuard } from "@/components/CopyGuard";
 import { PageBanner } from "@/components/AdUnit";
 import { adsConfig, adsEnabled } from "@/lib/ads";
@@ -40,7 +41,10 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: { "application/rss+xml": "/feed.xml" },
+  },
   category: "Gaming",
   // AdSense site-verification tag; only emitted once a publisher id is set.
   ...(adsEnabled
@@ -113,6 +117,7 @@ function siteJsonLd() {
         name: siteConfig.name,
         url: siteConfig.url,
         description: siteConfig.tagline,
+        logo: absoluteUrl("/icon.svg"),
         // Ties this site and its social accounts together as one entity.
         sameAs: sameAsProfiles,
       },
@@ -187,6 +192,7 @@ export default function RootLayout({
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsConfig.client}`}
           />
         )}
+        <Analytics />
         {/* Google Funding Choices (consent message). The inline script creates
             the "googlefcPresent" iframe Google uses to detect the message. */}
         {adsEnabled && (

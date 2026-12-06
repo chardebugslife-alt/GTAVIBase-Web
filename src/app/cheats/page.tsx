@@ -21,7 +21,7 @@ import {
 import { AdBreak } from "@/components/AdUnit";
 
 export const metadata: Metadata = pageMetadata({
-  title: "GTA 6 Cheat Codes: Every Cheat for PS5 & Xbox Series X|S",
+  title: "GTA 6 Cheat Codes for PS5 & Xbox",
   description: `All ${cheatCount} GTA 6 cheat codes with D-Pad inputs, effects and unlock requirements: money, ammo, vehicle spawns, weather and screen filters. How to enter cheats on PS5 and Xbox Series X|S.`,
   path: "/cheats",
 });

@@ -110,11 +110,11 @@ export default function PrivacyPage() {
               Analytics
             </h2>
             <p className="mt-3">
-              We use privacy-friendly analytics (Vercel Analytics and Speed
-              Insights) to measure traffic and performance. These tools do not
-              use cookies, do not track you across other websites and do not
-              build advertising profiles of you — they report aggregated trends
-              such as which pages are read and how quickly they load.
+              We use Google Analytics 4 to measure which pages are read and how
+              the site performs. It runs under Google Consent Mode: until you
+              consent, analytics storage is denied, so no analytics cookies are
+              set and only cookieless, aggregated pings are sent. We do not use
+              analytics data to build advertising profiles of you.
             </p>
           </section>
 

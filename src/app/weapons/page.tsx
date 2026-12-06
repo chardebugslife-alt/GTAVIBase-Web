@@ -13,7 +13,7 @@ import { absoluteUrl } from "@/lib/site";
 import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "GTA 6 Weapons Guide: Classes, Ammo, Carry Limit and Unique Variants",
+  title: "GTA 6 Weapons: Full List, Classes & Carry Limit",
   description:
     "Everything we know about weapons in GTA 6: weapon classes, ammo types, how many guns you can carry, where to buy them, unique variants, swimming and dual-wield rules.",
   path: "/weapons",

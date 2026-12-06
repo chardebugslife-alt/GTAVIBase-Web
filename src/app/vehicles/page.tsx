@@ -20,7 +20,7 @@ import { GeneratedArt } from "@/components/GeneratedArt";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-  title: "GTA 6 Vehicles & Cars List (GTA Base Vehicles Guide)",
+  title: "GTA 6 Vehicles & Cars List",
   description:
     "Browse every GTA 6 vehicle found so far: supercars, sports cars, SUVs, bikes, boats, helicopters and planes. Compare models and see map locations.",
   path: "/vehicles",

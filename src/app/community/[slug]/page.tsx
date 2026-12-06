@@ -42,7 +42,7 @@ export async function generateMetadata({
   if (!post) return {};
 
   return pageMetadata({
-    title: `${post.title} — GTA VI Community`,
+    title: post.title,
     description: post.summary,
     path: `/community/${post.slug}`,
     type: "article",

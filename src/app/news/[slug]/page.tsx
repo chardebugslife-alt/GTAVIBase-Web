@@ -41,7 +41,7 @@ export async function generateMetadata({
 
   return {
     ...pageMetadata({
-    title: article.metaTitle ?? `${article.title} — GTA VI News & Updates`,
+    title: article.metaTitle ?? article.title,
     description: article.summary,
     path: `/news/${article.slug}`,
     type: "article",
