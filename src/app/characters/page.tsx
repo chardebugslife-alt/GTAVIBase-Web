@@ -13,7 +13,6 @@ import {
   characterFaqs,
 } from "@/lib/data";
 import { AdBreak } from "@/components/AdUnit";
-import { GeneratedArt } from "@/components/GeneratedArt";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Characters: Lucia, Jason & Full Cast",
@@ -106,9 +105,6 @@ export default function CharactersPage() {
               aria-labelledby={`${c.slug}-heading`}
               className="overflow-hidden border border-line bg-surface"
             >
-              <figure className="relative aspect-[16/9] w-full bg-black">
-                <GeneratedArt seed={c.name} alt={`${c.name} illustration`} />
-              </figure>
               <div className="p-7">
               <p className="text-xs uppercase tracking-wider text-teal">
                 {c.role}
@@ -155,13 +151,7 @@ export default function CharactersPage() {
           <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2">
             {supportingCast.map((c) => (
               <article key={c.slug} id={c.slug}>
-                <figure className="relative aspect-[16/9] w-full overflow-hidden bg-black">
-                  <GeneratedArt seed={c.name} alt={`${c.name} illustration`} />
-                  <figcaption className="absolute bottom-0 right-0 bg-black/60 px-2 py-1 text-[10px] text-muted">
-                    &copy; Rockstar Games
-                  </figcaption>
-                </figure>
-                <p className="mt-4 text-xs uppercase tracking-wider text-teal">
+                <p className="border-t-2 border-foreground pt-4 text-xs uppercase tracking-wider text-teal">
                   {c.role}
                 </p>
                 <h3 className="mt-1 font-display text-2xl">{c.name}</h3>
@@ -260,22 +250,13 @@ export default function CharactersPage() {
             </p>
             <p>
               Everything on this page is drawn from Rockstar&rsquo;s official
-              trailers and reveals. If you want to follow where the fandom thinks
-              the story is heading — the ending theories and the
-              debates — we track all of that, clearly labelled as speculation,
-              in our{" "}
+              trailers and reveals. Fan discussion and trailer breakdowns live in
+              our clearly labelled{" "}
               <Link
-                href="/community/lucia-and-jason-ending-theories"
+                href="/community"
                 className="font-semibold text-pink hover:underline"
               >
-                community story-theories roundup
-              </Link>
-              , and stick to the confirmed facts in our{" "}
-              <Link
-                href="/news/protagonists-lucia-and-jason"
-                className="font-semibold text-pink hover:underline"
-              >
-                protagonists news explainer
+                community section
               </Link>
               .
             </p>

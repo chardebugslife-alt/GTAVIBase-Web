@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority:
       item.href === "/"
         ? 1
-        : item.href === "/release-date" || item.href === "/platforms" || item.href === "/guides" || item.href === "/money" || item.href === "/how-to" || item.href === "/cheats"
+        : item.href === "/release-date" || item.href === "/platforms" || item.href === "/money" || item.href === "/how-to" || item.href === "/cheats"
           ? 0.9
           : 0.8,
   }));

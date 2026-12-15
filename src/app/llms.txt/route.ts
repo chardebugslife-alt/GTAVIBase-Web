@@ -13,7 +13,7 @@ export function GET() {
   const guides = howToArticles.map(
     (a) => `- [${a.title}](${absoluteUrl(`/how-to/${a.slug}`)})`,
   );
-  const body = `# ${siteConfig.name} (GTA Base)
+  const body = `# ${siteConfig.name}
 
 > ${siteConfig.description}
 

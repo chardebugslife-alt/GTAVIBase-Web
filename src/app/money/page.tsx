@@ -13,6 +13,8 @@ import {
   moneyIntro,
   moneyUpdated,
   moneyUpdatedLabel,
+  moneyPatchedNote,
+  moneyFaq,
 } from "@/lib/money";
 import { AdBreak } from "@/components/AdUnit";
 
@@ -41,9 +43,9 @@ const moneyKeywords = [
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Best Money Method in GTA 6: Fastest Way to Earn",
+    title: "GTA 6 Money Method Patched: What Changed",
     description:
-      "Double your cash fast: the best money method in GTA 6, step by step with screenshots. The quickest way to make money in GTA6, from the warehouse near Hamlet.",
+      "The GTA 6 van duplication money method is patched. See what Rockstar's latest update changed, how the Hamlet method worked, and what to do now.",
     path: "/money",
     image: "/images/money-van-duplication-step-6.webp",
   }),
@@ -54,11 +56,11 @@ function moneyJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "Best Money Method in GTA 6: Quickest Way to Make Money",
+    headline: "GTA 6 Money Method Patched: What Changed",
     alternativeHeadline: "GTA 6 Money Method: Van Duplication",
     keywords: moneyKeywords.join(", "),
     description:
-      "A Grand Theft Auto VI money method that uses looting vans and respawning contents.",
+      "The Grand Theft Auto VI van duplication money method, now patched by Rockstar's latest update.",
     url: absoluteUrl("/money"),
     mainEntityOfPage: absoluteUrl("/money"),
     dateModified: moneyUpdated,
@@ -66,15 +68,17 @@ function moneyJsonLd() {
     about: { "@type": "VideoGame", name: "Grand Theft Auto VI" },
     author: { "@type": "Organization", name: editorial.author },
     publisher: { "@type": "Organization", name: "GTA VI Base", url: absoluteUrl("/") },
-    hasPart: moneyMethods.map((m) => ({
-      "@type": "HowTo",
-      name: m.heading,
-      description: m.summary,
-      step: m.steps.map((text, i) => ({
-        "@type": "HowToStep",
-        position: i + 1,
-        text,
-      })),
+  };
+}
+
+function faqJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: moneyFaq.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
     })),
   };
 }
@@ -85,17 +89,18 @@ export default function MoneyPage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Guides", path: "/guides" },
+          { name: "How-to", path: "/how-to" },
           { name: "Money methods", path: "/money" },
         ])}
       />
       <JsonLd data={moneyJsonLd()} />
+      <JsonLd data={faqJsonLd()} />
 
       <article className="relative mx-auto max-w-4xl px-5 py-16">
         <AdRails />
         <nav className="text-sm text-muted">
-          <Link href="/guides" className="hover:underline">
-            Guides
+          <Link href="/how-to" className="hover:underline">
+            How-to
           </Link>{" "}
           / <span className="text-foreground">Money methods</span>
         </nav>
@@ -108,6 +113,9 @@ export default function MoneyPage() {
           </p>
           <p className="mt-3 text-sm text-muted">
             Updated {moneyUpdatedLabel} &middot; {editorial.author}
+          </p>
+          <p className="mt-5 max-w-2xl rounded-xl border border-white/10 p-4 font-semibold leading-relaxed text-foreground">
+            {moneyPatchedNote}
           </p>
         </header>
 
@@ -150,33 +158,41 @@ export default function MoneyPage() {
             </section>
           </Fragment>
         ))}
-        <Analysis heading="Will the duplication method survive? What players are reporting">
+        <Analysis heading="What happened to the duplication method">
           <p>
-            The question on everyone&rsquo;s mind after update 1.003.000 was
-            whether Rockstar had closed the stash-bag duplication and the Hamlet
-            warehouse loot respawn. Testing reported on the day of the update
-            says the bag duplication still works, and the official patch notes
-            mention neither exploit. That is useful but narrow: it tells us the
-            update did not target them, not that they are safe.
+            Early reports after update 1.003.000 said the bag duplication still
+            worked, and the official notes mentioned neither exploit. Rockstar&rsquo;s
+            latest update has since stopped it. That fits the pattern we flagged
+            at the time: updates were arriving about weekly, and a method that
+            doubles cash every few seconds is exactly what a later fix removes.
           </p>
           <p>
-            Our read is that the window is short. Rockstar appears to be
-            shipping updates about once a week, and a method that doubles cash
-            every few seconds is exactly the kind of thing a later fix removes
-            quietly. The sensible approach is to treat it as a one-time boost.
-            Take the money early, spend it on things you will keep, and do not
-            build a route around the method surviving the next update. Cash
-            that arrives this fast also loses its value quickly in a story
-            game with a limited number of things worth buying, so prioritise
-            what unlocks options over collecting for its own sake.
+            If you still see a video or guide showing it working, it was
+            recorded before the patch. Do not buy items or plan a run around it.
+            We have not verified a replacement method, and Rockstar has not
+            published one, so we are not listing one. When a new method is
+            confirmed, it will be added here with a date.
           </p>
           <p>
-            One caution from the same reports: a separate duplication bug on the
-            catering truck mission is not this method, and Rockstar&rsquo;s
-            advice for it is simply to relaunch the game after installing the
-            update. Do not mix the two up when something looks wrong.
+            A separate duplication bug on the catering truck mission is a
+            different issue, and Rockstar&rsquo;s advice for it is simply to
+            relaunch the game after installing the update.
           </p>
         </Analysis>
+
+        <section className="mt-14" aria-labelledby="money-faq-h">
+          <h2 id="money-faq-h" className="font-display text-3xl">
+            Money method FAQ
+          </h2>
+          <dl className="mt-4 max-w-3xl space-y-5">
+            {moneyFaq.map((f) => (
+              <div key={f.question}>
+                <dt className="font-semibold text-foreground">{f.question}</dt>
+                <dd className="mt-1 leading-relaxed text-muted">{f.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
       </article>
       <RelatedLinks current="money" />

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { AdRails } from "@/components/AdRails";
 import { AdBreak } from "@/components/AdUnit";
 import { FaqGrid } from "@/components/FaqGrid";
-import { PageFigure } from "@/components/PageFigure";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { SpoilerNotice } from "@/components/SourceList";
@@ -20,16 +19,6 @@ import {
 
 const total = (list: ChapterMissions[]) =>
   list.reduce((n, c) => n + c.missions.length, 0);
-const chapterImages: Record<number, { name: string; alt: string }> = {
-  1: { name: "vi/grassrivers_01.webp", alt: "Official GTA VI screenshot of the Grassrivers swamp in Leonida" },
-  2: { name: "vi/mount_kalaga_national_park_01.webp", alt: "Official GTA VI screenshot of Mount Kalaga National Park" },
-  3: { name: "vi/vice_city_02.webp", alt: "Official GTA VI screenshot of Vice City" },
-  4: { name: "vi/leonida_keys_01.webp", alt: "Official GTA VI screenshot of the Leonida Keys" },
-};
-const otherImages: Record<number, { name: string; alt: string }> = {
-  1: { name: "vi/cal_hampton_02.webp", alt: "Official GTA VI artwork of Cal Hampton" },
-  2: { name: "vi/port_gellhorn_02.webp", alt: "Official GTA VI screenshot of Port Gellhorn" },
-};
 const sfTotal = total(strangersAndFreaks);
 const otherTotal = total(otherOptional);
 
@@ -56,11 +45,9 @@ function MissionCard({ mission }: { mission: SideMission }) {
 function ChapterBlock({
   data,
   idPrefix,
-  image,
 }: {
   data: ChapterMissions;
   idPrefix: string;
-  image?: { name: string; alt: string };
 }) {
   return (
     <div id={`${idPrefix}-ch${data.chapter}`} className="mt-10 scroll-mt-24">
@@ -68,9 +55,6 @@ function ChapterBlock({
         <h3 className="font-display text-xl sm:text-2xl">Chapter {data.chapter}</h3>
         <span className="text-sm text-muted">{data.missions.length} missions</span>
       </div>
-      {image && (
-        <PageFigure name={image.name} alt={image.alt} caption={`Chapter ${data.chapter}`} className="mt-4" />
-      )}
       <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {data.missions.map((mission) => (
           <MissionCard key={mission.name} mission={mission} />
@@ -151,14 +135,6 @@ export default function StrangersAndFreaksPage() {
           </nav>
         </header>
 
-        <PageFigure
-          name="vi/port_gellhorn_01.webp"
-          alt="Official GTA VI screenshot of Port Gellhorn, home to several Strangers & Freaks strands"
-          caption="Port Gellhorn, home to several Strangers & Freaks strands"
-          priority
-          className="mt-10"
-        />
-
         <section id="strangers" aria-labelledby="strangers-heading" className="mt-14 scroll-mt-24">
           <h2 id="strangers-heading" className="font-display text-2xl sm:text-3xl">
             Strangers &amp; Freaks missions list
@@ -179,7 +155,7 @@ export default function StrangersAndFreaksPage() {
           {strangersAndFreaks.map((c, i) => (
             <div key={c.chapter}>
               {i === 2 && <AdBreak />}
-              <ChapterBlock data={c} idPrefix="sf" image={chapterImages[c.chapter]} />
+              <ChapterBlock data={c} idPrefix="sf" />
             </div>
           ))}
         </section>
@@ -196,7 +172,7 @@ export default function StrangersAndFreaksPage() {
             count towards the Strangers &amp; Freaks trophy.
           </p>
           {otherOptional.map((c) => (
-            <ChapterBlock key={c.chapter} data={c} idPrefix="other" image={otherImages[c.chapter]} />
+            <ChapterBlock key={c.chapter} data={c} idPrefix="other" />
           ))}
         </section>
 
@@ -262,7 +238,7 @@ export default function StrangersAndFreaksPage() {
               easter egg guide
             </Link>{" "}
             and{" "}
-            <Link href="/locations" className="font-semibold text-pink hover:underline">
+            <Link href="/how-to#item-locations" className="font-semibold text-pink hover:underline">
               item locations
             </Link>
             .

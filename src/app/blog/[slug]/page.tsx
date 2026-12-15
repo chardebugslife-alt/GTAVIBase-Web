@@ -183,7 +183,7 @@ export default async function BlogPostPage({
               updatedLabel={post.updatedLabel}
               readingTime={readingTime(blogPlainText(post))}
               author={{ name: blogAuthor.name, href: blogAuthor.url }}
-              verifiedNote="Sources cited below"
+              verifiedNote="Written up from our video"
             />
           </header>
 

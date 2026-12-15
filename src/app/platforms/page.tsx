@@ -187,11 +187,7 @@ export default function PlatformsPage() {
               at launch and called the report misreporting. Separate press reports
               of a PC release within roughly three months of launch trace to
               anonymous sources, and Rockstar has not commented, so we list them as
-              rumour. The full account is in our{" "}
-              <Link href="/community/gta-6-pc-and-xbox-cloud-streaming" className={link}>
-                PC and cloud streaming explainer
-              </Link>
-              .
+              rumour.
             </p>
             <p>
               Because no PC version exists, there are no GTA 6 system requirements
@@ -222,22 +218,14 @@ export default function PlatformsPage() {
               the whole game (adjustable in accessibility settings), Tempest 3D
               Audio and improved load times. Xbox Cloud Gaming runs the game at
               Xbox Series S graphics settings on Series X|S and Xbox One, and
-              Remote Play is supported on both PlayStation and Xbox. Our{" "}
-              <Link href="/news/gta-6-30fps-ps5-pro-pre-load-now-live" className={link}>
-                news story on Rockstar&rsquo;s technical details
-              </Link>{" "}
-              covers the statement in full.
+              Remote Play is supported on both PlayStation and Xbox.
             </p>
             <p>
               Before Rockstar spoke, analysts had read the same picture out of the
               footage: Digital Foundry&rsquo;s analysis of An Extended Look points
               to roughly native 1440p on a base PS5, upscaled to 4K, and argues the
               30fps cap comes from CPU load, which is why the PS5 Pro&rsquo;s extra
-              power goes into image quality rather than frame rate. Our{" "}
-              <Link href="/community/gta-6-30fps-and-ps5-pro" className={link}>
-                30fps and PS5 Pro analysis
-              </Link>{" "}
-              goes through it.
+              power goes into image quality rather than frame rate.
             </p>
           </div>
         </section>
@@ -268,10 +256,6 @@ export default function PlatformsPage() {
               and{" "}
               <Link href="/editions" className={link}>
                 editions and price guide
-              </Link>
-              ; the details are in our{" "}
-              <Link href="/community/gta-6-preload-and-physical-copies" className={link}>
-                preload guide
               </Link>
               .
             </p>

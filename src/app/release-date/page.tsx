@@ -3,7 +3,6 @@ import { AdRails } from "@/components/AdRails";
 import { Fragment } from "react";
 import Link from "next/link";
 import { Analysis } from "@/components/Analysis";
-import { Countdown } from "@/components/Countdown";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
@@ -152,14 +151,10 @@ export default function ReleaseDatePage() {
               launch announcement
             </Link>{" "}
             of November 19 confirmed Grand Theft Auto VI is available worldwide.
-            The counter below now reads out now.
           </p>
-          <div className="mt-6">
-            <Countdown
-              target={`${gameFacts.releaseDate}T00:00:00`}
-              label={gameFacts.releaseDateLabel}
-            />
-          </div>
+          <p className="mt-6 text-3xl font-semibold tracking-[-0.03em] text-accent">
+            Out now since {gameFacts.releaseDateLabel}
+          </p>
         </section>
 
         <section aria-labelledby="timeline-heading" className="mt-14">
@@ -238,16 +233,6 @@ export default function ReleaseDatePage() {
               moved. Rockstar&rsquo;s launch post on the Newswire simply says the
               game is now available worldwide.
             </p>
-            <p>
-              The old debate is settled, but its record is still on the site. For
-              what fans were arguing before launch, see our community piece,{" "}
-              <Link
-                href="/community/will-it-delay-again"
-                className="font-semibold text-pink hover:underline"
-              >
-                will GTA VI get delayed again?
-              </Link>
-            </p>
           </div>
         </section>
 
@@ -294,7 +279,7 @@ export default function ReleaseDatePage() {
               GTA+ now has bonuses inside the game, including a free car from
               Chapter 3. See{" "}
               <Link
-                href="/news/gta-6-gta-plus-member-benefits"
+                href="/faq"
                 className="font-semibold text-pink hover:underline"
               >
                 what GTA+ members get
@@ -310,10 +295,10 @@ export default function ReleaseDatePage() {
               <strong className="text-foreground">Set up your console.</strong>{" "}
               The install needs up to 212 GB. Boxed copies are a download code
               with no disc. Our{" "}
-              <Link href="/guides" className="font-semibold text-pink hover:underline">
-                GTA 6 how-to hub
+              <Link href="/platforms" className="font-semibold text-pink hover:underline">
+                platforms guide
               </Link>{" "}
-              covers settings and setup.
+              covers install size and console setup.
             </li>
             <li>
               <strong className="text-foreground">Still choosing an edition?</strong>{" "}

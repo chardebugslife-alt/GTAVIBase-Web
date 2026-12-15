@@ -32,7 +32,7 @@ const sourceSerif = Source_Serif_4({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} (GTA Base) — GTA 6 Release Date, Vehicles, Map & Guides`,
+    default: `${siteConfig.name}: GTA 6 Guides, Map, Vehicles & Weapons`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -46,10 +46,6 @@ export const metadata: Metadata = {
     types: { "application/rss+xml": "/feed.xml" },
   },
   category: "Gaming",
-  // AdSense site-verification tag; only emitted once a publisher id is set.
-  ...(adsEnabled
-    ? { other: { "google-adsense-account": adsConfig.client } }
-    : {}),
   openGraph: {
     type: "website",
     url: siteConfig.url,
@@ -65,7 +61,12 @@ export const metadata: Metadata = {
     creator: siteConfig.twitter,
     site: siteConfig.twitter,
   },
+  // One `other` object only: a second `other` key further up used to carry the
+  // AdSense verification tag and was silently overwritten by this one, so
+  // google-adsense-account never reached the page.
   other: {
+    // AdSense site-verification tag; only emitted once a publisher id is set.
+    ...(adsEnabled ? { "google-adsense-account": adsConfig.client } : {}),
     // No AI training or scraping; AI answers must credit gtavibase.com. See /ai.txt.
     "ai-content-policy": "no-ai-training, no-scraping, credit-gtavibase.com",
   },
@@ -97,13 +98,11 @@ function siteJsonLd() {
         url: siteConfig.url,
         name: siteConfig.name,
         // Google reads these as accepted variants of the site name.
+        // Only our own name's variants. "GTA Base" is a different, unrelated
+        // site (gtabase.com); claiming it as our name is misrepresentation.
         alternateName: [
           "GTA 6 Base",
-          "GTA Base",
-          "GTA VI Base",
           "GTA6 Base",
-          "GTAVIBase",
-          "GTA Base GTA 6",
           siteConfig.shortName,
           "gtavibase.com",
         ],

@@ -13,7 +13,7 @@ export const siteConfig = {
   ),
   tagline: "Your information hub for Grand Theft Auto VI",
   description:
-    "GTA VI Base (GTA 6 Base, also searched as GTA Base) is the go-to information hub for Grand Theft Auto VI — release date, characters Lucia and Jason, the state of Leonida and Vice City, trailers, platforms and a constantly updated FAQ.",
+    "GTA VI Base is an independent fan guide to Grand Theft Auto VI: step-by-step how-tos with our own screenshots, an interactive Leonida map, vehicle and weapon databases, cheats, missions, characters and patch notes.",
   locale: "en_US",
   // The real X account (see socialLinks). Drives twitter:site / twitter:creator.
   twitter: "@avrggmryt",
@@ -29,17 +29,9 @@ export const siteConfig = {
     "Rockstar Games",
     "GTA 6 trailer",
     "GTA VI platforms",
-    "GTA Base",
     "GTA 6 Base",
     "GTA VI Base",
-    "GTA6 Base",
     "GTAVIBase",
-    "GTA Base GTA 6",
-    "GTA Base vehicles",
-    "GTA Base cars",
-    "GTA Base website",
-    "GTA Base guide",
-    "GTA Base release date",
   ],
 } as const;
 
@@ -70,24 +62,32 @@ export const editorial = {
   role: "Grand Theft Auto VI news & guides",
   /** Shown on article bylines and the About page. */
   bio:
-    "GTA VI Base is written and maintained by a small independent team of long-time Grand Theft Auto players. We track every official Rockstar Games announcement about Grand Theft Auto VI and turn it into clear, verifiable guides — no leaks, no rumours dressed up as fact.",
-  /** Our stated editorial standards, surfaced on the About page. */
+    "GTA VI Base is written and maintained by a small independent team of long-time Grand Theft Auto players. We play the game, capture our own screenshots and turn what we find into clear guides, and we follow every official Rockstar Games update. No leaks, no rumours dressed up as fact.",
+  /**
+   * Our stated editorial standards, surfaced on the About page. Keep these
+   * literally true of the live site: a reviewer who reads "we link the source
+   * on every page" and then finds no sources learns not to trust the rest.
+   */
   standards: [
     {
-      title: "Official sources first",
-      text: "Every factual claim on our news and guide pages traces back to Rockstar Games — its trailers, Newswire posts and store listings. We link the primary source on each page so you can check it yourself.",
+      title: "Guides from our own play",
+      text: "Step-by-step guides such as vehicle repair, aircraft and the money method are written from our own play of the game and illustrated with screenshots we captured ourselves.",
     },
     {
-      title: "No leaks, speculation labelled",
-      text: "We don't publish or summarise leaked material from unreleased builds. Fan theories and speculation live in our clearly-marked Community section and are labelled as guesses in the Blog, never in the factual News, and we tell you plainly when something is speculation.",
+      title: "Databases only list what agrees",
+      text: "Our vehicle, weapon, mission and easter-egg lists include only details that several independent player guides agree on, rewritten in our own words. Ratings are our own estimates and are labelled that way. Where nobody has reliable numbers, we say so rather than invent them.",
+    },
+    {
+      title: "Official news, labelled opinion, no leaks",
+      text: "News & Updates covers official Rockstar Games announcements and patch notes. Fan theories and discussion live in the clearly labelled Community section, guesses in the Blog are marked as guesses, and we do not publish or summarise leaked material.",
     },
     {
       title: "Dated and corrected",
-      text: "Time-sensitive posts carry a visible date, and we update them when Rockstar's plans change — as we did across GTA VI's two release-date delays — rather than leaving stale information live.",
+      text: "Every guide shows when it was last updated. When the game changes, for example when a patch closes a money method, we update the page and say what changed instead of leaving outdated steps live.",
     },
     {
       title: "Independent and unofficial",
-      text: "We are a fan site with no affiliation to Rockstar Games or Take-Two Interactive. We use official promotional imagery under fair-use for news and commentary, always credited to its owner.",
+      text: "We are a fan site with no affiliation to Rockstar Games or Take-Two Interactive. Game names and screenshots belong to their owners and are used to illustrate guides and commentary.",
     },
   ],
 } as const;
@@ -111,8 +111,8 @@ export const headerNav: NavItem[] = [
   { href: "/map", label: "Map" },
   { href: "/vehicles", label: "Vehicles" },
   { href: "/news", label: "News & Updates" },
-  { href: "/money", label: "Money Methods" },
   { href: "/how-to", label: "How To" },
+  { href: "/weapons", label: "Weapons" },
   { href: "/easter-eggs", label: "Easter Eggs" },
   { href: "/cheats", label: "Cheats" },
 ];
@@ -122,7 +122,6 @@ export const headerNav: NavItem[] = [
 export const guideNav: NavItem[] = [
   { href: "/release-date", label: "Release Date" },
   { href: "/platforms", label: "Platforms" },
-  { href: "/guides", label: "Guides & How-To" },
   { href: "/money", label: "Money Methods" },
   { href: "/how-to", label: "How To" },
   { href: "/cheats", label: "Cheat Codes" },
@@ -130,7 +129,6 @@ export const guideNav: NavItem[] = [
   { href: "/strangers-and-freaks", label: "Strangers & Freaks" },
   { href: "/weapons", label: "Weapons" },
   { href: "/easter-eggs", label: "Easter Eggs" },
-  { href: "/locations", label: "Item Locations" },
   { href: "/blog", label: "Blog" },
 ];
 

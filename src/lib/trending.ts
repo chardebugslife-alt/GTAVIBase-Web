@@ -9,15 +9,15 @@ export type TrendingItem = {
   blurb: string;
 };
 
-export const trendingUpdated = "2026-11-28";
+export const trendingUpdated = "2026-12-06";
 
 export const trending: TrendingItem[] = [
   {
     href: "/money",
     tag: "Money",
-    title: "GTA 6 money methods",
+    title: "GTA 6 money method patched",
     blurb:
-      "Van duplication near Hamlet, vans at your apartment and the Scooter Bros fence method, with steps and timestamps.",
+      "The Hamlet van duplication method is patched: what changed in Rockstar's latest update.",
   },
   {
     href: "/locations/ski-mask",

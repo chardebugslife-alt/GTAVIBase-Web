@@ -20,6 +20,20 @@ export type VehicleStat = {
   image: string;
 };
 
+/**
+ * The vehicle images we actually have: our own in-game screenshots in
+ * public/images/vehicles. Every other `image` path above is a reserved slot
+ * with no file yet, so cards for those vehicles show no picture rather than a
+ * stand-in. Add a path here when its screenshot is added.
+ */
+export const vehiclePhotos: ReadonlySet<string> = new Set([
+  "/images/vehicles/benefactor-dubsta.webp",
+  "/images/vehicles/benefactor-schafter-s.webp",
+  "/images/vehicles/obey-tailgater-s.webp",
+  "/images/vehicles/pegassi-tempesta.webp",
+  "/images/vehicles/pfister-astron.webp",
+]);
+
 export const vehicleStats: Record<string, VehicleStat> = {
   "tempesta": {
     "model": "Tempesta",

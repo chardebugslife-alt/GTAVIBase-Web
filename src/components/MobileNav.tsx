@@ -75,8 +75,12 @@ export function MobileNav() {
         aria-modal="true"
         aria-label="Menu"
         inert={!open}
-        className={`fixed inset-y-0 right-0 z-[70] flex w-[80vw] max-w-[320px] flex-col bg-[#111] shadow-[-12px_0_32px_-12px_rgba(0,0,0,0.6)] transition-transform duration-300 ease-out ${
-          open ? "translate-x-0" : "translate-x-full"
+        // The shadow only applies while open: on the closed, off-screen drawer
+        // it bled a grey band down the right edge of every page on phones.
+        className={`fixed inset-y-0 right-0 z-[70] flex w-[80vw] max-w-[320px] flex-col bg-[#111] transition-transform duration-300 ease-out ${
+          open
+            ? "translate-x-0 shadow-[-12px_0_32px_-12px_rgba(0,0,0,0.6)]"
+            : "translate-x-full"
         }`}
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-5">
@@ -127,14 +131,6 @@ export function MobileNav() {
             })}
           </ul>
         </nav>
-        <div className="shrink-0 border-t border-white/10 p-5">
-          <Link
-            href="/login"
-            className="block rounded-full bg-gradient-to-b from-[#ff3da5] to-accent px-4 py-3.5 text-center text-sm font-bold text-white"
-          >
-            Login
-          </Link>
-        </div>
       </aside>
     </div>
   );

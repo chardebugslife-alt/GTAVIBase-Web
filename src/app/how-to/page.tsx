@@ -8,6 +8,7 @@ import { AdBreak } from "@/components/AdUnit";
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { absoluteUrl, editorial } from "@/lib/site";
 import { howToArticles, howToHubIntro } from "@/lib/how-to";
+import { itemLocations } from "@/lib/locations";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -108,9 +109,49 @@ export default function HowToHubPage() {
           ))}
         </ul>
 
+        {/* Item locations used to have their own hub at /locations, which held
+            a single card. They live here now; /locations 301s to this page. */}
+        <section id="item-locations" aria-labelledby="item-locations-h" className="mt-14 scroll-mt-24">
+          <h2 id="item-locations-h" className="font-display text-3xl">
+            Item locations
+          </h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-muted">
+            Where to find gear and items in Leonida, each with our own video of
+            the spot in the game.
+          </p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            {itemLocations.map((l) => (
+              <li key={l.slug}>
+                <Link
+                  href={`/locations/${l.slug}`}
+                  className="block h-full overflow-hidden border border-line bg-surface transition-colors hover:border-teal"
+                >
+                  {/* Thumbnail of our own YouTube video for this location. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`https://i.ytimg.com/vi/${l.youtubeId}/hqdefault.jpg`}
+                    alt={`Video still: the ${l.name} location in GTA 6`}
+                    width={480}
+                    height={360}
+                    loading="lazy"
+                    className="aspect-video w-full object-cover"
+                  />
+                  <div className="p-5">
+                    <h3 className="font-display text-2xl">{l.name} location</h3>
+                    <p className="mt-2 leading-relaxed text-muted">{l.summary}</p>
+                    <span className="mt-3 inline-block text-sm text-pink">
+                      Watch and read &rarr;
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <AdBreak />
       </section>
-      <RelatedLinks current="guides" />
+      <RelatedLinks current="howTo" />
     </>
   );
 }

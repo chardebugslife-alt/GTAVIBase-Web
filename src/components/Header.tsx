@@ -30,13 +30,9 @@ export function Header() {
           ))}
         </ul>
 
+        {/* No account system exists, so there is no Login link: a dead /login
+            (404) in the primary nav of every page reads as an unfinished site. */}
         <div className="ml-auto flex items-center gap-3 lg:ml-0">
-          <Link
-            href="/login"
-            className="hidden whitespace-nowrap rounded-full bg-gradient-to-b from-[#ff3da5] to-accent px-4 py-2.5 text-[13px] font-bold leading-none text-white shadow-[0_4px_14px_rgba(230,0,126,0.35)] transition-opacity hover:opacity-90 sm:inline-flex"
-          >
-            Login
-          </Link>
           <MobileNav />
         </div>
       </nav>

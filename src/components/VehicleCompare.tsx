@@ -2,7 +2,6 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { vehicleStats, type VehicleStat } from "@/lib/vehicle-stats";
-import { GeneratedArt } from "@/components/GeneratedArt";
 
 const MAX = 3;
 
@@ -92,10 +91,7 @@ export function CompareTray() {
                   <th className="w-24 sm:w-32" />
                   {list.map((v) => (
                     <th key={v.model} scope="col" className="px-2 pb-3 text-left align-bottom">
-                      <div className="relative aspect-video w-full overflow-hidden bg-black">
-                        <GeneratedArt seed={v.name} />
-                      </div>
-                      <span className="mt-2 block font-semibold leading-tight text-foreground">
+                      <span className="block font-semibold leading-tight text-foreground">
                         {v.name}
                       </span>
                     </th>

@@ -42,7 +42,7 @@ export default async function LocationPage({
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Locations", path: "/locations" },
+          { name: "How-to", path: "/how-to" },
           { name: loc.name, path: `/locations/${loc.slug}` },
         ])}
       />
@@ -58,8 +58,8 @@ export default async function LocationPage({
       <article className="relative mx-auto max-w-4xl px-4 py-12 sm:px-5 sm:py-16">
         <AdRails />
         <nav className="text-sm text-muted">
-          <Link href="/locations" className="hover:underline">
-            Locations
+          <Link href="/how-to#item-locations" className="hover:underline">
+            How-to
           </Link>{" "}
           / <span className="text-foreground">{loc.name}</span>
         </nav>
@@ -91,7 +91,7 @@ export default async function LocationPage({
           .
         </p>
       </article>
-      <RelatedLinks current="guides" className="mx-auto max-w-5xl px-5" />
+      <RelatedLinks current="howTo" className="mx-auto max-w-5xl px-5" />
     </>
   );
 }

@@ -2,7 +2,6 @@ import { AdRails } from "@/components/AdRails";
 import { Fragment } from "react";
 import Link from "next/link";
 import { FaqGrid } from "@/components/FaqGrid";
-import { Countdown } from "@/components/Countdown";
 import { JsonLd } from "@/components/JsonLd";
 import { videoGameJsonLd, videoObjectJsonLd } from "@/lib/seo";
 import { gameFacts } from "@/lib/site";
@@ -31,7 +30,7 @@ const categoryBySlug = Object.fromEntries(
 /** Two large feature cards under the hero heading, side by side. */
 const featureCards = [
   { href: "/map", title: "Map", blurb: "Explore the interactive map of Leonida.", image: places[1].image, alt: places[1].imageAlt },
-  { href: "/money", title: "Money Methods", blurb: "The fastest ways to earn cash.", image: "/images/money-methods.webp", alt: "Jason in a black tank top and cap with a duffel bag, next to a $9,999,999 balance and four +$1,000,000 payouts" },
+  { href: "/how-to", title: "How-To Guides", blurb: "Step by step, with our own in-game screenshots.", image: "/images/how-to-hero.webp", alt: "Driver holding the in-game phone with the Scooter Bros app open, the first step of repairing a vehicle in GTA 6" },
 ];
 
 /** 16:9 image tiles linking to each section. */
@@ -40,16 +39,14 @@ const tiles = [
   { href: "/money", title: "Money Methods", image: "/images/money-van-duplication-step-6.webp", alt: "GTA 6 character carrying two bags of cash with the balance doubled to $57,600" },
   { href: "/missions", title: "Missions", image: vehicleRoundup[5].image, alt: vehicleRoundup[5].imageAlt },
   { href: "/strangers-and-freaks", title: "Strangers & Freaks", image: mediaKey("vi/port_gellhorn_01.webp"), alt: "Official GTA VI screenshot of Port Gellhorn" },
-  { href: "/weapons", title: "Weapons", image: mediaKey("vi/lucia_caminos_02.webp"), alt: "Official GTA VI artwork of Lucia Caminos" },
+  { href: "/weapons", title: "Weapons", image: "/images/weapons/556-assault-rifle.webp", alt: "The 556 Assault Rifle from GTA 6's weapon database" },
   { href: "/vehicles", title: "Vehicles", image: "/images/vehicles/pegassi-tempesta.webp", alt: "Pegassi Tempesta supercar in GTA 6" },
   { href: "/characters", title: "Characters", image: characters[0].image, alt: characters[0].imageAlt },
   { href: "/easter-eggs", title: "Easter Eggs", image: places[3].image, alt: places[3].imageAlt },
-  { href: "/locations", title: "Item Locations", image: places[5].image, alt: places[5].imageAlt },
   { href: "/trailers", title: "Trailers", image: trailers[1].thumbnail, alt: `${trailers[1].title} official still` },
   { href: "/editions", title: "Editions & Price", image: editions[0].image, alt: `${editions[0].name} artwork` },
   { href: "/release-date", title: "Release Date", image: trailers[0].thumbnail, alt: `${trailers[0].title} official still` },
   { href: "/cheats", title: "Cheats", image: vehicleRoundup[6].image, alt: vehicleRoundup[6].imageAlt },
-  { href: "/guides", title: "Guides & How-To", image: "/images/how-to-repair-vehicle-thumb.webp", alt: "Repairing a damaged vehicle in GTA 6 with the Scooter Bros app" },
 ];
 
 /** Latest articles: news, newest first. */
@@ -172,7 +169,7 @@ export default function Home() {
 
         {/* Category tiles */}
         <section aria-labelledby="explore-heading" className="mt-14">
-          <SectionHead id="explore-heading" title="GTA 6 hub" href="/guides" linkLabel="All guides" />
+          <SectionHead id="explore-heading" title="GTA 6 hub" href="/how-to" linkLabel="How-to guides" />
           <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {tiles.map((t) => (
               <Link
@@ -232,24 +229,35 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Countdown */}
+        {/* Launch status. This was a live countdown; the game has been out
+            since launch day, and a countdown stuck on "-- Days -- Hours" in the
+            server HTML read as a stale page. */}
         <AdBreak />
 
-        <section aria-labelledby="countdown-heading" className="mt-18">
+        <section aria-labelledby="status-heading" className="mt-18">
           <div className="rule-top flex flex-wrap items-baseline justify-between gap-6">
-            <h2 id="countdown-heading" className="eyebrow">
+            <h2 id="status-heading" className="eyebrow">
               Launch status
             </h2>
             <p className="text-[13px] leading-none text-muted">
               Out now · PS5 &amp; Xbox Series X|S
             </p>
           </div>
-          <div className="mt-6">
-            <Countdown
-              target={`${gameFacts.releaseDate}T00:00:00`}
-              label={gameFacts.releaseDateLabel}
-            />
-          </div>
+          <p className="mt-6 text-3xl font-semibold tracking-[-0.03em] text-accent">
+            Out now since {gameFacts.releaseDateLabel}
+          </p>
+          {latestArticles[0] && (
+            <p className="mt-3 text-[15px] text-muted">
+              Latest update:{" "}
+              <Link
+                href={`/news/${latestArticles[0].slug}`}
+                className="font-semibold text-foreground underline-offset-4 hover:underline"
+              >
+                {latestArticles[0].title}
+              </Link>{" "}
+              ({latestArticles[0].dateLabel})
+            </p>
+          )}
         </section>
 
         {/* Quick facts */}

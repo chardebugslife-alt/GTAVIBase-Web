@@ -104,6 +104,9 @@ export default async function CommunityPostPage({
               date={post.date}
               dateLabel={post.dateLabel}
               readingTime={readingTime(post.body)}
+              // Community posts are discussion and commentary, so the default
+              // "Verified against official sources" would overstate them.
+              verifiedNote="Commentary, not official information"
             />
           </header>
 

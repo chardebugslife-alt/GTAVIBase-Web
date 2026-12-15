@@ -57,7 +57,7 @@ export default function CheatsPage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Guides", path: "/guides" },
+          { name: "How-to", path: "/how-to" },
           { name: "Cheat codes", path: "/cheats" },
         ])}
       />
@@ -67,8 +67,8 @@ export default function CheatsPage() {
       <article className="relative mx-auto max-w-4xl px-5 py-16">
         <AdRails />
         <nav className="text-sm text-muted">
-          <Link href="/guides" className="hover:underline">
-            Guides
+          <Link href="/how-to" className="hover:underline">
+            How-to
           </Link>{" "}
           / <span className="text-foreground">Cheat codes</span>
         </nav>

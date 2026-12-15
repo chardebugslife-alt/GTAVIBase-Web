@@ -22,8 +22,34 @@ export const adsConfig = {
   },
 } as const;
 
-/** Ads are only active once a publisher id is configured. */
+/**
+ * The AdSense loader script and site-verification meta tag. Active whenever a
+ * publisher id is configured: AdSense needs the loader on the site while it
+ * reviews it, and Auto ads (if switched on in the dashboard) run through it.
+ */
 export const adsEnabled = adsConfig.client.length > 0;
+
+/**
+ * Whether the hand-placed ad units (<ins> slots) render.
+ *
+ * Kept separate from `adsEnabled` because an ad unit cannot fill until the
+ * site is approved. Before that, every unit is an empty bordered
+ * "Advertisement" box with reserved height: a banner above and below every
+ * page, two 600px side rails and breaks between sections. A reviewer sees
+ * more empty ad frames than content on short pages, which matches AdSense's
+ * "ads on screens without publisher content" and "low value content" reasons.
+ *
+ * Leave this off while the site is under review. Once AdSense approves the
+ * site, set NEXT_PUBLIC_ADSENSE_UNITS=on and redeploy.
+ */
+export const adUnitsEnabled =
+  adsEnabled && process.env.NEXT_PUBLIC_ADSENSE_UNITS === "on";
+
+/**
+ * Pages that never carry ad units, even after approval: policy, contact and
+ * trust pages exist for readers and reviewers, not for inventory.
+ */
+export const adFreeRoutes = ["/about", "/contact", "/privacy", "/terms"];
 
 /**
  * Whether a Google-certified Consent Management Platform is live.

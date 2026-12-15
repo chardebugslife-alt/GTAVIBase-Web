@@ -244,14 +244,7 @@ export default function TrailersPage() {
               spans Leonida &mdash; and swaps licensed songs for &ldquo;Flower in
               a Hurricane,&rdquo; a new single from Justice, the duo behind the
               game&rsquo;s original score. For a fuller breakdown, read our
-              explainer on{" "}
-              <Link
-                href="/news/trailer-2-released"
-                className="font-semibold text-pink hover:underline"
-              >
-                every official GTA VI trailer
-              </Link>
-              , our write-up of{" "}
+              write-up of{" "}
               <Link
                 href="/news/extended-look-breakdown"
                 className="font-semibold text-pink hover:underline"

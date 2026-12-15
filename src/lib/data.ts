@@ -638,7 +638,7 @@ const allNews: NewsArticle[] = [
     sourceNote:
       "Patch details summarised from the 1.003.000 release notes and written in our own words. Rollout timing and sizes can vary by region and console.",
     related: [
-      { href: "/guides", label: "GTA 6 guides: settings, tips and more" },
+      { href: "/how-to", label: "GTA 6 how-to guides" },
       { href: "/missions", label: "GTA 6 missions guide" },
       { href: "/release-date", label: "GTA VI is out: launch timeline" },
     ],
@@ -671,7 +671,7 @@ const allNews: NewsArticle[] = [
       "## Where to get it",
       "Streaming is covered: every major service carries it. For physical copies, Rockstar sends buyers to gtavi-thealbum.com and select retailers, where the album is offered as a limited-edition vinyl and on CD. Rockstar did not publish prices or edition details in the post, so check the shop for those.",
       "## Festival and score",
-      "The album is also the setlist for the live event. Rockstar noted that some of the soundtrack's artists would take the stage at Grand Theft Auto VI: The Festival on Saturday, November 21 at Mana Wynwood in Miami, with the post listing Travis Scott, Cardi B, CA7RIEL & Paco Amoroso, Metro Boomin, Rauw Alejandro, Justice, Kodak Black and Fcukers. Our festival write-up has the full lineup and the ticket and entry rules.",
+      "The album is also the setlist for the live event. Rockstar noted that some of the soundtrack's artists would take the stage at Grand Theft Auto VI: The Festival on Saturday, November 21 at Mana Wynwood in Miami, with the post listing Travis Scott, Cardi B, CA7RIEL & Paco Amoroso, Metro Boomin, Rauw Alejandro, Justice, Kodak Black and Fcukers.",
       "One more release is still to come. The Original Score, composed by the French duo Justice, is dated for December 11, 2026 and is a separate record from the album. If you want the instrumental side of the game's sound, that is the one to wait for.",
     ],
     sources: [
@@ -688,7 +688,6 @@ const allNews: NewsArticle[] = [
       RS_VI,
     ],
     related: [
-      { href: "/news/gta-vi-the-festival-miami-november-21", label: "GTA VI The Festival: lineup, tickets and entry rules" },
       { href: "/community/gta-6-soundtrack-songs-and-album", label: "GTA VI soundtrack guide: songs, score and The Album" },
       { href: "/release-date", label: "GTA VI is out: launch timeline" },
     ],
@@ -741,7 +740,7 @@ const allNews: NewsArticle[] = [
     related: [
       { href: "/editions", label: "GTA VI editions, price and what is in each" },
       { href: "/release-date", label: "GTA VI is out: launch timeline" },
-      { href: "/guides", label: "GTA 6 guides: pre-load, settings and more" },
+      { href: "/how-to", label: "GTA 6 how-to guides" },
     ],
   },
   {
@@ -793,9 +792,9 @@ const allNews: NewsArticle[] = [
     ],
     related: [
       { href: "/release-date", label: "GTA VI is out: launch timeline" },
-      { href: "/news/gta-6-gta-plus-member-benefits", label: "GTA+ in GTA 6: what members get" },
+      { href: "/faq", label: "GTA 6 FAQ, including GTA+ membership" },
       { href: "/platforms", label: "GTA 6 platforms: PS5, Xbox, PC and cloud" },
-      { href: "/guides", label: "GTA 6 guides: pre-load, settings and more" },
+      { href: "/how-to", label: "GTA 6 how-to guides" },
     ],
   },
   {
@@ -857,8 +856,6 @@ const allNews: NewsArticle[] = [
     ],
     related: [
       { href: "/platforms", label: "GTA 6 platforms: PS5, Xbox, PC and cloud" },
-      { href: "/community/gta-6-30fps-and-ps5-pro", label: "Will GTA VI run at 60fps? What the tech analysts found" },
-      { href: "/community/gta-6-pc-and-xbox-cloud-streaming", label: "GTA VI on PC and cloud: what Xbox actually said" },
       { href: "/release-date", label: "GTA VI release date: November 19, 2026, explained" },
       { href: "/community/gta-6-soundtrack-songs-and-album", label: "GTA VI soundtrack guide: songs, score and The Album" },
     ],
@@ -919,7 +916,7 @@ const allNews: NewsArticle[] = [
     related: [
       { href: "/community/gta-6-soundtrack-songs-and-album", label: "GTA VI soundtrack guide: songs, score and The Album" },
       { href: "/community/gta-6-radio-stations-and-podcasts", label: "GTA VI radio stations and podcasts" },
-      { href: "/news/gta-6-30fps-ps5-pro-pre-load-now-live", label: "GTA 6 targets 30fps: PS5 Pro, cloud and pre-load" },
+      { href: "/platforms", label: "GTA 6 platforms: 30fps target and PS5 Pro" },
       { href: "/map", label: "GTA 6 map: Vice City and the State of Leonida" },
     ],
   },
@@ -995,7 +992,6 @@ const allNews: NewsArticle[] = [
       { href: "/release-date", label: "GTA VI release date: November 19, 2026, explained" },
       { href: "/map", label: "GTA 6 map: Vice City and the State of Leonida" },
       { href: "/platforms", label: "GTA VI platforms, file size and preload" },
-      { href: "/community/gta-6-preload-and-physical-copies", label: "GTA VI preload guide: November 10, 212 GB, download codes" },
       { href: "/community/gta-6-soundtrack-songs-and-album", label: "GTA VI soundtrack guide: songs, score and The Album" },
     ],
   },
@@ -1170,9 +1166,8 @@ const allNews: NewsArticle[] = [
     sourceNote:
       "Scene descriptions refer to Rockstar's official video, and character context comes from Rockstar's own Only in Leonida profiles. Where we interpret what a scene suggests, the text says so; frame-rate figures are outside measurements, not Rockstar's.",
     related: [
-      { href: "/news/extended-look-netflix-premiere", label: "How the Netflix premiere of An Extended Look played out" },
+      { href: "/trailers", label: "Every GTA VI trailer, including An Extended Look" },
       { href: "/characters", label: "GTA VI characters: Lucia, Jason and the supporting cast" },
-      { href: "/trailers", label: "Watch every official GTA VI trailer" },
     ],
   },
   {
@@ -1366,10 +1361,6 @@ const allNews: NewsArticle[] = [
     ],
     related: [
       { href: "/trailers", label: "Watch every official GTA VI trailer" },
-      {
-        href: "/news/extended-look-netflix-premiere",
-        label: "GTA VI: An Extended Look — what the Netflix premiere showed",
-      },
       { href: "/community/trailer-2-hidden-details", label: "Hidden details fans keep finding in Trailer 2" },
     ],
   },
@@ -1412,7 +1403,6 @@ const allNews: NewsArticle[] = [
     ],
     related: [
       { href: "/characters", label: "GTA VI characters: Lucia & Jason in full" },
-      { href: "/community/lucia-and-jason-ending-theories", label: "Where fans think the story ends" },
     ],
   },
 ];
@@ -1592,7 +1582,7 @@ export const characterFaqs: Faq[] = [
   {
     question: "Can you play as both Lucia and Jason in GTA 6?",
     answer:
-      "Yes. Lucia Caminos and Jason Duval are both playable protagonists, which makes Grand Theft Auto VI the first mainline GTA built around two leads. Rockstar has not yet detailed how switching between them works.",
+      "Yes. Lucia Caminos and Jason Duval are both playable protagonists, which makes Grand Theft Auto VI the first mainline GTA built around two leads. You can switch between them in the open world.",
   },
   {
     question: "Who is Jason Duval in GTA 6?",
@@ -2059,7 +2049,6 @@ const allCommunity: CommunityPost[] = [
     ],
     related: [
       { href: "/characters", label: "GTA VI characters: Lucia & Jason" },
-      { href: "/news/protagonists-lucia-and-jason", label: "The confirmed facts on the two protagonists" },
     ],
   },
   {
@@ -2102,7 +2091,6 @@ const allCommunity: CommunityPost[] = [
     ],
     related: [
       { href: "/trailers", label: "Watch the official GTA VI trailers" },
-      { href: "/news/trailer-2-released", label: "Both GTA VI trailers, explained" },
     ],
   },
   {
@@ -2390,8 +2378,7 @@ const allCommunity: CommunityPost[] = [
       },
     ],
     related: [
-      { href: "/news/gta-6-30fps-ps5-pro-pre-load-now-live", label: "Rockstar confirms Xbox Cloud Gaming, including Xbox One" },
-      { href: "/platforms", label: "GTA VI platforms & editions: the confirmed facts" },
+      { href: "/platforms", label: "GTA 6 platforms, including Xbox Cloud Gaming" },
       { href: "/faq", label: "GTA VI FAQ" },
     ],
   },
@@ -2450,9 +2437,8 @@ const allCommunity: CommunityPost[] = [
       },
     ],
     related: [
-      { href: "/news/gta-6-30fps-ps5-pro-pre-load-now-live", label: "Rockstar confirms 30fps, PS5 Pro features and cloud play" },
+      { href: "/platforms", label: "GTA 6 platforms: 30fps target, PS5 Pro and cloud" },
       { href: "/news/extended-look-breakdown", label: "An Extended Look, scene by scene" },
-      { href: "/platforms", label: "GTA VI platforms & editions: the confirmed facts" },
     ],
   },
   {
@@ -2563,7 +2549,6 @@ const allCommunity: CommunityPost[] = [
       },
     ],
     related: [
-      { href: "/community/is-gta6-a-100-dollar-game", label: "Is GTA VI really a $100 game?" },
       { href: "/editions", label: "GTA VI editions & price" },
     ],
   },

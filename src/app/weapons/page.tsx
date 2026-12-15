@@ -4,7 +4,6 @@ import { Analysis } from "@/components/Analysis";
 import { AdRails } from "@/components/AdRails";
 import { AdBreak } from "@/components/AdUnit";
 import { FaqGrid } from "@/components/FaqGrid";
-import { PageFigure } from "@/components/PageFigure";
 import { JsonLd } from "@/components/JsonLd";
 import { WeaponDatabase } from "@/components/WeaponDatabase";
 import { weapons as weaponList } from "@/lib/weapon-stats";
@@ -181,23 +180,6 @@ export default function WeaponsPage() {
           </nav>
         </header>
 
-        <div className="mt-10 grid gap-3 sm:grid-cols-2">
-          <PageFigure
-            name="vi/lucia_caminos_02.webp"
-            alt="Official GTA VI artwork of Lucia Caminos"
-            caption="Lucia"
-            priority
-            className="!aspect-[4/3]"
-          />
-          <PageFigure
-            name="vi/jason_duval_02.webp"
-            alt="Official GTA VI artwork of Jason Duval"
-            caption="Jason"
-            priority
-            className="!aspect-[4/3]"
-          />
-        </div>
-
         <section id="classes" aria-labelledby="classes-heading" className="mt-14 scroll-mt-24">
           <h2 id="classes-heading" className="font-display text-2xl sm:text-3xl">
             Weapon classes
@@ -246,13 +228,6 @@ export default function WeaponsPage() {
             ))}
           </ul>
         </section>
-
-        <PageFigure
-          name="vi/vice_city_08.webp"
-          alt="Official GTA VI screenshot of Vice City"
-          caption="Vice City"
-          className="mt-14"
-        />
 
         <section id="rules" aria-labelledby="rules-heading" className="mt-10 scroll-mt-24">
           <h2 id="rules-heading" className="font-display text-2xl sm:text-3xl">
@@ -304,7 +279,7 @@ export default function WeaponsPage() {
           <FaqGrid items={faqs} className="mt-5" />
         </section>
       </div>
-      <RelatedLinks current="missions" className="mx-auto max-w-5xl px-4 sm:px-5" />
+      <RelatedLinks current="weapons" className="mx-auto max-w-5xl px-4 sm:px-5" />
     </>
   );
 }

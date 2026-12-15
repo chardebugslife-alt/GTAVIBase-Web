@@ -117,7 +117,7 @@ export function Footer() {
           endorsed by, or sponsored by Rockstar Games or Take-Two Interactive.
           &ldquo;Grand Theft Auto,&rdquo; &ldquo;GTA,&rdquo; &ldquo;Vice
           City&rdquo; and all related marks, logos and characters are trademarks
-          of their respective owners. Pictures on this site are original illustrations made for it, and official trailers are embedded from Rockstar Games&rsquo; own channel. If you own material shown here and have a
+          of their respective owners. Game screenshots are in-game captures used to illustrate our guides and commentary, and official trailers are embedded from Rockstar Games&rsquo; own channel. If you own material shown here and have a
           concern, please{" "}
           <Link href="/contact" className="text-tertiary hover:text-accent-deep">
             contact us

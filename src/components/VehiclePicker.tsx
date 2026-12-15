@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { vehicleStats } from "@/lib/vehicle-stats";
-import { GeneratedArt } from "@/components/GeneratedArt";
 
 const STATS = [
   { key: "speed", label: "Top speed" },
@@ -102,10 +101,7 @@ export function VehiclePicker() {
           <li className="text-muted">No vehicle has enough rated stats for this mix. Lower a weight or change the class.</li>
         )}
         {ranked.map(({ v, score }, i) => (
-          <li key={v.slug} className="grid grid-cols-[96px_minmax(0,1fr)_auto] items-center gap-4 border border-line p-3">
-            <span className="relative block aspect-video overflow-hidden bg-black">
-              <GeneratedArt seed={v.name} />
-            </span>
+          <li key={v.slug} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border border-line p-3">
             <span>
               <span className="block font-semibold">
                 {i + 1}. {v.name}

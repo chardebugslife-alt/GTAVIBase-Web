@@ -16,7 +16,6 @@ import {
 import { editions, editionsInfo, editionFaqs } from "@/lib/data";
 import { gameFacts } from "@/lib/site";
 import { AdBreak } from "@/components/AdUnit";
-import { GeneratedArt } from "@/components/GeneratedArt";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Price: Standard $79.99, Ultimate $99.99",
@@ -136,10 +135,6 @@ export default function EditionsPage() {
                     : "border-line bg-surface"
                 }`}
               >
-                <figure className="relative -mx-6 -mt-6 mb-5 aspect-[16/9] overflow-hidden border-b border-line bg-black">
-                  <GeneratedArt seed={e.name} alt={`${e.name} illustration`} />
-                </figure>
-
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="font-display text-2xl text-foreground">
                     {e.name}

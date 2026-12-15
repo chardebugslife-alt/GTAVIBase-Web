@@ -8,7 +8,7 @@ import { siteConfig, editorial } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "About GTA VI Base — Who We Are & How We Source",
   description:
-    "GTA VI Base is an independent, fan-run information hub for Grand Theft Auto VI. Learn who writes the site, what we cover and the editorial standards we follow to verify every fact.",
+    "GTA VI Base is an independent, fan-run guide to Grand Theft Auto VI. Learn who writes the site, what we cover and the editorial standards behind every guide.",
   path: "/about",
 });
 
@@ -41,10 +41,10 @@ export default function AboutPage() {
             </h1>
             <p className="serif mt-6.5 text-[21px] leading-[1.62] text-secondary">
               {siteConfig.name}{" "}
-              is an independent, fan-run information hub for
-              Grand Theft Auto VI — a clean, fast place to find the confirmed
-              facts about Rockstar Games&rsquo; next game without wading through
-              noise.
+              is an independent, fan-run guide to Grand Theft Auto VI: how-tos
+              built from our own play, an interactive map of Leonida, vehicle and
+              weapon databases, and the official news and patch notes, in one
+              clean, fast place without the noise.
             </p>
           </header>
 
@@ -57,9 +57,21 @@ export default function AboutPage() {
               Between us we have played every mainline Grand Theft Auto game
               since the series went 3D, and we started this site to give fellow
               players one reliable, clutter-free place to follow the road to GTA
-              VI. Every article you read here is written by a person, checked
-              against a primary source, and dated so you can see when we last
-              touched it.
+              VI. Every page here is written by a person and dated, so you can
+              see when we last touched it. The{" "}
+              <Link href="/blog" className={INLINE_LINK}>
+                Blog
+              </Link>{" "}
+              is the written version of the videos we make for our{" "}
+              <a
+                href="https://www.youtube.com/@avrg-gmr"
+                className={INLINE_LINK}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                AvrgGmr YouTube channel
+              </a>
+              .
             </p>
           </section>
 
@@ -68,11 +80,12 @@ export default function AboutPage() {
               What we cover
             </h2>
             <p className={`${PROSE} mt-5`}>
-              The release date and countdown, the protagonists Lucia and Jason,
-              the map and setting of Leonida and Vice City, every official
-              trailer, editions and pricing, and a constantly updated FAQ. A
-              separate, clearly labelled community section collects fan theories
-              and discussion.
+              Step-by-step how-to guides with our own screenshots, the
+              interactive map of Leonida and Vice City, databases of vehicles and
+              weapons, cheat codes, missions, Strangers &amp; Freaks and easter
+              eggs, the characters, editions and pricing, and official news and
+              patch notes. A separate, clearly labelled community section
+              collects fan theories and discussion.
             </p>
           </section>
 
@@ -81,9 +94,8 @@ export default function AboutPage() {
               Our editorial standards
             </h2>
             <p className="serif mt-4.5 text-lg leading-[1.65] text-tertiary">
-              Four rules hold every page. They are why you can trust a fact you
-              read here without double-checking it — though we link the source so
-              you always can.
+              The rules every page follows, and what they mean for what you
+              read here.
             </p>
             <dl>
               {editorial.standards.map((s, i) => (

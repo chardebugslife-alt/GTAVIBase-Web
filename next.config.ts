@@ -29,6 +29,27 @@ const securityHeaders = [
   },
 ];
 
+type Redirect = { source: string; destination: string; permanent: boolean };
+
+/**
+ * Point every redirect straight at its final page. Retired pages were folded
+ * into pages that were later retired themselves, which left 2-hop chains
+ * (e.g. the festival article -> a community post -> /community). Crawlers
+ * follow a single hop more reliably, and visitors get there faster.
+ */
+function collapseChains(list: Redirect[]): Redirect[] {
+  const next = new Map(list.map((r) => [r.source, r.destination]));
+  return list.map((r) => {
+    let destination = r.destination;
+    const seen = new Set([r.source]);
+    while (next.has(destination) && !seen.has(destination)) {
+      seen.add(destination);
+      destination = next.get(destination)!;
+    }
+    return { ...r, destination };
+  });
+}
+
 const nextConfig: NextConfig = {
   // Don't advertise the framework (and its version) in every response.
   poweredByHeader: false,
@@ -59,10 +80,25 @@ const nextConfig: NextConfig = {
   // Permanent redirects for pages consolidated into deeper pillar articles, so
   // old inbound links and any indexed URLs keep working (301, preserving SEO).
   async redirects() {
-    return [
+    return collapseChains([
       ...Object.entries(retiredNews).map(([slug, destination]) => ({ source: `/news/${slug}`, destination, permanent: true })),
       ...Object.entries(retiredCommunity).map(([slug, destination]) => ({ source: `/community/${slug}`, destination, permanent: true })),
       ...Object.entries(retiredBlog).map(([slug, destination]) => ({ source: `/blog/${slug}`, destination, permanent: true })),
+      {
+        // The pre-launch guide hub promised "full guide November 19" for
+        // questions it never answered; the real step-by-step guides live on
+        // /how-to and the facts on /editions, /platforms and /release-date.
+        source: "/guides",
+        destination: "/how-to",
+        permanent: true,
+      },
+      {
+        // The item-locations hub held one card; it is now a section of the
+        // How-To hub. Individual /locations/<slug> guides are unchanged.
+        source: "/locations",
+        destination: "/how-to",
+        permanent: true,
+      },
       {
         // Map & Setting was folded into the interactive map.
         source: "/setting",
@@ -115,7 +151,7 @@ const nextConfig: NextConfig = {
         destination: "/community/trailer-2-hidden-details",
         permanent: true,
       },
-    ];
+    ]);
   },
   images: {
     // Game imagery is hotlinked from Rockstar Games' own domains, plus the

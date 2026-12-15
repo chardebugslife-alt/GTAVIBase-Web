@@ -34,7 +34,7 @@ export const guideQuestions: GuideQuestion[] = [
     category: "Money & progression",
     question: "How to make money fast in GTA 6",
     known:
-      "Rockstar has not published money methods. A van-looting method (van duplication near Hamlet) is covered on our money methods page.",
+      "Rockstar has not published money methods. The van duplication method near Hamlet has been patched by Rockstar's latest update; our money page records what changed.",
     link: { href: "/money", label: "GTA 6 money methods" },
     status: "live",
   },
@@ -104,7 +104,7 @@ export const guideQuestions: GuideQuestion[] = [
     category: "Vehicles & travel",
     question: "Where to find the best cars and supercars in GTA 6",
     known:
-      "Vehicles seen in official trailers are catalogued by type on our vehicles page. Spawn locations and stats are not public yet and will be added after launch.",
+      "Our vehicles page lists the cars, bikes, boats and aircraft found so far by class, with our own speed, acceleration and handling ratings, a side-by-side comparison and the location of some cars on the map.",
     link: { href: "/vehicles", label: "Vehicles seen in the trailers" },
     status: "coming",
   },

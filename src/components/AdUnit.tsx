@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { adsConfig, adsEnabled } from "@/lib/ads";
+import { adFreeRoutes, adsConfig, adUnitsEnabled } from "@/lib/ads";
 
 declare global {
   interface Window {
@@ -41,7 +41,7 @@ export function AdUnit({
   const pushed = useRef(false);
 
   useEffect(() => {
-    if (!adsEnabled || !slot || pushed.current) return;
+    if (!adUnitsEnabled || !slot || pushed.current) return;
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
       pushed.current = true;
@@ -51,7 +51,7 @@ export function AdUnit({
     }
   }, [slot]);
 
-  if (!adsEnabled || !slot) return null;
+  if (!adUnitsEnabled || !slot) return null;
 
   return (
     <aside
@@ -161,12 +161,9 @@ export function PageBanner({
   position?: "top" | "bottom";
 }) {
   const pathname = usePathname();
-  if (
-    position === "top" &&
-    NO_TOP_BANNER_ROUTES.some((r) => pathname === r || pathname.startsWith(`${r}/`))
-  ) {
-    return null;
-  }
+  const matches = (r: string) => pathname === r || pathname.startsWith(`${r}/`);
+  if (!adUnitsEnabled || adFreeRoutes.some(matches)) return null;
+  if (position === "top" && NO_TOP_BANNER_ROUTES.some(matches)) return null;
   return (
     <div className="mx-auto w-full max-w-6xl px-5">
       <AdBanner className={className} />

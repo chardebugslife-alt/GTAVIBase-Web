@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { vehicleStats } from "@/lib/vehicle-stats";
+import Image from "next/image";
+import { vehicleStats, vehiclePhotos } from "@/lib/vehicle-stats";
 import { vehicleLocations } from "@/lib/vehicle-locations";
 import { VehicleLocationButton } from "@/components/VehicleLocationButton";
 import { Fragment } from "react";
@@ -16,7 +17,6 @@ import {
   brandParallels,
 } from "@/lib/guide-data";
 import { AdBreak } from "@/components/AdUnit";
-import { GeneratedArt } from "@/components/GeneratedArt";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -26,9 +26,6 @@ export const metadata: Metadata = {
   path: "/vehicles",
   }),
   keywords: [
-    "gta base vehicles",
-    "gta base cars",
-    "gta base vehicles gta 6",
     "gta 6 base vehicles",
     "gta 6 vehicles",
     "gta 6 cars",
@@ -120,9 +117,17 @@ export default function VehiclesPage() {
                               const v = vehicleStats[slugOf(m)];
                               return (
                                 <li key={m} data-name={m.toLowerCase()} className="border border-line bg-background">
-                                  <div className="relative aspect-video w-full overflow-hidden bg-black">
-                                    <GeneratedArt seed={v.name} alt={`${v.name}, a ${v.cls ?? c.label} in Grand Theft Auto VI`} />
-                                  </div>
+                                  {vehiclePhotos.has(v.image) && (
+                                    <div className="relative aspect-video w-full overflow-hidden bg-black">
+                                      <Image
+                                        src={v.image}
+                                        alt={`${v.name}, a ${v.cls ?? c.label} in Grand Theft Auto VI`}
+                                        fill
+                                        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 33vw, 264px"
+                                        className="object-cover"
+                                      />
+                                    </div>
+                                  )}
                                   <div className="p-3">
                                     <h4 className="font-semibold leading-tight text-foreground">{v.name}</h4>
                                     <p className="mt-1 text-xs text-muted">

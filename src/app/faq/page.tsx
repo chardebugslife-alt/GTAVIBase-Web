@@ -40,10 +40,9 @@ export default function FaqPage() {
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Quick, confirmed answers to the questions people ask most about
-            Grand Theft Auto VI. Looking for how-to answers such as making money,
-            collectibles or saves? See our{" "}
-            <Link href="/guides" className="font-semibold text-pink hover:underline">
-              GTA 6 guides and how-to hub
+            Grand Theft Auto VI. Looking for step-by-step help? See our{" "}
+            <Link href="/how-to" className="font-semibold text-pink hover:underline">
+              GTA 6 how-to guides
             </Link>
             .
           </p>

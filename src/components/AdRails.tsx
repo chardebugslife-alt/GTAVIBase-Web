@@ -1,4 +1,5 @@
 import { AdSidebar } from "@/components/AdUnit";
+import { adUnitsEnabled } from "@/lib/ads";
 
 /**
  * Left and right Google ad rails for wide desktop screens. Absolutely
@@ -8,6 +9,7 @@ import { AdSidebar } from "@/components/AdUnit";
  * Renders nothing visible until a sidebar ad slot is configured.
  */
 export function AdRails({ wide = false }: { wide?: boolean }) {
+  if (!adUnitsEnabled) return null;
   // Wider content columns (e.g. the 1120px landing page) need a wider screen
   // before the 160px rails fit in the margins.
   const show = "min-[1400px]:block";

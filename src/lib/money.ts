@@ -15,19 +15,40 @@ export type MoneyMethod = {
   stepImages?: Record<number, { src: string; alt: string }>;
 };
 
-export const moneyUpdated = "2026-11-30";
-export const moneyUpdatedLabel = "November 30, 2026";
+export const moneyUpdated = "2026-12-06";
+export const moneyUpdatedLabel = "December 6, 2026";
 
 export const moneyIntro =
-  "Looking for the best money method in GTA 6, or the quickest way to make money in GTA6? This van duplication method is a fast GTA VI money glitch that doubles your cash by dropping and picking up your bags. It works from Chapter 2 onwards, and the steps are below.";
+  "The GTA 6 van duplication money method no longer works. It doubled your cash by dropping and picking up bags in the warehouse near Hamlet, but Rockstar's latest update to the game stopped it. We keep the steps below as a record of how it worked, not as a guide to follow.";
+
+export const moneyPatchedNote =
+  "Status: patched. As of Rockstar's latest game update (checked December 6, 2026) the Hamlet warehouse duplication method no longer works. Do not rely on older videos or guides that still show it.";
+
+export const moneyFaq = [
+  {
+    question: "Is the GTA 6 money method patched?",
+    answer:
+      "Yes. The van duplication method at the warehouse near Hamlet no longer works after Rockstar's latest update to the game.",
+  },
+  {
+    question: "Does the GTA 6 duplication glitch still work?",
+    answer:
+      "No. The bag duplication from the Hamlet warehouse was stopped by Rockstar's latest update, so dropping and picking up the bags no longer doubles your money.",
+  },
+  {
+    question: "What is the best way to make money in GTA 6 now?",
+    answer:
+      "We have not verified a replacement for the patched duplication method, and Rockstar has not published a money guide. We will update this page when a new method is confirmed.",
+  },
+];
 
 export const moneyMethods: MoneyMethod[] = [
   {
     id: "van-duplication",
     name: "Money Duplication",
-    heading: "Money Duplication",
+    heading: "Money Duplication (patched)",
     summary:
-      "Two teddy-bear vans are positioned inside a warehouse near Hamlet to force a duplication, giving four vans to loot for nearly $11,000 every 20 seconds.",
+      "Patched. This method positioned two teddy-bear vans inside a warehouse near Hamlet to force a duplication, giving four vans to loot for nearly $11,000 every 20 seconds. It no longer works.",
     steps: [
       "Go to the warehouse near Hamlet. Refer to the teal star marker in the image below.",
       "Take the product from the back of the van.",
@@ -35,7 +56,7 @@ export const moneyMethods: MoneyMethod[] = [
       "Repeat until you have filled both bags up.",
       "Crouch and drop both bags.",
       "WITHOUT moving the left analog stick, use the right analog stick to look at your bags and pick them up. You will notice that once you have picked them up, your money has doubled.",
-      "Repeat until the method has been patched by Rockstar.",
+      "Repeat until the method is patched. It now has been, so stop here.",
     ],
     stepImages: {
       0: {

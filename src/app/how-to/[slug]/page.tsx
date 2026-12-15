@@ -206,7 +206,7 @@ export default async function HowToArticlePage({
 
         <AdBreak />
       </article>
-      <RelatedLinks current="guides" />
+      <RelatedLinks current="howTo" />
     </>
   );
 }

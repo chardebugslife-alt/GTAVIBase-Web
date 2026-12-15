@@ -25,6 +25,11 @@ export const retiredCommunity: Record<string, string> = {
   "miami-heat-night-in-vice-city": "/community",
   "gta-6-esrb-mature-rating-explained": "/faq",
   "how-big-is-the-map": "/map",
+  // Pre-launch speculation retired after launch (Dec 2026): each question now
+  // has a confirmed answer on the pillar page it redirects to.
+  "gta-6-30fps-and-ps5-pro": "/platforms",
+  "is-gta6-a-100-dollar-game": "/editions",
+  "lucia-and-jason-ending-theories": "/characters",
 };
 
 export const retiredBlog: Record<string, string> = {

@@ -13,7 +13,7 @@ import {
   guideDataCheckedLabel,
 } from "@/lib/guide-data";
 import { AdBreak } from "@/components/AdUnit";
-import { GeneratedArt } from "@/components/GeneratedArt";
+import { adUnitsEnabled } from "@/lib/ads";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Easter Eggs and Secrets",
@@ -21,19 +21,6 @@ export const metadata: Metadata = pageMetadata({
     "Easter eggs and secrets players have found in Grand Theft Auto VI, with where to look and how to trigger them. Only finds reported by multiple outlets are listed.",
   path: "/easter-eggs",
 });
-
-function EggImage({ e }: { e: (typeof easterEggs)[number] }) {
-  return (
-    <figure className="m-0">
-      <div className="relative aspect-video w-full overflow-hidden bg-black">
-        <GeneratedArt seed={e.imagePlace} alt={`Illustration for the ${e.imagePlace} area, where the ${e.name} secret is reported`} />
-      </div>
-      <figcaption className="px-4 pt-2 text-[11px] leading-snug text-muted sm:px-5">
-        Area: {e.imagePlace}. Decorative illustration, not a screenshot of the secret.
-      </figcaption>
-    </figure>
-  );
-}
 
 export default function EasterEggsPage() {
   const open = easterEggs.filter((e) => !e.spoiler);
@@ -82,10 +69,11 @@ export default function EasterEggsPage() {
             {open.map((e, i) => (
 
               <Fragment key={e.slug}>
-                {i > 0 && i % 4 === 0 && <li className="sm:col-span-2"><AdBreak /></li>}              <li key={e.slug} id={e.slug} className="flex flex-col border border-line bg-surface pb-4 sm:pb-5">
-                  <EggImage e={e} />
-                  <div className="px-4 pt-3 sm:px-5">
-                  <h3 className="font-display text-xl text-foreground">{e.name}</h3>
+                {i > 0 && i % 4 === 0 && adUnitsEnabled && <li className="sm:col-span-2"><AdBreak /></li>}
+                <li key={e.slug} id={e.slug} className="flex flex-col border border-line bg-surface pb-4 sm:pb-5">
+                  <div className="px-4 pt-4 sm:px-5">
+                  <p className="text-xs uppercase tracking-wider text-muted">Area: {e.imagePlace}</p>
+                  <h3 className="mt-1 font-display text-xl text-foreground">{e.name}</h3>
                   <p className="mt-1 text-xs uppercase tracking-wider text-teal">
                     Nod to: {e.references}
                   </p>
@@ -113,10 +101,8 @@ export default function EasterEggsPage() {
               <summary className="cursor-pointer font-semibold text-pink">
                 Show story-linked secret
               </summary>
-              <div className="-mx-4 mt-3 sm:-mx-5">
-                <EggImage e={e} />
-              </div>
-              <h3 className="mt-3 font-display text-xl text-foreground">{e.name}</h3>
+              <p className="mt-3 text-xs uppercase tracking-wider text-muted">Area: {e.imagePlace}</p>
+              <h3 className="mt-1 font-display text-xl text-foreground">{e.name}</h3>
               <p className="mt-1 text-xs uppercase tracking-wider text-teal">
                 Nod to: {e.references}
               </p>

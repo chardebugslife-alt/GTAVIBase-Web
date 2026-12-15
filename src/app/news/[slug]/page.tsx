@@ -17,7 +17,6 @@ import {
   faqPageJsonLd,
 } from "@/lib/seo";
 import { news } from "@/lib/data";
-import { GeneratedArt } from "@/components/GeneratedArt";
 
 type Params = { slug: string };
 
@@ -108,10 +107,6 @@ export default async function NewsArticlePage({
           )}
         </header>
 
-        <figure className="relative mt-8 aspect-[16/9] w-full overflow-hidden border border-line bg-black">
-          <GeneratedArt seed={article.title} alt={article.imageAlt} />
-        </figure>
-
         {article.event && !isPastEvent(article.event.startsAt) && (
           <section
             aria-labelledby="premiere-countdown"
@@ -169,18 +164,6 @@ export default async function NewsArticlePage({
               ) : (
                 <p>{paragraph}</p>
               )}
-              {article.figures
-                ?.filter((f) => f.afterParagraph === i + 1)
-                .map((figure) => (
-                  <figure key={figure.src} className="pt-3">
-                    <div className="relative aspect-[16/9] w-full overflow-hidden border border-line bg-black">
-                      <GeneratedArt seed={figure.alt} alt={figure.alt} />
-                    </div>
-                    <figcaption className="mt-3 text-sm leading-relaxed text-faint">
-                      {figure.caption}
-                    </figcaption>
-                  </figure>
-                ))}
             </div>
           ))}
         </div>

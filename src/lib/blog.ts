@@ -209,7 +209,7 @@ const allBlogPosts: BlogPost[] = [
     ],
     related: [
       { href: "/map", label: "Map: Vice City and the state of Leonida" },
-      { href: "/guides", label: "Guides & How-To" },
+      { href: "/how-to", label: "GTA 6 how-to guides" },
       { href: "/characters", label: "Lucia, Jason and the supporting cast" },
     ],
   },
@@ -232,7 +232,7 @@ const allBlogPosts: BlogPost[] = [
       "Drawbridges in Vice City raise for boats in the open world and hold up traffic.",
     ],
     body: [
-      { type: "p", text: "Two weeks before launch, Rockstar dropped 39 new GTA 6 screenshots in its Launch Gallery. It may be the last big look before November 19. Here's what's in them. (For the official announcement itself, see our [news write-up of the Launch Gallery](/news/pre-load-november-10-launch-gallery-justice-score).)" },
+      { type: "p", text: "Two weeks before launch, Rockstar dropped 39 new GTA 6 screenshots in its Launch Gallery. It may be the last big look before November 19. Here's what's in them. (For pre-load and install details, see our [platforms guide](/platforms).)" },
       { type: "h2", text: "The heist" },
       { type: "p", text: "Jason and Lucia make a getaway on dirt bikes, straight through a building, with serious GTA 5 heist energy. Behind them rides a third person in a pink helmet with long silver hair. We don't know who that is yet. Jason also appears to be holding a Tec-9, a weapon we hadn't seen in the marketing until now." },
       { type: "h2", text: "The Rusty Anchor" },
@@ -341,7 +341,7 @@ const allBlogPosts: BlogPost[] = [
     related: [
       { href: "/vehicles", label: "GTA 6 vehicles" },
       { href: "/map", label: "Map" },
-      { href: "/guides", label: "Guides & How-To" },
+      { href: "/how-to", label: "GTA 6 how-to guides" },
     ],
   },
 
@@ -372,7 +372,7 @@ const allBlogPosts: BlogPost[] = [
       { type: "h2", text: "The pushback" },
       { type: "p", text: "Not everyone is on board. Miami-Dade Sheriff Rosie Cordero-Stutz pushed back on a bigger county promotion with one line: \"Miami-Dade County is not Vice City.\" Miami Beach and county law enforcement also turned down promotional deals. You can see why. Miami has spent decades shaking off the image it got from *Miami Vice*." },
       { type: "h2", text: "The creator rush" },
-      { type: "p", text: "Content creators are flocking to Miami to film real spots from the trailers side by side with the game. Whether the city likes it or not, Miami is already the unofficial home of GTA 6. Rockstar is leaning in too, with an official launch festival in Wynwood: see our [GTA VI: The Festival article](/news/gta-vi-the-festival-miami-november-21)." },
+      { type: "p", text: "Content creators are flocking to Miami to film real spots from the trailers side by side with the game. Whether the city likes it or not, Miami is already the unofficial home of GTA 6. Rockstar is leaning in too, with an official launch festival in Wynwood." },
       { type: "p", text: "Is it a cheap gimmick, or the best marketing Rockstar has ever done? Would you go see the sign in person?" },
     ],
     videos: [
@@ -482,7 +482,7 @@ const allBlogPosts: BlogPost[] = [
         ["Snacks and drinks", "~$5"],
         ["**Total**", "**~$485**"],
       ] },
-      { type: "p", text: "Remember the [212 GB install](/blog/gta-6-preload-storage-editions): on a Series S that's more than half the drive, so plan on clearing almost everything else off it." },
+      { type: "p", text: "Remember the [212 GB install](/platforms): on a Series S that's more than half the drive, so plan on clearing almost everything else off it." },
 
       { type: "h2", text: "The ultimate setup: about $2,870" },
       { type: "table", head: ["Item", "Price"], rows: [
@@ -519,7 +519,6 @@ const allBlogPosts: BlogPost[] = [
     related: [
       { href: "/platforms", label: "Platforms and performance" },
       { href: "/editions", label: "Editions & Price" },
-      { href: "/news/grand-theft-auto-vi-collection-rockstar-store", label: "The Rockstar Store GTA VI collection" },
     ],
   },
 
