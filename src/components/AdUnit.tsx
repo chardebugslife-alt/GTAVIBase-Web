@@ -39,12 +39,23 @@ export function AdUnit({
   style,
 }: AdUnitProps) {
   const pushed = useRef(false);
+  const insRef = useRef<HTMLModElement>(null);
 
   useEffect(() => {
-    if (!adUnitsEnabled || !slot || pushed.current) return;
+    const ins = insRef.current;
+    if (!adUnitsEnabled || !slot || !ins || pushed.current) return;
+    // `adsbygoogle.push({})` does not fill the unit that called it: it fills
+    // the first `ins.adsbygoogle` in the page that has no ad yet. Units hidden
+    // at this screen width (the side rails below 1400px) come first in the
+    // page, so they would take the visible units' requests, fail with
+    // "No slot size for availableWidth=0", and leave the last visible units
+    // empty. So the tag only gets its `adsbygoogle` class (set here rather than
+    // in JSX) once it is actually on screen.
+    if (ins.offsetWidth === 0) return;
+    ins.classList.add("adsbygoogle");
+    pushed.current = true;
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
-      pushed.current = true;
     } catch {
       // AdSense throws if the script hasn't loaded yet or an ad blocker is
       // present; failing silently keeps the page fully functional.
@@ -62,7 +73,8 @@ export function AdUnit({
         Advertisement
       </p>
       <ins
-        className="adsbygoogle block"
+        ref={insRef}
+        className="block"
         style={{ display: "block", ...style }}
         data-ad-client={adsConfig.client}
         data-ad-slot={slot}
@@ -120,20 +132,16 @@ export function AdSidebar({
   );
 }
 
-/** Fluid in-article unit that blends into a content column. */
+/**
+ * Responsive display unit inside an article body. The "GTAVIBase in-article"
+ * unit is a display ad (not AdSense's fluid In-article type), so it uses
+ * format="auto"; without its own slot it falls back to the banner unit.
+ */
 export function AdInArticle({ className = "" }: { className?: string }) {
-  // Without a dedicated fluid in-article unit, use the responsive banner unit.
   if (!adsConfig.slots.inArticle) {
     return <AdUnit slot={adsConfig.slots.horizontal} format="horizontal" responsive={false} className={className} style={BANNER_STYLE} />;
   }
-  return (
-    <AdUnit
-      slot={adsConfig.slots.inArticle}
-      format="fluid"
-      layout="in-article"
-      className={className}
-    />
-  );
+  return <AdUnit slot={adsConfig.slots.inArticle} format="auto" className={className} />;
 }
 
 /**

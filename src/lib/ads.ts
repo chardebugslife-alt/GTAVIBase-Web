@@ -11,18 +11,20 @@ export const adsConfig = {
   // Public AdSense publisher id. Hardcoded as the default so ads/verification
   // work on every deploy without env config; override with the env var if needed.
   client: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-9415157129477235",
-  // Slot ids belong to the publisher account that created them. The old
-  // account's units (6000193210, 6989182112) cannot serve under the new
-  // publisher id, so there are no defaults: create units in the new account
-  // and set these env vars before switching NEXT_PUBLIC_ADSENSE_UNITS on.
-  // An empty slot renders nothing. Auto ads need no slot ids.
+  // Display ad units created in the ca-pub-9415157129477235 account. Slot ids
+  // belong to the account that created them: if the publisher id changes,
+  // create new units and replace these. Env vars override; an empty slot
+  // renders nothing.
   slots: {
-    // Responsive display unit for the top-of-page and above-footer banners.
-    horizontal: process.env.NEXT_PUBLIC_ADSENSE_SLOT_HORIZONTAL ?? "",
-    // Tall vertical units for the side of the page.
-    sidebar: process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR ?? "",
-    // Fluid "in-article" units that blend into a content column.
-    inArticle: process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE ?? "",
+    // "GTAVIBase banner": top-of-page, above-footer and between-section
+    // banners.
+    horizontal: process.env.NEXT_PUBLIC_ADSENSE_SLOT_HORIZONTAL || "1419844982",
+    // "GTAVIBase sidebar": the 160px rails beside the content on wide screens.
+    sidebar: process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR || "7551331035",
+    // "GTAVIBase in-article": a responsive display unit inside article
+    // bodies. Created as a display ad, not an In-article (fluid) ad, so it is
+    // rendered with data-ad-format="auto".
+    inArticle: process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE || "3503082848",
   },
 } as const;
 
@@ -36,18 +38,15 @@ export const adsEnabled = adsConfig.client.length > 0;
 /**
  * Whether the hand-placed ad units (<ins> slots) render.
  *
- * Kept separate from `adsEnabled` because an ad unit cannot fill until the
- * site is approved. Before that, every unit is an empty bordered
- * "Advertisement" box with reserved height: a banner above and below every
- * page, two 600px side rails and breaks between sections. A reviewer sees
- * more empty ad frames than content on short pages, which matches AdSense's
- * "ads on screens without publisher content" and "low value content" reasons.
- *
- * Leave this off while the site is under review. Once AdSense approves the
- * site, set NEXT_PUBLIC_ADSENSE_UNITS=on and redeploy.
+ * On since the site was approved (December 2026). Before approval every unit
+ * was an empty bordered "Advertisement" box, which counted against the site
+ * in review, so this stays separate from `adsEnabled`: the loader and
+ * verification tag can run while units are off. Set
+ * NEXT_PUBLIC_ADSENSE_UNITS=off to hide them again (for example while a new
+ * account or site is under review).
  */
 export const adUnitsEnabled =
-  adsEnabled && process.env.NEXT_PUBLIC_ADSENSE_UNITS === "on";
+  adsEnabled && process.env.NEXT_PUBLIC_ADSENSE_UNITS !== "off";
 
 /**
  * Pages that never carry ad units, even after approval: policy, contact and
