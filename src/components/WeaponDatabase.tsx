@@ -2,6 +2,15 @@
 
 import { useMemo, useState } from "react";
 import { weapons } from "@/lib/weapon-stats";
+import { AdBanner } from "@/components/AdUnit";
+import { adUnitsEnabled } from "@/lib/ads";
+
+/**
+ * Phones: a banner after every this many cards. A card is about 355px tall on
+ * a phone, so four of them come to roughly the 1.5 screens of reading the
+ * rest of the site leaves between ads (InContentAds).
+ */
+const AD_EVERY = 4;
 
 const classes = Array.from(new Set(weapons.map((w) => w.cls)));
 const SORTS = [
@@ -46,7 +55,10 @@ export function WeaponDatabase() {
     }`;
 
   return (
-    <div>
+    // The list re-renders as it is sorted and filtered, so InContentAds keeps
+    // out of it: ads it inserted would be left behind in a clump. The list
+    // places its own phone ads instead (AD_EVERY).
+    <div data-no-ads>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <input
           type="search"
@@ -89,7 +101,15 @@ export function WeaponDatabase() {
         {list.length === 0 ? "No weapons match." : `Showing ${list.length} weapon${list.length === 1 ? "" : "s"}.`}
       </p>
       <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {list.map((w) => (
+        {list.flatMap((w, i) => [
+          // Ads are siblings of the cards, keyed by position rather than by
+          // weapon: sorting and filtering move the cards past them, so each ad
+          // keeps its place and is requested once.
+          adUnitsEnabled && i > 0 && i % AD_EVERY === 0 && (
+            <li key={`ad-${i / AD_EVERY}`} className="sm:col-span-2 md:hidden">
+              <AdBanner lazy className="my-5" />
+            </li>
+          ),
           <li key={w.slug} className="border border-line bg-surface">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -117,8 +137,8 @@ export function WeaponDatabase() {
                 {w.rating != null && (<><dt>Rating</dt><dd className="text-right text-foreground">{w.rating}/10</dd></>)}
               </dl>
             </div>
-          </li>
-        ))}
+          </li>,
+        ])}
       </ul>
     </div>
   );

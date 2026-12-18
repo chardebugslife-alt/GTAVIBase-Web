@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { adFreeRoutes, adsConfig, adUnitsEnabled } from "@/lib/ads";
+import { adFreeRoutes, adsConfig, adUnitsEnabled, lazyAdsEnabled } from "@/lib/ads";
 
 declare global {
   interface Window {
@@ -23,6 +23,9 @@ type AdUnitProps = {
   className?: string;
   /** Min height reserves space to avoid layout shift before the ad fills. */
   style?: React.CSSProperties;
+  /** Request the ad only when the slot is about a screen from view. Has no
+   *  effect while `lazyAdsEnabled` is off. */
+  lazy?: boolean;
 };
 
 /**
@@ -37,6 +40,7 @@ export function AdUnit({
   responsive = true,
   className = "",
   style,
+  lazy = false,
 }: AdUnitProps) {
   const pushed = useRef(false);
   const insRef = useRef<HTMLModElement>(null);
@@ -51,16 +55,34 @@ export function AdUnit({
     // "No slot size for availableWidth=0", and leave the last visible units
     // empty. So the tag only gets its `adsbygoogle` class (set here rather than
     // in JSX) once it is actually on screen.
-    if (ins.offsetWidth === 0) return;
-    ins.classList.add("adsbygoogle");
-    pushed.current = true;
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch {
-      // AdSense throws if the script hasn't loaded yet or an ad blocker is
-      // present; failing silently keeps the page fully functional.
+    const fill = () => {
+      if (pushed.current || ins.offsetWidth === 0) return false;
+      ins.classList.add("adsbygoogle");
+      pushed.current = true;
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch {
+        // AdSense throws if the script hasn't loaded yet or an ad blocker is
+        // present; failing silently keeps the page fully functional.
+      }
+      return true;
+    };
+    if (!lazy || !lazyAdsEnabled) {
+      fill();
+      return;
     }
-  }, [slot]);
+    // Long pages can carry dozens of slots on a phone. Requesting each one
+    // only as it nears the screen (one screen ahead) keeps the page fast and
+    // means every ad that loads has a reader about to see it.
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting) && fill()) io.disconnect();
+      },
+      { rootMargin: "100% 0px" },
+    );
+    io.observe(ins);
+    return () => io.disconnect();
+  }, [slot, lazy]);
 
   if (!adUnitsEnabled || !slot) return null;
 
@@ -98,7 +120,13 @@ export function AdUnit({
 const BANNER_STYLE: React.CSSProperties = { minHeight: 100 };
 
 /** Wide, responsive banner — good above the footer or between sections. */
-export function AdBanner({ className = "" }: { className?: string }) {
+export function AdBanner({
+  className = "",
+  lazy = false,
+}: {
+  className?: string;
+  lazy?: boolean;
+}) {
   return (
     <AdUnit
       slot={adsConfig.slots.horizontal}
@@ -106,6 +134,7 @@ export function AdBanner({ className = "" }: { className?: string }) {
       responsive={false}
       className={className}
       style={BANNER_STYLE}
+      lazy={lazy}
     />
   );
 }
@@ -133,11 +162,21 @@ export function AdSidebar({
 }
 
 /**
+ * Hand-placed in-content ads show from tablet width up. On phones they are
+ * hidden and InContentAds places banners at even gaps instead, so the spacing
+ * does not depend on where each page's markup happened to put them. A hidden
+ * unit is never requested (AdUnit skips units with no width).
+ */
+const FROM_TABLET = "hidden md:block";
+
+/**
  * Responsive display unit inside an article body. The "GTAVIBase in-article"
  * unit is a display ad (not AdSense's fluid In-article type), so it uses
  * format="auto"; without its own slot it falls back to the banner unit.
+ * Tablet and desktop only (see FROM_TABLET).
  */
 export function AdInArticle({ className = "" }: { className?: string }) {
+  className = `${FROM_TABLET} ${className}`;
   if (!adsConfig.slots.inArticle) {
     return <AdUnit slot={adsConfig.slots.horizontal} format="horizontal" responsive={false} className={className} style={BANNER_STYLE} />;
   }
@@ -146,10 +185,11 @@ export function AdInArticle({ className = "" }: { className?: string }) {
 
 /**
  * Banner placed between content sections on long pages. Margin lives on the ad
- * itself, so when ads are off the gap disappears with it.
+ * itself, so when ads are off the gap disappears with it. Tablet and desktop
+ * only (see FROM_TABLET).
  */
 export function AdBreak({ className = "" }: { className?: string }) {
-  return <AdBanner className={`my-8 sm:my-12 ${className}`} />;
+  return <AdBanner className={`${FROM_TABLET} my-8 sm:my-12 ${className}`} />;
 }
 
 /** Routes that skip the top-of-page banner (full-viewport tools like the map). */

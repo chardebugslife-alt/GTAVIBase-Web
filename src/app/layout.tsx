@@ -9,6 +9,7 @@ import { ReadingProgress } from "@/components/ReadingProgress";
 import { Analytics } from "@/components/Analytics";
 import { CopyGuard } from "@/components/CopyGuard";
 import { PageBanner } from "@/components/AdUnit";
+import { InContentAds } from "@/components/InContentAds";
 import { adsConfig, adsEnabled } from "@/lib/ads";
 import { siteConfig, absoluteUrl, sameAsProfiles } from "@/lib/site";
 
@@ -156,6 +157,9 @@ export default function RootLayout({
         <main id="main" className="flex-1">
           {children}
         </main>
+
+        {/* Phones: banners between the content at even gaps. */}
+        <InContentAds />
 
         {/* Unobtrusive site-wide banner above the footer. */}
         <PageBanner className="mt-16" />

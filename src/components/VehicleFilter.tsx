@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { setFlowAdsHidden } from "@/components/InContentAds";
 
 type Cls = { slug: string; label: string; count: number };
 
@@ -30,6 +31,10 @@ export function VehicleFilter({ classes }: { classes: Cls[] }) {
       art.hidden = !show;
       if (show) visible += art.querySelectorAll("[data-name]:not([hidden])").length;
     });
+    // Phone ads sit between the cards; with most cards hidden they would
+    // stack up, so they step aside while a filter is on.
+    const list = document.querySelector("[data-vclass]")?.parentElement;
+    if (list) setFlowAdsHidden(list, active !== "all" || term !== "");
     if (status.current)
       status.current.textContent = visible === 0 ? "No vehicles match." : `Showing ${visible} vehicle${visible === 1 ? "" : "s"}.`;
   }, [active, q]);

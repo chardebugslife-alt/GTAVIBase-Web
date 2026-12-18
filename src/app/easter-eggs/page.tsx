@@ -69,7 +69,7 @@ export default function EasterEggsPage() {
             {open.map((e, i) => (
 
               <Fragment key={e.slug}>
-                {i > 0 && i % 4 === 0 && adUnitsEnabled && <li className="sm:col-span-2"><AdBreak /></li>}
+                {i > 0 && i % 4 === 0 && adUnitsEnabled && <li className="hidden sm:col-span-2 md:block"><AdBreak /></li>}
                 <li key={e.slug} id={e.slug} className="flex flex-col border border-line bg-surface pb-4 sm:pb-5">
                   <div className="px-4 pt-4 sm:px-5">
                   <p className="text-xs uppercase tracking-wider text-muted">Area: {e.imagePlace}</p>

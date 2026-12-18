@@ -49,6 +49,18 @@ export const adUnitsEnabled =
   adsEnabled && process.env.NEXT_PUBLIC_ADSENSE_UNITS !== "off";
 
 /**
+ * Whether units marked `lazy` (the evenly spaced phone banners) wait until
+ * they are about a screen from view before requesting an ad.
+ *
+ * Off (December 2026): every unit is requested when the page loads, which is
+ * how AdSense documents its ad code. AdSense policy neither allows nor rules
+ * out deferring the request by hand, so the site does not do it. The cost is
+ * up front: a long page on a phone (the weapons database carries about 50
+ * banners) asks for all of its ads at once. Set to true to defer them again.
+ */
+export const lazyAdsEnabled = false;
+
+/**
  * Pages that never carry ad units, even after approval: policy, contact and
  * trust pages exist for readers and reviewers, not for inventory.
  */

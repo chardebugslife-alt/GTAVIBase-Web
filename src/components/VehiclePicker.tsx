@@ -50,7 +50,9 @@ export function VehiclePicker() {
   }, [w, cls]);
 
   return (
-    <div>
+    // The list re-renders as filters change, so phone ads (InContentAds) stay
+    // out of it rather than drifting between the results.
+    <div data-no-ads>
       <div className="flex flex-wrap gap-2">
         {PRESETS.map((p) => (
           <button
