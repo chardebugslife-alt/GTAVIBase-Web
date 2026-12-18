@@ -205,9 +205,12 @@ export default function RootLayout({
                 __html: `(function(){function s(){if(!window.frames['googlefcPresent']){if(document.body){var i=document.createElement('iframe');i.style='width:0;height:0;border:none;z-index:-1000;left:-1000px;top:-1000px;';i.style.display='none';i.name='googlefcPresent';document.body.appendChild(i);}else{setTimeout(s,0);}}}s();})();`,
               }}
             />
-            {/* Google ad-blocking message (Funding Choices). Static file so the
-                large vendor snippet stays out of the HTML. */}
-            <script async src="/fc-adblock.js" />
+            {/* The ad-blocking recovery snippet is generated per AdSense account
+                (Privacy & messaging -> Ad blocking recovery) and carries that
+                account's signed URLs. The old account's copy was removed when
+                the site moved to ca-pub-9415157129477235; to bring the message
+                back, save the new account's snippet as public/fc-adblock.js
+                and load it here with <script async src="/fc-adblock.js" />. */}
           </>
         )}
       </body>

@@ -10,13 +10,17 @@
 export const adsConfig = {
   // Public AdSense publisher id. Hardcoded as the default so ads/verification
   // work on every deploy without env config; override with the env var if needed.
-  client: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-5492282313844711",
+  client: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-9415157129477235",
+  // Slot ids belong to the publisher account that created them. The old
+  // account's units (6000193210, 6989182112) cannot serve under the new
+  // publisher id, so there are no defaults: create units in the new account
+  // and set these env vars before switching NEXT_PUBLIC_ADSENSE_UNITS on.
+  // An empty slot renders nothing. Auto ads need no slot ids.
   slots: {
-    // "GTAVIBase banner" responsive display unit, used for the top-of-page and
-    // above-footer banners. Hardcoded default so every deploy serves it.
-    horizontal: process.env.NEXT_PUBLIC_ADSENSE_SLOT_HORIZONTAL || "6000193210",
+    // Responsive display unit for the top-of-page and above-footer banners.
+    horizontal: process.env.NEXT_PUBLIC_ADSENSE_SLOT_HORIZONTAL ?? "",
     // Tall vertical units for the side of the page.
-    sidebar: process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR || "6989182112",
+    sidebar: process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR ?? "",
     // Fluid "in-article" units that blend into a content column.
     inArticle: process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE ?? "",
   },
