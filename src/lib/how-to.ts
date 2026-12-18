@@ -6,6 +6,12 @@
  */
 export type HowToStepImage = { src: string; alt: string };
 
+/** A figure in the article body: the hero or a section image (1600px WebP). */
+export type HowToFigure = HowToStepImage & {
+  /** Visible caption, e.g. marking official artwork as Rockstar's. */
+  caption?: string;
+};
+
 export type HowToMethod = {
   id: string;
   heading: string;
@@ -22,6 +28,8 @@ export type HowToSection = {
   heading: string;
   paragraphs?: string[];
   list?: string[];
+  /** Optional figure shown at the end of the section. */
+  image?: HowToFigure;
 };
 
 export type HowToFaq = { question: string; answer: string };
@@ -39,6 +47,8 @@ export type HowToArticle = {
   quickAnswer: string;
   /** Card/OG image (WebP, ~800px wide). */
   thumbnail: HowToStepImage;
+  /** Optional image under the quick answer. */
+  hero?: HowToFigure;
   /** ISO dates. */
   published: string;
   updated: string;
@@ -273,6 +283,169 @@ export const howToArticles: HowToArticle[] = [
         question: "Do you get a parachute in GTA 6 aircraft?",
         answer:
           "Most aircraft equip you with a parachute when you get in. Press A / X in the air to deploy it.",
+      },
+    ],
+  },
+  {
+    slug: "refuel-boats-planes-helicopters",
+    title: "Can You Refuel Boats, Planes, and Helicopters in GTA 6?",
+    seoTitle: "Can You Refuel Boats, Planes & Helicopters in GTA 6?",
+    description:
+      "No: GTA 6 has no way to refuel boats, planes or helicopters, and jerry cans won't help. The save-reload workaround, the boats you own and low-fuel tips.",
+    keywords: [
+      "can you refuel boats in gta 6",
+      "can you refuel planes in gta 6",
+      "can you refuel helicopters in gta 6",
+      "gta 6 refuel boat",
+      "gta 6 refuel plane",
+      "gta 6 refuel helicopter",
+      "how to refuel a boat gta 6",
+      "how to refuel a plane gta 6",
+      "gta 6 boat fuel",
+      "gta 6 aircraft fuel",
+      "gta 6 helicopter fuel",
+      "gta 6 run out of fuel",
+      "gta 6 jerry can refuel",
+      "gta 6 gas station boat",
+      "gta 6 bombora s23 ccs",
+      "gta 6 shitzu squalo",
+      "can you own a boat in gta 6",
+      "gta vi refuel",
+      "gta6 refuel boat",
+    ],
+    quickAnswer:
+      "No. GTA 6's story mode has no way to put fuel in a boat, plane or helicopter. Gas station pumps only offer service to cars and motorcycles, there is no hangar or boat pump that tops anything up, and jerry cans are only for starting fires. The one workaround is to save and reload: the boats you own reappear at their usual spot with a full tank, and some aircraft reset the same way.",
+    thumbnail: {
+      src: "/images/how-to-refuel-thumb.webp",
+      alt: "Dozens of boats rafted together at a party on the water off the Leonida Keys in GTA 6",
+    },
+    hero: {
+      src: "/images/how-to-refuel-boat-party.webp",
+      alt: "Dozens of boats rafted together at a party on the water off the Leonida Keys in GTA 6",
+      caption: "Official GTA VI screenshot (Rockstar Games).",
+    },
+    published: "2026-12-18",
+    updated: "2026-12-18",
+    methods: [
+      {
+        id: "save-and-reload",
+        heading: "The only workaround: save and reload",
+        summary:
+          "Reloading a save puts the boats you own back at their spawn point, repaired and with a full tank, however much fuel you burned.",
+        steps: [
+          "Use one of the boats you own: Jason's Bombora S23 CCS near his safehouse (Chapter 1), or the Shitzu Squalo at Washington Beach (Chapter 4, Ultimate Edition only).",
+          "Save your game.",
+          "Load that save.",
+          "Head back to where the boat spawns. It is waiting there with a fresh tank, no matter how low it was before.",
+        ],
+      },
+    ],
+    sections: [
+      {
+        id: "planes-and-helicopters",
+        heading: "Why you can't refuel planes and helicopters",
+        paragraphs: [
+          "Some stations around Leonida look as if they should serve aircraft, but none of them do. Even if you set a plane or helicopter down next to a gas pump, the Service prompt never appears: it only shows up for cars and motorcycles, so an aircraft can't be refueled or repaired there.",
+          "Airfields are no better. No hangar puts fuel into a plane or helicopter, so once the tank runs low it is time to land and find another way around.",
+          "Reloading a save can bring some aircraft back to where they spawn in their original condition, which is the closest thing to a refill. You still can't keep one: aircraft can't be registered or owned.",
+        ],
+        image: {
+          src: "/images/how-to-refuel-helicopter.webp",
+          alt: "A red and white news helicopter banking over a wooded ridge at sunset in GTA 6",
+          caption: "Official GTA VI screenshot (Rockstar Games).",
+        },
+      },
+      {
+        id: "boats",
+        heading: "Why you can't refuel boats",
+        paragraphs: [
+          "There is no fuel pump for boats anywhere on the map. Tying up at a dock doesn't refill the tank either; that one is a myth.",
+          "Reloading a save is the only reset, and it is most useful for the boats you actually own, because they always return to the same spot.",
+        ],
+        image: {
+          src: "/images/how-to-refuel-speedboat.webp",
+          alt: "A speedboat running toward stilt houses in the Grassrivers, with the Vice City skyline in the distance",
+          caption: "Official GTA VI screenshot (Rockstar Games).",
+        },
+      },
+      {
+        id: "owned-boats",
+        heading: "Which boats do you own in GTA 6?",
+        paragraphs: [
+          "You can't buy or register a boat: only land vehicles such as cars and motorcycles can be registered. The story does give you two boats that are yours without stealing them:",
+        ],
+        list: [
+          "Bombora S23 CCS (Chapter 1): Jason's own boat, near his safehouse.",
+          "Shitzu Squalo (Chapter 4): an Ultimate Edition bonus, waiting at Washington Beach.",
+        ],
+      },
+      {
+        id: "jerry-cans",
+        heading: "Do jerry cans refuel anything?",
+        paragraphs: [
+          "No. In GTA 6 the jerry can is purely for starting fires. It can't refuel a boat or an aircraft, and it can't top up a car or motorcycle either.",
+        ],
+      },
+      {
+        id: "low-fuel-tips",
+        heading: "Tips for flying and sailing on a low tank",
+        list: [
+          "Treat every boat, plane and helicopter as a ride for one trip: when the tank gets low, plan your next vehicle.",
+          "Aircraft climb high, so be careful on a low tank and keep a parachute for a quick exit. Most aircraft give you one when you get in.",
+          "Airstrips and helipads in all six regions have parked planes and helicopters you can take when you need a fresh one.",
+          "Seaplanes can land on water, so you aren't tied to an airstrip when it is time to swap rides.",
+          "Save before a long flight or boat trip, so a reload can put things back if you get stranded.",
+        ],
+        image: {
+          src: "/images/how-to-refuel-seaplane.webp",
+          alt: "A seaplane flying low over the water in the Leonida Keys, with a causeway bridge behind it",
+          caption: "Official GTA VI screenshot (Rockstar Games).",
+        },
+      },
+      {
+        id: "future-updates",
+        heading: "Could an update add refueling?",
+        paragraphs: [
+          "Being unable to refuel boats and aircraft, or to buy them, is one of the complaints players raise most often about GTA 6.",
+          "GTA 5's online mode went on to add a long list of features its story mode never had, so a future GTA 6 Online could do something similar. So far, Rockstar Games hasn't announced any change to fuel or vehicle ownership.",
+          "Everything on this page covers GTA 6's single-player story. An online mode may handle fuel differently.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Can you refuel a boat in GTA 6?",
+        answer:
+          "No. No pump refuels boats and docking doesn't refill the tank. The only reset is reloading a save, which puts the boats you own back at their spawn point with a full tank.",
+      },
+      {
+        question: "Can you refuel a plane or helicopter in GTA 6?",
+        answer:
+          "No. Gas pumps only offer the Service option to cars and motorcycles, and no hangar refuels aircraft. Reloading a save can return some aircraft to their original condition.",
+      },
+      {
+        question: "Can you use a jerry can to refuel in GTA 6?",
+        answer:
+          "No. Jerry cans only start fires. They can't refuel boats, aircraft, cars or motorcycles.",
+      },
+      {
+        question: "Can you land a helicopter at a gas station to refuel it?",
+        answer:
+          "You can land there, but the pump won't offer the Service option, so the helicopter can't be refueled or repaired.",
+      },
+      {
+        question: "Does docking a boat refuel it in GTA 6?",
+        answer: "No, that is a myth. Docking does nothing for the tank.",
+      },
+      {
+        question: "Can you own a boat or plane in GTA 6?",
+        answer:
+          "You can't buy or register boats or aircraft; only cars and motorcycles can be registered. The story does give you two boats: Jason's Bombora S23 CCS in Chapter 1 and, with the Ultimate Edition, the Shitzu Squalo in Chapter 4.",
+      },
+      {
+        question: "Will GTA 6 add a way to refuel boats and aircraft?",
+        answer:
+          "Rockstar Games hasn't announced one. A future online mode could add it, much as GTA Online added features to GTA 5, but nothing is confirmed.",
       },
     ],
   },

@@ -9,9 +9,28 @@ import { RelatedLinks } from "@/components/RelatedLinks";
 import { AdBreak } from "@/components/AdUnit";
 import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { absoluteUrl, editorial } from "@/lib/site";
-import { howToArticles, getHowToArticle } from "@/lib/how-to";
+import { howToArticles, getHowToArticle, type HowToFigure } from "@/lib/how-to";
 
 type Params = { slug: string };
+
+function Figure({ image, priority = false }: { image: HowToFigure; priority?: boolean }) {
+  return (
+    <figure className="mt-6 max-w-3xl">
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={1600}
+        height={900}
+        sizes="(min-width: 768px) 768px, 100vw"
+        priority={priority}
+        className="h-auto w-full rounded-xl border border-white/10"
+      />
+      {image.caption && (
+        <figcaption className="mt-2 text-sm text-muted">{image.caption}</figcaption>
+      )}
+    </figure>
+  );
+}
 
 export function generateStaticParams(): Params[] {
   return howToArticles.map((a) => ({ slug: a.slug }));
@@ -69,7 +88,7 @@ export default async function HowToArticlePage({
     dateModified: a.updated,
     keywords: a.keywords.join(", "),
     inLanguage: "en",
-    image: absoluteUrl(a.thumbnail.src),
+    image: (a.hero ? [a.hero.src, a.thumbnail.src] : [a.thumbnail.src]).map(absoluteUrl),
     thumbnailUrl: absoluteUrl(a.thumbnail.src),
     about: { "@type": "VideoGame", name: "Grand Theft Auto VI" },
     author: { "@type": "Organization", name: editorial.author },
@@ -132,6 +151,7 @@ export default async function HowToArticlePage({
           >
             <strong>Quick answer:</strong> {a.quickAnswer}
           </p>
+          {a.hero && <Figure image={a.hero} priority />}
         </header>
 
         {a.methods.map((m) => (
@@ -194,6 +214,7 @@ export default async function HowToArticlePage({
                 ))}
               </ul>
             )}
+            {sec.image && <Figure image={sec.image} />}
           </section>
         ))}
 

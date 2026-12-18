@@ -7,6 +7,7 @@ import { videoGameJsonLd, videoObjectJsonLd } from "@/lib/seo";
 import { gameFacts } from "@/lib/site";
 import { blogPosts } from "@/lib/blog";
 import { itemLocations } from "@/lib/locations";
+import { howToArticles } from "@/lib/how-to";
 import {
   characters,
   faqs,
@@ -55,6 +56,15 @@ const latestArticles = [...news]
 
 /** Mixed "latest content" cards from guides, blog and community. */
 const latestContent = [
+  ...howToArticles.map((a) => ({
+    href: `/how-to/${a.slug}`,
+    title: a.title,
+    label: "How-to",
+    date: a.published,
+    image: a.thumbnail.src,
+    alt: a.thumbnail.alt,
+    remote: false,
+  })),
   ...itemLocations.map((l) => ({
     href: `/locations/${l.slug}`,
     title: l.name + " location",
