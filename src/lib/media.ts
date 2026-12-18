@@ -27,3 +27,20 @@ export function media(originalUrl: string): string {
   const key = map[originalUrl];
   return MEDIA_BASE && key ? `${MEDIA_BASE}/${key}` : originalUrl;
 }
+
+/** Every object key in the bucket that has a local thumbnail. */
+const thumbKeys = new Set(Object.values(map));
+
+/**
+ * Small local copy of a bucket image for cards and tiles: a 640px WebP in
+ * `public/images/art`, built by `scripts/make-art-thumbs.sh`.
+ *
+ * The bucket originals are 1600-2560px and 150-450 KB each, and next/image is
+ * served unoptimized on this deployment, so a grid of originals would ship
+ * several megabytes. Anything without a thumbnail is returned unchanged.
+ */
+export function mediaThumb(src: string): string {
+  if (!MEDIA_BASE || !src.startsWith(`${MEDIA_BASE}/`)) return src;
+  const key = src.slice(MEDIA_BASE.length + 1);
+  return thumbKeys.has(key) ? `/images/art/${key.replace(/\//g, "-")}` : src;
+}

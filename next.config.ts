@@ -176,6 +176,12 @@ const nextConfig: NextConfig = {
         pathname: "/h1rqp7q66d54/**",
       },
       {
+        // Thumbnails of our own YouTube videos (item-location cards).
+        protocol: "https",
+        hostname: "i.ytimg.com",
+        pathname: "/vi/**",
+      },
+      {
         // GTA VI stills from Red Bull's vehicle roundup, credited and linked
         // on /vehicles. The underlying imagery is Rockstar's.
         protocol: "https",

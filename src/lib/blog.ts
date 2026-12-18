@@ -74,6 +74,9 @@ export type BlogPost = {
   sources?: BlogSource[];
   /** Internal links to the factual pillars this post relates to. */
   related?: { href: string; label: string }[];
+  /** Card image (official artwork or our own screenshot) and what it shows. */
+  image?: string;
+  imageAlt?: string;
 };
 
 /** Author of every blog post: the creator behind the site's YouTube channel. */
@@ -86,10 +89,13 @@ export const IMAGE_CREDIT =
   "Image and footage credit: Rockstar Games (trailers, screenshots and press media), unless stated otherwise.";
 
 import { retiredBlog } from "./retired";
+import { mediaKey } from "./media";
 
 const allBlogPosts: BlogPost[] = [
   {
     slug: "gta-6-map-guide-leonida",
+    image: mediaKey("vi/mount_kalaga_national_park_04.webp"),
+    imageAlt: "A road winding between two green hillsides in Mount Kalaga National Park",
     title: "GTA 6 Map Guide: Leonida, Region by Region",
     seoTitle: "GTA 6 Map Guide: Every Leonida Region",
     summary:
@@ -216,6 +222,8 @@ const allBlogPosts: BlogPost[] = [
 
   {
     slug: "gta-6-final-reveal-39-screenshots",
+    image: mediaKey("vi/vice_city_09.webp"),
+    imageAlt: "A blue sedan and dirt bikes under a mural-painted overpass in Vice City",
     title: "GTA 6: The Final Reveal, Every New Screenshot Broken Down",
     seoTitle: "GTA 6 Launch Gallery: 39 Screenshots",
     summary:
@@ -275,6 +283,8 @@ const allBlogPosts: BlogPost[] = [
 
   {
     slug: "gta-6-preview-gameplay-details",
+    image: mediaKey("vi/leonida_keys_02.webp"),
+    imageAlt: "A woman on a mobility scooter, a cyclist and an iguana on a busy roadside in the Leonida Keys",
     title: "What GTA 6's Previews Revealed: Car Trackers, POACH and a Slower Sun",
     seoTitle: "GTA 6 Previews: Car Trackers and POACH",
     summary:
@@ -347,6 +357,8 @@ const allBlogPosts: BlogPost[] = [
 
   {
     slug: "miami-vice-city-gta-6-marketing",
+    image: mediaKey("news/k4ak9okk485712-81e58e08.webp"),
+    imageAlt: "The Vice City skyline across the bay, with boats and a beach in the foreground",
     title: "Miami Is Turning Into Vice City Before GTA 6 Launches",
     seoTitle: "GTA 6: Miami Is Turning Into Vice City",
     summary:
@@ -457,6 +469,8 @@ const allBlogPosts: BlogPost[] = [
 
   {
     slug: "gta-6-setup-and-merch",
+    image: mediaKey("news/759875393o5253-999a13ef.webp"),
+    imageAlt: "The GTA VI collection from the Rockstar Store: T-shirts, caps, tote bags and stickers",
     title: "The GTA 6 Setup and Merch: $485 Budget, $2,870 Ultimate, and a $400 Box With No Game",
     seoTitle: "GTA 6 Setup and Merch: $485 vs $2,870",
     summary:

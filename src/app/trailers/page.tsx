@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { AdRails } from "@/components/AdRails";
 import { JsonLd } from "@/components/JsonLd";
@@ -13,7 +14,6 @@ import {
 } from "@/lib/seo";
 import { trailers, trailerFaqs } from "@/lib/data";
 import { AdBreak } from "@/components/AdUnit";
-import { GeneratedArt } from "@/components/GeneratedArt";
 
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Trailer: Every Official GTA VI Trailer",
@@ -134,10 +134,12 @@ export default function TrailersPage() {
                   <div
                     className="group absolute inset-0 block h-full w-full"
                   >
-                    <GeneratedArt seed={t.title} alt={`${t.title} — trailer cover`} />
+                    {/* Full-size original: this card is up to 1064px wide, past
+                        what the 640px card thumbnails are made for. */}
+                    <Image src={t.thumbnail} alt={`${t.title}: official cover art`} fill unoptimized sizes="(max-width: 1120px) 100vw, 1064px" className="object-cover" />
                     <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                     <span className="absolute bottom-4 left-4 rounded-full bg-white/95 px-4 py-2 text-[13px] font-medium text-foreground">
-                      Official trailer still
+                      Official cover art
                     </span>
                   </div>
                 ) : (

@@ -9,7 +9,7 @@
 
 import { retiredNews, retiredCommunity } from "./retired";
 import type { NavItem } from "@/lib/site";
-import { media } from "@/lib/media";
+import { media, mediaKey } from "@/lib/media";
 import { update1003Notes, type PatchNoteSection } from "@/lib/update-notes";
 
 export type Character = {
@@ -1943,6 +1943,9 @@ export type CommunityPost = {
   moreLinks?: CommunityLink[];
   /** Optional internal cross-links to factual guide pages on this site. */
   related?: NavItem[];
+  /** Card image (official artwork) and what it shows. */
+  image?: string;
+  imageAlt?: string;
   /**
    * How solid the evidence behind this post is, in one line. Surfaced beside
    * the post on the community index so readers can weigh a claim before
@@ -2053,6 +2056,8 @@ const allCommunity: CommunityPost[] = [
   },
   {
     slug: "trailer-2-hidden-details",
+    image: mediaKey("news/3928aaa9471o3a-87db5089.webp"),
+    imageAlt: "Key art of Lucia and Jason holding pistols on a Vice City dock",
     category: "breakdowns",
     date: "2026-06-15",
     dateLabel: "June 15, 2026",
@@ -2271,6 +2276,8 @@ const allCommunity: CommunityPost[] = [
   },
   {
     slug: "gta-6-radio-stations-and-podcasts",
+    image: mediaKey("vi/real_dimez_02.webp"),
+    imageAlt: "Real Dimez dancing on a car roof at a night-time street party while the crowd films them",
     category: "industry-watch",
     evidence:
       "Announced by Rockstar on October 8; host details are as reported by the press.",
@@ -2554,6 +2561,8 @@ const allCommunity: CommunityPost[] = [
   },
   {
     slug: "gta-online-after-gta-6",
+    image: mediaKey("vi/ambrosia_01.webp"),
+    imageAlt: "A biker gang in matching leather vests riding together down a road in Ambrosia",
     category: "industry-watch",
     evidence:
       "Take-Two statements are on the record; any new online mode is unannounced.",
@@ -2669,6 +2678,8 @@ const allCommunity: CommunityPost[] = [
   },
   {
     slug: "gta-6-soundtrack-songs-and-album",
+    image: mediaKey("news/k4a8955a93o747-e47c0776.webp"),
+    imageAlt: "Cover art for Grand Theft Auto VI: The Album, listing its artists",
     category: "industry-watch",
     evidence:
       "Album and score are officially announced; per-scene song lists are compiled by the press and vary slightly.",

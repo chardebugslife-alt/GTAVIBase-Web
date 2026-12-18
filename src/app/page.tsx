@@ -21,7 +21,6 @@ import {
 import { mediaKey } from "@/lib/media";
 import { AdBreak } from "@/components/AdUnit";
 import { PhotoOrArt } from "@/components/PhotoOrArt";
-import { GeneratedArt } from "@/components/GeneratedArt";
 
 const categoryBySlug = Object.fromEntries(
   communityCategories.map((c) => [c.slug, c]),
@@ -29,23 +28,23 @@ const categoryBySlug = Object.fromEntries(
 
 /** Two large feature cards under the hero heading, side by side. */
 const featureCards = [
-  { href: "/map", title: "Map", blurb: "Explore the interactive map of Leonida.", image: places[1].image, alt: places[1].imageAlt },
+  { href: "/map", title: "Map", blurb: "Explore the interactive map of Leonida.", image: "/images/map-hero.webp", alt: places[1].imageAlt },
   { href: "/how-to", title: "How-To Guides", blurb: "Step by step, with our own in-game screenshots.", image: "/images/how-to-hero.webp", alt: "Driver holding the in-game phone with the Scooter Bros app open, the first step of repairing a vehicle in GTA 6" },
 ];
 
 /** 16:9 image tiles linking to each section. */
 const tiles = [
-  { href: "/map", title: "Map", image: places[2].image, alt: places[2].imageAlt },
+  { href: "/map", title: "Map", image: mediaKey("vi/vice_city_03.webp"), alt: "Vice City from above: hotels, apartment towers and palm-lined streets beside a rooftop basketball court" },
   { href: "/money", title: "Money Methods", image: "/images/money-van-duplication-step-6.webp", alt: "GTA 6 character carrying two bags of cash with the balance doubled to $57,600" },
   { href: "/missions", title: "Missions", image: vehicleRoundup[5].image, alt: vehicleRoundup[5].imageAlt },
-  { href: "/strangers-and-freaks", title: "Strangers & Freaks", image: mediaKey("vi/port_gellhorn_01.webp"), alt: "Official GTA VI screenshot of Port Gellhorn" },
+  { href: "/strangers-and-freaks", title: "Strangers & Freaks", image: mediaKey("vi/grassrivers_01.webp"), alt: "Three sunburnt Grassrivers locals with rifles lounging by an airboat next to a dead alligator" },
   { href: "/weapons", title: "Weapons", image: "/images/weapons/556-assault-rifle.webp", alt: "The 556 Assault Rifle from GTA 6's weapon database" },
   { href: "/vehicles", title: "Vehicles", image: "/images/vehicles/pegassi-tempesta.webp", alt: "Pegassi Tempesta supercar in GTA 6" },
   { href: "/characters", title: "Characters", image: characters[0].image, alt: characters[0].imageAlt },
-  { href: "/easter-eggs", title: "Easter Eggs", image: places[3].image, alt: places[3].imageAlt },
-  { href: "/trailers", title: "Trailers", image: trailers[1].thumbnail, alt: `${trailers[1].title} official still` },
+  { href: "/easter-eggs", title: "Easter Eggs", image: mediaKey("vi/leonida_keys_04.webp"), alt: "Divers and a sea turtle exploring a coral-covered wreck off the Leonida Keys" },
+  { href: "/trailers", title: "Trailers", image: trailers[1].thumbnail, alt: "Key art for GTA VI: An Extended Look, with Jason and Lucia in bandanas outside a gas station" },
   { href: "/editions", title: "Editions & Price", image: editions[0].image, alt: `${editions[0].name} artwork` },
-  { href: "/release-date", title: "Release Date", image: trailers[0].thumbnail, alt: `${trailers[0].title} official still` },
+  { href: "/release-date", title: "Release Date", image: trailers[0].thumbnail, alt: "GTA VI key art of Jason and Lucia by a red car, dated November 19, 2026" },
   { href: "/cheats", title: "Cheats", image: vehicleRoundup[6].image, alt: vehicleRoundup[6].imageAlt },
 ];
 
@@ -62,6 +61,7 @@ const latestContent = [
     label: "Item location",
     date: l.updated,
     image: `https://i.ytimg.com/vi/${l.youtubeId}/hqdefault.jpg`,
+    alt: `Thumbnail of our video showing the ${l.name} location`,
     remote: true,
   })),
   ...blogPosts.map((p) => ({
@@ -69,7 +69,8 @@ const latestContent = [
     title: p.title,
     label: "Blog",
     date: p.date,
-    image: places[0].image,
+    image: p.image ?? places[0].image,
+    alt: p.imageAlt ?? places[0].imageAlt,
     remote: false,
   })),
   ...community.map((p) => ({
@@ -77,7 +78,8 @@ const latestContent = [
     title: p.title,
     label: categoryBySlug[p.category].label,
     date: p.date,
-    image: places[2].image,
+    image: p.image ?? places[2].image,
+    alt: p.imageAlt ?? places[2].imageAlt,
     remote: false,
   })),
 ]
@@ -195,7 +197,7 @@ export default function Home() {
             {latestArticles.map((a) => (
               <Link key={a.slug} href={`/news/${a.slug}`} className="group grid grid-cols-[132px_minmax(0,1fr)] items-start gap-4 sm:grid-cols-[160px_minmax(0,1fr)]">
                 <span className="relative block aspect-video w-full overflow-hidden bg-surface">
-                  <GeneratedArt seed={a.title} alt={a.imageAlt} />
+                  <PhotoOrArt src={a.image} seed={a.title} alt={a.imageAlt} sizes="160px" />
                 </span>
                 <span className="grid gap-1.5">
                   <span className="text-[17px] font-semibold leading-[1.3] tracking-[-0.02em] group-hover:text-accent-deep">
@@ -216,9 +218,9 @@ export default function Home() {
           <SectionHead id="content-heading" title="Latest GTA 6 content" />
           <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-7 lg:grid-cols-4">
             {latestContent.map((c) => (
-              <Link key={c.href} href={c.href} className="group grid gap-2">
+              <Link key={c.href} href={c.href} className="group grid content-start gap-2">
                 <span className="relative block aspect-video w-full overflow-hidden bg-surface">
-                  <PhotoOrArt src={c.image} seed={c.title} sizes="264px" />
+                  <PhotoOrArt src={c.image} seed={c.title} alt={c.alt} sizes="(max-width: 1024px) 50vw, 264px" />
                 </span>
                 <span className="eyebrow-sm text-accent-deep">{c.label}</span>
                 <span className="text-[16px] font-semibold leading-[1.3] tracking-[-0.02em] group-hover:text-accent-deep">
@@ -289,7 +291,7 @@ export default function Home() {
             What is GTA VI?
           </h2>
           <p className="serif mt-6 text-xl leading-[1.68] text-body">
-            Grand Theft Auto VI is the next entry in Rockstar Games&rsquo;
+            Grand Theft Auto VI is the latest entry in Rockstar Games&rsquo;
             record-breaking open-world series — and the first mainline game since
             Grand Theft Auto V in 2013. It returns to a modern, reimagined Vice
             City within the fictional state of Leonida.
