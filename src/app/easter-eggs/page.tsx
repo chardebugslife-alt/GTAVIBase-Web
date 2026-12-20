@@ -51,9 +51,9 @@ export default function EasterEggsPage() {
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             Players have been combing Leonida since launch. This is the list of
             finds that more than one outlet has reported, with where to look and
-            what to do. Rockstar has confirmed none of them, and we checked them
-            on {guideDataCheckedLabel} without playing the game ourselves, so
-            locations can be off.
+            what to do. Rockstar has confirmed none of them. We checked the list
+            against published reports on {guideDataCheckedLabel} and have not
+            tried every find in the game ourselves, so locations can be off.
           </p>
           <SpoilerNotice>
             Most entries are standalone jokes. Anything tied to the story sits in

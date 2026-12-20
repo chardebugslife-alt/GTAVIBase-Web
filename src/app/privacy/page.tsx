@@ -323,8 +323,8 @@ export default function PrivacyPage() {
               Where your data is processed
             </h2>
             <p className="mt-3">
-              Our providers — Google and Vercel — operate globally, so data may
-              be processed outside the EEA and the UK, including in the United
+              Our providers — Google and Cloudflare, which hosts this site —
+              operate globally, so data may be processed outside the EEA and the UK, including in the United
               States. These transfers rely on the safeguards those providers put
               in place, such as the EU&ndash;US Data Privacy Framework and the
               European Commission&rsquo;s standard contractual clauses.
