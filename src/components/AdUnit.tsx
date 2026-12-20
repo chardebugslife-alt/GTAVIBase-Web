@@ -68,8 +68,15 @@ export function AdUnit({
       return true;
     };
     if (!lazy || !lazyAdsEnabled) {
-      fill();
-      return;
+      if (fill()) return;
+      // No width yet: hidden at this screen size, or not laid out. Ask for the
+      // ad the moment the slot appears (window widened, phone rotated) instead
+      // of leaving it empty for the rest of the visit.
+      const ro = new ResizeObserver(() => {
+        if (fill()) ro.disconnect();
+      });
+      ro.observe(ins);
+      return () => ro.disconnect();
     }
     // Long pages can carry dozens of slots on a phone. Requesting each one
     // only as it nears the screen (one screen ahead) keeps the page fast and
@@ -200,6 +207,11 @@ const NO_TOP_BANNER_ROUTES = ["/map"];
  * above the footer on every page. Full-viewport pages such as the interactive
  * map skip the top one so the map stays flush under the header; they still
  * show the footer banner.
+ *
+ * The layout stays mounted while readers move between pages, and a unit asks
+ * for one ad in its lifetime. Keying the banner by path gives each page view a
+ * new unit with its own request. Without it, the first page's answer stuck for
+ * the whole visit: one unfilled request hid the banner on every later page.
  */
 export function PageBanner({
   className = "",
@@ -214,7 +226,7 @@ export function PageBanner({
   if (position === "top" && NO_TOP_BANNER_ROUTES.some(matches)) return null;
   return (
     <div className="mx-auto w-full max-w-6xl px-5">
-      <AdBanner className={className} />
+      <AdBanner key={pathname} className={className} />
     </div>
   );
 }
