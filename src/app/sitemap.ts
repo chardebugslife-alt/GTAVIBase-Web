@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
   );
   // Legal/about pages are edited rarely; bump this when they change.
-  const staticPagesUpdated = new Date("2026-07-03");
+  const staticPagesUpdated = new Date("2026-12-20");
 
   const pages: MetadataRoute.Sitemap = [...mainNav, ...guideNav].map((item) => ({
     url: absoluteUrl(item.href),

@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const CONTACT_EMAIL = "valoriteuk@gmail.com";
-const LAST_UPDATED = "August 19, 2026";
+const LAST_UPDATED = "December 20, 2026";
 
 /**
  * Legal identity of the data controller, which GDPR Article 13(1)(a) requires a
@@ -111,10 +111,33 @@ export default function PrivacyPage() {
             </h2>
             <p className="mt-3">
               We use Google Analytics 4 to measure which pages are read and how
-              the site performs. It runs under Google Consent Mode: until you
-              consent, analytics storage is denied, so no analytics cookies are
-              set and only cookieless, aggregated pings are sent. We do not use
-              analytics data to build advertising profiles of you.
+              the site performs. We do not use analytics data to build
+              advertising profiles of you. It runs under Google Consent Mode,
+              and what happens by default depends on where you are:
+            </p>
+            <ul className="mt-4 space-y-2">
+              {[
+                "In the EEA, the UK and Switzerland, analytics storage is denied until you consent, so no analytics cookies are set and only cookieless pings are sent.",
+                "Everywhere else, analytics storage is allowed by default, so Google Analytics sets cookies when you visit.",
+              ].map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pink" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4">
+              Wherever you are, you can block these cookies in your browser
+              settings or install Google&rsquo;s{" "}
+              <a
+                href="https://tools.google.com/dlpage/gaoptout"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-pink hover:underline"
+              >
+                Analytics opt-out add-on
+              </a>
+              .
             </p>
           </section>
 
@@ -126,6 +149,10 @@ export default function PrivacyPage() {
               This site is supported by advertising served through Google
               AdSense. Third-party vendors, including Google, use cookies to
               serve ads based on your prior visits to this and other websites.
+              In the EEA, the UK and Switzerland this depends on your consent,
+              as described in the next section. Everywhere else, advertising
+              cookies and personalised ads are allowed by default, and you can
+              opt out using the links below.
             </p>
             <ul className="mt-4 space-y-2">
               {[
@@ -214,8 +241,9 @@ export default function PrivacyPage() {
                   We have not yet enabled a consent message on this site, so we
                   do not currently ask for or record your consent to
                   personalised advertising. Because consent is what personalised
-                  advertising depends on, we instead signal to Google that
-                  consent has <em>not</em> been given, for every visitor:
+                  advertising depends on in the EEA, the UK and Switzerland, we
+                  instead signal to Google that consent has <em>not</em> been
+                  given for visitors from these regions:
                 </p>
                 <ul className="mt-4 space-y-2">
                   {[

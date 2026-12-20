@@ -11,6 +11,7 @@ import { CopyGuard } from "@/components/CopyGuard";
 import { PageBanner } from "@/components/AdUnit";
 import { InContentAds } from "@/components/InContentAds";
 import { adsConfig, adsEnabled } from "@/lib/ads";
+import { consentDefaultScript } from "@/lib/consent";
 import { siteConfig, absoluteUrl, sameAsProfiles } from "@/lib/site";
 
 // Instrument Sans carries headings and UI. Both faces are variable, so weights
@@ -166,16 +167,14 @@ export default function RootLayout({
 
         <Footer />
 
-        {/* Google Consent Mode v2 defaults — must run BEFORE the AdSense loader
-            (guaranteed by beforeInteractive vs. the loader's lazyOnload). Every
-            consent signal defaults to "denied", so AdSense serves only
-            non-personalized, cookieless ads until a certified CMP updates
-            consent. NOTE: this is the code-side foundation; a Google-certified
-            CMP (configure "Privacy & messaging" in AdSense) is still required to
-            actually collect EEA/UK consent and call gtag('consent','update'). */}
+        {/* Google Consent Mode v2 defaults — must run BEFORE any Google tag
+            (guaranteed by beforeInteractive). Consent starts as denied in the
+            EEA, UK and Switzerland, where the AdSense consent message
+            ("Privacy & messaging") asks for it and then updates it, and as
+            granted everywhere else. Regions and reasoning: src/lib/consent.ts. */}
         {adsEnabled && (
           <Script id="google-consent-default" strategy="beforeInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});`}
+            {consentDefaultScript}
           </Script>
         )}
 
