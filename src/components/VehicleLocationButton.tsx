@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { SiteImage } from "@/components/SiteImage";
 
 /** "Location" button that opens a dialog with the vehicle's location screenshot. */
 export function VehicleLocationButton({
@@ -52,7 +52,7 @@ export function VehicleLocationButton({
             </div>
             <div className="grid gap-3">
               {images.map((img) => (
-                <Image
+                <SiteImage
                   key={img.src}
                   src={img.src}
                   alt={img.alt}

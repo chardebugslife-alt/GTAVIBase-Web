@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AdRails } from "@/components/AdRails";
 import Link from "next/link";
-import Image from "next/image";
+import { SiteImage } from "@/components/SiteImage";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqGrid } from "@/components/FaqGrid";
@@ -17,12 +17,12 @@ type Params = { slug: string };
 function Figure({ image, priority = false }: { image: HowToFigure; priority?: boolean }) {
   return (
     <figure className="mt-6 max-w-3xl">
-      <Image
+      <SiteImage
         src={image.src}
         alt={image.alt}
         width={1600}
         height={900}
-        sizes="(min-width: 768px) 768px, 100vw"
+        sizes="(min-width: 808px) 768px, calc(100vw - 40px)"
         priority={priority}
         className="h-auto w-full rounded-xl border border-white/10"
       />
@@ -175,12 +175,12 @@ export default async function HowToArticlePage({
                   <li key={s}>
                     {s}
                     {img && (
-                      <Image
+                      <SiteImage
                         src={img.src}
                         alt={img.alt}
                         width={2000}
                         height={1133}
-                        sizes="(min-width: 768px) 768px, 100vw"
+                        sizes="(min-width: 808px) 768px, calc(100vw - 40px)"
                         priority={i === 0}
                         className="mt-3 h-auto w-full rounded-xl border border-white/10"
                       />

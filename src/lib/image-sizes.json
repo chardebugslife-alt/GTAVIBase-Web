@@ -1,0 +1,270 @@
+{
+  "/images/how-to-helicopters-planes-thumb.webp": {
+    "width": 800,
+    "sizes": [
+      480
+    ]
+  },
+  "/images/how-to-hero.webp": {
+    "width": 1200,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-jet-ski-dog-island.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-jet-ski-dog-open-water.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-jet-ski-dog-riding-thumb.webp": {
+    "width": 800,
+    "sizes": [
+      480
+    ]
+  },
+  "/images/how-to-jet-ski-dog-riding.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-jet-ski-dog-sunglasses.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-refuel-boat-party.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-refuel-helicopter.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-refuel-seaplane.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-refuel-speedboat.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-refuel-thumb.webp": {
+    "width": 800,
+    "sizes": [
+      480
+    ]
+  },
+  "/images/how-to-repair-scooter-bros-step-1.webp": {
+    "width": 2900,
+    "sizes": [
+      480,
+      800,
+      1080,
+      1600
+    ]
+  },
+  "/images/how-to-repair-scooter-bros-step-2.webp": {
+    "width": 2900,
+    "sizes": [
+      480,
+      800,
+      1080,
+      1600
+    ]
+  },
+  "/images/how-to-repair-scooter-bros-step-3.webp": {
+    "width": 2900,
+    "sizes": [
+      480,
+      800,
+      1080,
+      1600
+    ]
+  },
+  "/images/how-to-repair-scooter-bros-step-4.webp": {
+    "width": 2900,
+    "sizes": [
+      480,
+      800,
+      1080,
+      1600
+    ]
+  },
+  "/images/how-to-repair-scooter-bros-step-5.webp": {
+    "width": 2900,
+    "sizes": [
+      480,
+      800,
+      1080,
+      1600
+    ]
+  },
+  "/images/how-to-repair-vehicle-thumb.webp": {
+    "width": 800,
+    "sizes": [
+      480
+    ]
+  },
+  "/images/map-hero.webp": {
+    "width": 1200,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/money-methods.webp": {
+    "width": 1672,
+    "sizes": [
+      480,
+      800,
+      1080,
+      1600
+    ]
+  },
+  "/images/money-van-duplication-step-1.webp": {
+    "width": 2900,
+    "sizes": [
+      480,
+      800,
+      1080,
+      1600
+    ]
+  },
+  "/images/money-van-duplication-step-2.webp": {
+    "width": 2900,
+    "sizes": [
+      480,
+      800,
+      1080,
+      1600
+    ]
+  },
+  "/images/money-van-duplication-step-3.webp": {
+    "width": 2900,
+    "sizes": [
+      480,
+      800,
+      1080,
+      1600
+    ]
+  },
+  "/images/money-van-duplication-step-4.webp": {
+    "width": 2900,
+    "sizes": [
+      480,
+      800,
+      1080,
+      1600
+    ]
+  },
+  "/images/money-van-duplication-step-5.webp": {
+    "width": 2900,
+    "sizes": [
+      480,
+      800,
+      1080,
+      1600
+    ]
+  },
+  "/images/money-van-duplication-step-6.webp": {
+    "width": 2900,
+    "sizes": [
+      480,
+      800,
+      1080,
+      1600
+    ]
+  },
+  "/images/vehicle-locations/lapwing-silver-bullet-mallard-card.webp": {
+    "width": 1000,
+    "sizes": [
+      480,
+      800
+    ]
+  },
+  "/images/vehicle-locations/lapwing-silver-bullet-mallard-map.webp": {
+    "width": 3840,
+    "sizes": [
+      480,
+      800,
+      1080,
+      1600
+    ]
+  },
+  "/images/vehicles/benefactor-dubsta.webp": {
+    "width": 1200,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/vehicles/benefactor-schafter-s.webp": {
+    "width": 1200,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/vehicles/obey-tailgater-s.webp": {
+    "width": 1200,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/vehicles/pegassi-tempesta.webp": {
+    "width": 1200,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/vehicles/pfister-astron.webp": {
+    "width": 1200,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  }
+}

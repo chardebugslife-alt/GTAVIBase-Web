@@ -3,7 +3,7 @@ import { AdRails } from "@/components/AdRails";
 import { Fragment } from "react";
 import Link from "next/link";
 import { Analysis } from "@/components/Analysis";
-import Image from "next/image";
+import { SiteImage } from "@/components/SiteImage";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
@@ -141,12 +141,12 @@ export default function MoneyPage() {
                     <li key={s}>
                       {s}
                       {img && (
-                        <Image
+                        <SiteImage
                           src={img.src}
                           alt={img.alt}
                           width={2000}
                           height={1133}
-                          sizes="(min-width: 768px) 768px, 100vw"
+                          sizes="(min-width: 808px) 768px, calc(100vw - 40px)"
                           className="mt-3 h-auto w-full rounded-xl border border-white/10"
                         />
                       )}

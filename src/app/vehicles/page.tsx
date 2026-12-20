@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { SiteImage } from "@/components/SiteImage";
 import { vehicleStats, vehiclePhotos } from "@/lib/vehicle-stats";
 import { vehicleLocations } from "@/lib/vehicle-locations";
 import { VehicleLocationButton } from "@/components/VehicleLocationButton";
@@ -119,11 +119,11 @@ export default function VehiclesPage() {
                                 <li key={m} data-name={m.toLowerCase()} className="border border-line bg-background">
                                   {vehiclePhotos.has(v.image) && (
                                     <div className="relative aspect-video w-full overflow-hidden bg-black">
-                                      <Image
+                                      <SiteImage
                                         src={v.image}
                                         alt={`${v.name}, a ${v.cls ?? c.label} in Grand Theft Auto VI`}
                                         fill
-                                        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 33vw, 264px"
+                                        sizes="(max-width: 640px) calc(100vw - 76px), (max-width: 1280px) 33vw, 264px"
                                         className="object-cover"
                                       />
                                     </div>

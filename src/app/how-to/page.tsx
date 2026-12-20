@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AdRails } from "@/components/AdRails";
 import Link from "next/link";
-import Image from "next/image";
+import { SiteImage } from "@/components/SiteImage";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { AdBreak } from "@/components/AdUnit";
@@ -89,12 +89,12 @@ export default function HowToHubPage() {
                 href={`/how-to/${a.slug}`}
                 className="block h-full overflow-hidden border border-line bg-surface transition-colors hover:border-teal"
               >
-                <Image
+                <SiteImage
                   src={a.thumbnail.src}
                   alt={a.thumbnail.alt}
                   width={800}
                   height={450}
-                  sizes="(min-width: 640px) 384px, 100vw"
+                  sizes="(min-width: 640px) 432px, calc(100vw - 40px)"
                   className="aspect-video w-full object-cover"
                 />
                 <div className="p-5">
