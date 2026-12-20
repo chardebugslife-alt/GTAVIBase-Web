@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Source_Serif_4 } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import { Header } from "@/components/Header";
@@ -14,21 +14,33 @@ import { adsConfig, adsEnabled } from "@/lib/ads";
 import { consentDefaultScript } from "@/lib/consent";
 import { siteConfig, absoluteUrl, sameAsProfiles } from "@/lib/site";
 
-// Instrument Sans carries headings and UI. Both faces are variable, so weights
-// come from the axis rather than separate files.
-const instrument = Instrument_Sans({
+// Both typefaces are our own files (src/fonts), not next/font/google, so neither
+// visitors nor the build depend on Google's servers. Both are variable, so
+// weights come from the axis rather than separate files. The fallbacks are the
+// resized system fonts defined in globals.css.
+
+// Instrument Sans carries headings and UI.
+const instrument = localFont({
   variable: "--font-instrument",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "../fonts/instrument-sans.woff2", weight: "400 700", style: "normal" },
+    { path: "../fonts/instrument-sans-italic.woff2", weight: "400 700", style: "italic" },
+  ],
   display: "swap",
+  adjustFontFallback: false,
+  fallback: ["Instrument Sans Fallback"],
 });
 
 // Source Serif 4 sets running prose, pull quotes and captions.
-const sourceSerif = Source_Serif_4({
+const sourceSerif = localFont({
   variable: "--font-source-serif",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "../fonts/source-serif-4.woff2", weight: "200 900", style: "normal" },
+    { path: "../fonts/source-serif-4-italic.woff2", weight: "200 900", style: "italic" },
+  ],
   display: "swap",
+  adjustFontFallback: false,
+  fallback: ["Source Serif 4 Fallback"],
 });
 
 export const metadata: Metadata = {

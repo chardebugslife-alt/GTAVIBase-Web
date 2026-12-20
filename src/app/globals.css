@@ -220,7 +220,39 @@ p {
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
 }
 
-/* Material Symbols (loaded on /map) and map pins for categories without game art. */
+/* Every font is served from this site; the files are in src/fonts.
+ *
+ * Stand-ins shown until Instrument Sans and Source Serif 4 arrive (loaded in
+ * layout.tsx): Arial and Times New Roman, resized to take up the same room so
+ * the text does not jump when the real font swaps in. */
+@font-face {
+  font-family: "Instrument Sans Fallback";
+  src: local("Arial");
+  ascent-override: 94.42%;
+  descent-override: 24.33%;
+  line-gap-override: 0%;
+  size-adjust: 102.74%;
+}
+@font-face {
+  font-family: "Source Serif 4 Fallback";
+  src: local("Times New Roman");
+  ascent-override: 87.87%;
+  descent-override: 28.41%;
+  line-gap-override: 0%;
+  size-adjust: 117.91%;
+}
+
+/* The map's icons, cut down to the ones it uses. Browsers only download this
+ * on pages with an .msr icon. To add icons: scripts/update-map-icon-font.mjs */
+@font-face {
+  font-family: "Material Symbols Rounded";
+  src: url("../fonts/material-symbols-map.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+
+/* Material Symbols (used on /map) and map pins for categories without game art. */
 .msr {
   font-family: "Material Symbols Rounded";
   display: inline-block;

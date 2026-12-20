@@ -8,20 +8,20 @@ import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 import { settingFaqs } from "@/lib/data";
 import { mapGroups, mapTotals, whereAnswer, mapMaterialIcons } from "@/lib/map-seo";
-import { GROUP_ICON, isBlip, materialName } from "@/lib/map-icons";
+import { GROUP_ICON, MAP_UI_ICONS, isBlip, materialName } from "@/lib/map-icons";
+import iconsInFont from "@/fonts/material-symbols-map.json";
 import { AdBreak } from "@/components/AdUnit";
 
-/** One font request for the whole page, shared with the interactive map (id
- *  "msr-font", which the map checks before adding its own). Names must be sorted. */
-const iconNames = [
-  ...new Set([
-    "location_on", "tune", "chevron_left", "chevron_right", "expand_more", "check", "remove", "search", "close",
-    ...Object.values(GROUP_ICON),
-    ...mapMaterialIcons,
-  ]),
-]
-  .sort()
-  .join(",");
+/** The icon font is a cut-down copy we host (src/fonts). Stop the build if the
+ *  page needs an icon that is not in it, which would show as a blank. */
+const missingIcons = [...MAP_UI_ICONS, ...Object.values(GROUP_ICON), ...mapMaterialIcons].filter(
+  (name) => !iconsInFont.includes(name),
+);
+if (missingIcons.length > 0) {
+  throw new Error(
+    `Map icons missing from the icon font: ${[...new Set(missingIcons)].join(", ")}. Run: node scripts/update-map-icon-font.mjs`,
+  );
+}
 
 /** Shared tile: every icon sits on a soft tint of its own colour. */
 const tint = (color: string) => ({
@@ -96,14 +96,6 @@ export default function MapPage() {
       />
       <h1 className="sr-only">GTA 6 Map: where to find every location, collectible and secret</h1>
       <InteractiveMap />
-
-      {/* Material Symbols for categories without game blip artwork; only the
-          glyphs used below are requested (names must be sorted). */}
-      <link
-        id="msr-font"
-        rel="stylesheet"
-        href={`https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block&icon_names=${iconNames}`}
-      />
 
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-5 sm:py-16">
         <h2 className="font-display text-3xl sm:text-4xl">Browse the GTA 6 map by category</h2>

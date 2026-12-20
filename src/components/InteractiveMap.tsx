@@ -113,21 +113,6 @@ export function InteractiveMap() {
       .catch(() => setError(true));
   }, []);
 
-  // Material Symbols draw the icons that have no game artwork. Request only the
-  // glyphs this map uses (names must be sorted) instead of the full ~3,000-icon font.
-  useEffect(() => {
-    if (!data || document.getElementById("msr-font")) return;
-    const names = new Set(["location_on", "tune", "chevron_left", "expand_more", "check", "remove", "search", "close"]);
-    for (const c of data.categories) if (!isBlip(c.icon)) names.add(materialName(c.icon));
-    const l = document.createElement("link");
-    l.id = "msr-font";
-    l.rel = "stylesheet";
-    l.href =
-      "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block&icon_names=" +
-      [...names].sort().join(",");
-    document.head.appendChild(l);
-  }, [data]);
-
   const catById = useMemo(
     () => new Map(data?.categories.map((c) => [c.id, c]) ?? []),
     [data],

@@ -17,5 +17,10 @@ export const GROUP_ICON: Record<string, string> = {
   "local-places": "location_on",
 };
 
+/** Icons the map's own controls and page use, on top of the category icons. */
+export const MAP_UI_ICONS = [
+  "location_on", "tune", "chevron_left", "chevron_right", "expand_more", "check", "remove", "search", "close",
+];
+
 export const isBlip = (icon: string) => icon.startsWith("game-blip-");
 export const materialName = (icon: string) => MATERIAL_ALIAS[icon] ?? icon;
