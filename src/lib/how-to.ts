@@ -26,6 +26,7 @@ export type HowToMethod = {
 export type HowToSection = {
   id: string;
   heading: string;
+  /** May use the inline markup RichText supports, e.g. [label](/path) links. */
   paragraphs?: string[];
   list?: string[];
   /** Optional figure shown at the end of the section. */
@@ -446,6 +447,165 @@ export const howToArticles: HowToArticle[] = [
         question: "Will GTA 6 add a way to refuel boats and aircraft?",
         answer:
           "Rockstar Games hasn't announced one. A future online mode could add it, much as GTA Online added features to GTA 5, but nothing is confirmed.",
+      },
+    ],
+  },
+  {
+    slug: "jet-ski-dog-location",
+    title: "Where to Find the Jet Ski Dog in GTA 6",
+    seoTitle: "GTA 6 Jet Ski Dog Location: How to Find the Cool Dog",
+    description:
+      "Find the Jet Ski Dog in GTA 6: swim in open water at Gambit Bay, west of Key Lento, then ride to his hidden beach for $1,218 and free sunglasses.",
+    keywords: [
+      "gta 6 jet ski dog",
+      "gta 6 jet ski dog location",
+      "where to find the jet ski dog in gta 6",
+      "gta 6 cool dog",
+      "gta 6 cool dog location",
+      "gta 6 dog on jet ski",
+      "gta 6 ski dog",
+      "gta 6 dog island",
+      "gta 6 dog island location",
+      "gta 6 gambit bay",
+      "gta 6 gambit bay dog",
+      "gta 6 sports wrap shades",
+      "gta 6 cool dog sunglasses",
+      "gta 6 play fetch",
+      "gta 6 dog easter egg",
+      "gta 6 random encounters",
+      "gta vi jet ski dog",
+      "gta6 jet ski dog",
+    ],
+    quickAnswer:
+      "The Jet Ski Dog, also known as the Cool Dog, has no fixed spawn point. He finds you when you are stranded in open water, and Gambit Bay, west of Key Lento, is a good place to try. Take a boat or jet ski far from the shore, small islands and other boats, swim away from it and wait for barking, which can take several minutes. Climb on and he rides you to a hidden beach with $1,218 in cash and a pair of Sports Wrap Shades.",
+    thumbnail: {
+      src: "/images/how-to-jet-ski-dog-riding-thumb.webp",
+      alt: "The Jet Ski Dog in green goggles riding a jet ski with Jason in GTA 6",
+    },
+    hero: {
+      src: "/images/how-to-jet-ski-dog-riding.webp",
+      alt: "Jason riding behind the Cool Dog, who wears green goggles and steers a white Aqua Speed jet ski across open water in GTA 6",
+      caption:
+        "The Cool Dog at the handlebars, with Jason along for the ride. Captured in-game on PS5.",
+    },
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    methods: [
+      {
+        id: "trigger-the-encounter",
+        heading: "How to trigger the Cool Dog encounter",
+        summary:
+          "Get stranded on purpose: ride out to open water, leave your vehicle, swim away from it and wait for the dog to come to you.",
+        steps: [
+          "Take a boat or jet ski from a nearby dock. Swimming all the way out from the shore takes far too long.",
+          "Head for Gambit Bay, west of Key Lento, and keep going until the shoreline, the small islands and any other boats are well behind you.",
+          "Leave your vehicle and swim away from it. The encounter only starts when you are stranded in the open sea.",
+          "Stay in the water and listen. You should hear barking first, then a jet ski engine. It can take several minutes, so if nothing happens, swim farther from your vehicle.",
+          "When the dog pulls up beside you, swim over and press Triangle (PS5) or Y (Xbox) to climb on behind him. You can interact with him first, but you don't have to.",
+          "Stay on the jet ski when he first nears a shoreline. Don't jump off until he reaches his hidden beach, where several other dogs are waiting.",
+        ],
+      },
+    ],
+    sections: [
+      {
+        id: "where-to-look",
+        heading: "Where does the Jet Ski Dog spawn?",
+        paragraphs: [
+          "There is no single spawn point. Players have met the Cool Dog in different stretches of open water, so what matters is how isolated you are, not one exact set of coordinates.",
+          "Gambit Bay is a sensible first choice because it sits just west of Key Lento, where Jason's first safehouse is, so you can get there early in the game. The encounter can be found as early as Chapter 1. To see the area, open the [random events on our interactive map](/map?category=random-event) and look for the pin named Cool Dog on a Jet Ski.",
+        ],
+        image: {
+          src: "/images/how-to-jet-ski-dog-open-water.webp",
+          alt: "Two people on the back of a boat in open blue water with a dolphin surfacing beside them in GTA 6",
+          caption:
+            "Open water with nothing else around is what you are looking for. Official GTA VI screenshot (Rockstar Games).",
+        },
+      },
+      {
+        id: "dog-not-showing-up",
+        heading: "Jet Ski Dog not showing up? Check these first",
+        list: [
+          "You are still too close to your boat or jet ski. Swim farther away from it.",
+          "Land is too near. Small islands count, not just the main shoreline.",
+          "Other boats are around. Move to an emptier patch of water.",
+          "You haven't waited long enough. He can take several minutes, so listen for barking before you give up.",
+        ],
+      },
+      {
+        id: "dog-island",
+        heading: "What to do on the dog island",
+        paragraphs: [
+          "The ride ends at a small beach with an overturned boat and several other dogs, which works as a hidden dog playground. Praise the Cool Dog when you get the chance: he did give you a free ride.",
+          "You can also play fetch. Look for a Mini Football or one of the Wheee Discs lying on the sand, pick it up, hold L2 / LT to aim and press R2 / RT to throw. One of the dogs chases it and brings it back, so you can keep going as long as you like.",
+        ],
+        image: {
+          src: "/images/how-to-jet-ski-dog-island.webp",
+          alt: "An iguana on a tree trunk with a small palm-covered island across the water in the Leonida Keys in GTA 6",
+          caption:
+            "A small island in the Leonida Keys (not the dog island itself). Official GTA VI screenshot (Rockstar Games).",
+        },
+      },
+      {
+        id: "rewards",
+        heading: "Rewards: $1,218 and the Sports Wrap Shades",
+        paragraphs: [
+          "There are two things to collect before you leave, both close to the overturned boat:",
+        ],
+        list: [
+          "$1,218 in cash: spend some time with the dogs and keep an eye on the Cool Dog. He eventually disturbs the branches near the overturned boat and uncovers a wallet in the sand. Walk up to it and pick it up.",
+          "Sports Wrap Shades: search around the overturned boat for a small, dark metal strongbox buried in the sand. Inside are wraparound sunglasses with a green frame to match the Cool Dog's goggles, and you keep them after you leave the island.",
+        ],
+        image: {
+          src: "/images/how-to-jet-ski-dog-sunglasses.webp",
+          alt: "Jason wearing the green-framed Sports Wrap Shades while sitting on the sand beside the Cool Dog in GTA 6",
+          caption:
+            "Jason in the Sports Wrap Shades, next to the Cool Dog in his goggles. Captured in-game on PS5.",
+        },
+      },
+      {
+        id: "worth-it",
+        heading: "Is the Jet Ski Dog worth finding?",
+        paragraphs: [
+          "For the money alone, no: $1,218 won't go far, and our [GTA 6 money guide](/money) covers where the bigger methods stand. Go for the ride, the game of fetch and the free sunglasses. Once you have the cash and the shades, you have seen nearly everything the encounter offers.",
+          "If you like this sort of secret, our [GTA 6 Easter eggs list](/easter-eggs) has more to track down around Leonida.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Where is the Jet Ski Dog in GTA 6?",
+        answer:
+          "He has no fixed location. He appears in open water when you are swimming far from shore, small islands and other boats. Gambit Bay, west of Key Lento in the Leonida Keys, is a good place to try.",
+      },
+      {
+        question: "How do you make the Cool Dog appear in GTA 6?",
+        answer:
+          "Ride a boat or jet ski into open water, leave it and swim away. Wait until you hear barking and a jet ski engine. If nothing happens after several minutes, swim farther from your vehicle.",
+      },
+      {
+        question: "Can you find the Jet Ski Dog in Chapter 1?",
+        answer:
+          "Yes. The encounter can be found as early as Chapter 1, as long as you can get a boat or jet ski out to open water.",
+      },
+      {
+        question: "Where does the Jet Ski Dog take you?",
+        answer:
+          "To a hidden beach with an overturned boat, several other dogs and toys you can throw for them. Stay on the jet ski until he gets there, even if he passes close to another shoreline first.",
+      },
+      {
+        question: "How much money do you get from the Jet Ski Dog?",
+        answer:
+          "$1,218. After you have spent some time on the beach, the Cool Dog uncovers a wallet in the sand near the overturned boat.",
+      },
+      {
+        question: "How do you get the Cool Dog sunglasses in GTA 6?",
+        answer:
+          "Search around the overturned boat on the dog island for a small, dark metal strongbox buried in the sand. It holds the Sports Wrap Shades, which you keep after leaving.",
+      },
+      {
+        question: "How do you play fetch with the dogs in GTA 6?",
+        answer:
+          "Pick up a Mini Football or a Wheee Disc from the beach, hold L2 / LT to aim and press R2 / RT to throw. One of the dogs brings it back so you can throw it again.",
       },
     ],
   },

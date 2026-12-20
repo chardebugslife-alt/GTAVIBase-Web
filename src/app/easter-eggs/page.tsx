@@ -87,6 +87,13 @@ export default function EasterEggsPage() {
                       <dd className="inline">{e.how}</dd>
                     </div>
                   </dl>
+                  {e.guide && (
+                    <p className="mt-3 text-sm">
+                      <Link href={e.guide} className="font-semibold text-pink hover:underline">
+                        Full guide: {e.name}
+                      </Link>
+                    </p>
+                  )}
                   <p className="mt-3 text-xs text-muted">
                     Reported by {e.sources} of the sources we checked.
                   </p>

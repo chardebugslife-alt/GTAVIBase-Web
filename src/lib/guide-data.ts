@@ -342,6 +342,8 @@ export type EasterEgg = {
   image: string;
   /** Short place label used in the alt text and caption. */
   imagePlace: string;
+  /** Path of our full guide to this secret, if there is one. */
+  guide?: string;
 };
 
 export const easterEggs: EasterEgg[] = [
@@ -405,7 +407,8 @@ export const easterEggs: EasterEgg[] = [
     name: "Jet-ski dog",
     references: "A running gag about rescue animals",
     where: "Open water such as Gambit Bay",
-    how: "Get stranded far from shore and a goggled dog on a jet ski arrives. Stay on the jet ski and he leads you to a small island with about $1,200.",
+    how: "Get stranded far from shore and a dog in goggles arrives on a jet ski. Climb on and stay on, and he takes you to a small island with $1,218 and a pair of sunglasses.",
+    guide: "/how-to/jet-ski-dog-location",
     spoiler: false,
     sources: 3,
     image: "vi/leonida_keys_02.webp",

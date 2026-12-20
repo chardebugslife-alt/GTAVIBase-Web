@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
+import { RichText } from "@/components/RichText";
 import { AdBreak } from "@/components/AdUnit";
 import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { absoluteUrl, editorial } from "@/lib/site";
@@ -204,7 +205,7 @@ export default async function HowToArticlePage({
             </h2>
             {sec.paragraphs?.map((t) => (
               <p key={t} className="mt-3 max-w-3xl text-lg leading-relaxed text-muted">
-                {t}
+                <RichText text={t} />
               </p>
             ))}
             {sec.list && (
