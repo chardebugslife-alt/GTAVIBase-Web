@@ -6,11 +6,12 @@ import { AdBanner } from "@/components/AdUnit";
 import { adUnitsEnabled } from "@/lib/ads";
 
 /**
- * Phones: a banner after every this many cards. A card is about 355px tall on
- * a phone, so four of them come to roughly the 1.5 screens of reading the
- * rest of the site leaves between ads (InContentAds).
+ * Phones: a banner after this many cards, with each gap twice the last. One
+ * every few cards came to 49 in a list of 200, all requested at once. These,
+ * plus the ones outside the list (more on shorter screens), keep the page to
+ * 10 to 15, and the early ones sit where most readers get to.
  */
-const AD_EVERY = 4;
+const ADS_AFTER = [4, 12, 28, 60];
 
 const classes = Array.from(new Set(weapons.map((w) => w.cls)));
 const SORTS = [
@@ -57,7 +58,7 @@ export function WeaponDatabase() {
   return (
     // The list re-renders as it is sorted and filtered, so InContentAds keeps
     // out of it: ads it inserted would be left behind in a clump. The list
-    // places its own phone ads instead (AD_EVERY).
+    // places its own phone ads instead (ADS_AFTER).
     <div data-no-ads>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <input
@@ -105,8 +106,8 @@ export function WeaponDatabase() {
           // Ads are siblings of the cards, keyed by position rather than by
           // weapon: sorting and filtering move the cards past them, so each ad
           // keeps its place and is requested once.
-          adUnitsEnabled && i > 0 && i % AD_EVERY === 0 && (
-            <li key={`ad-${i / AD_EVERY}`} className="sm:col-span-2 md:hidden">
+          adUnitsEnabled && ADS_AFTER.includes(i) && (
+            <li key={`ad-${i}`} className="sm:col-span-2 md:hidden">
               <AdBanner lazy className="my-5" />
             </li>
           ),

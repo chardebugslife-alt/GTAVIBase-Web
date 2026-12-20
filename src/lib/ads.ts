@@ -55,8 +55,8 @@ export const adUnitsEnabled =
  * Off (December 2026): every unit is requested when the page loads, which is
  * how AdSense documents its ad code. AdSense policy neither allows nor rules
  * out deferring the request by hand, so the site does not do it. The cost is
- * up front: a long page on a phone (the weapons database carries about 50
- * banners) asks for all of its ads at once. Set to true to defer them again.
+ * up front: a long page on a phone (15 to 25 banners) asks for all of
+ * its ads at once. Set to true to defer them again.
  */
 export const lazyAdsEnabled = false;
 
