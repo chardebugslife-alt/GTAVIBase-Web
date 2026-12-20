@@ -47,6 +47,14 @@ const tiles = [
   { href: "/editions", title: "Editions & Price", image: editions[0].image, alt: `${editions[0].name} artwork` },
   { href: "/release-date", title: "Release Date", image: trailers[0].thumbnail, alt: "GTA VI key art of Jason and Lucia by a red car, dated November 19, 2026" },
   { href: "/cheats", title: "Cheats", image: vehicleRoundup[6].image, alt: vehicleRoundup[6].imageAlt },
+  { href: "/gameplay", title: "Gameplay", image: "/images/online-friends.webp", alt: "Jason playing pool in a bar with Cal Hampton in GTA 6" },
+  { href: "/platforms", title: "PC, Xbox & PS5", image: "/images/real-life-airboat.webp", alt: "An airboat seen from above among lily pads and alligators in GTA 6" },
+  { href: "/online", title: "GTA 6 Online", image: "/images/online-hero.webp", alt: "GTA VI cover art with Jason, Lucia and other characters around the logo" },
+  { href: "/endings", title: "Endings (spoilers)", image: "/images/endings-hero.webp", alt: "GTA VI key art of Jason and Lucia on the Vice City waterfront at night" },
+  { href: "/real-life-locations", title: "GTA 6 vs Real Life", image: "/images/real-life-downtown-night.webp", alt: "Downtown Vice City at night in GTA 6, with the Sahara Arena and a lit Ferris wheel" },
+  { href: "/collectors-edition", title: "Collector's Edition", image: "/images/collectors-edition-hero.webp", alt: "Artwork for The Goodtime State Vice City Collection" },
+  { href: "/games-like-gta-6", title: "Games Like GTA 6", image: "/images/games-like-gta-6-wildlife.webp", alt: "A panther stalking deer at a forest stream in GTA 6" },
+  { href: "/how-to/cars-without-trackers", title: "No-Tracker Cars", image: "/images/how-to-no-tracker-cars-thumb.webp", alt: "A blue sedan on tall rims driving past painted flyover pillars in Vice City in GTA 6" },
 ];
 
 /** Latest articles: news, newest first. */

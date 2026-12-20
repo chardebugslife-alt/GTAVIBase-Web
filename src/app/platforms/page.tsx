@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { AdRails } from "@/components/AdRails";
-import { Fragment } from "react";
 import Link from "next/link";
 import { Analysis } from "@/components/Analysis";
 import { JsonLd } from "@/components/JsonLd";
+import { DataTable, type TableData } from "@/components/DataTable";
 import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
@@ -12,54 +12,80 @@ import { platformFaqs } from "@/lib/data";
 import { AdBreak } from "@/components/AdUnit";
 
 export const metadata: Metadata = pageMetadata({
-  title: "GTA 6 Platforms: PS5, Xbox, PC & PS4 Explained",
+  title: "GTA 6 Platforms: PC, Xbox, PS5 & PS4 Explained",
   description:
-    "Which platforms is GTA 6 on? PS5 and Xbox Series X|S on November 19, 2026, at a 30fps target, with PS5 Pro extras and Xbox Cloud Gaming on Xbox One. No PC or PS4 version.",
+    "Is GTA 6 on PC, Xbox One, PS4 or Switch? It is out on PS5 and Xbox Series X|S only. See how each console runs it, the 212 GB file size and the PC release rumors.",
   path: "/platforms",
 });
 
 /** Bump when the platform picture changes or the page is re-checked. */
-const lastVerified = "November 23, 2026";
-const lastVerifiedIso = "2026-11-23";
+const lastVerified = "December 20, 2026";
+const lastVerifiedIso = "2026-12-20";
 
 const platforms = [
   {
     name: "PlayStation 5",
-    status: "Confirmed",
-    note: "Launches November 19, 2026, targeting 30fps. Adds DualSense haptics, Tempest 3D Audio and faster loading. All official footage was captured on PS5.",
-  },
-  {
-    name: "Xbox Series X|S",
-    status: "Confirmed",
-    note: "Launches November 19, 2026, targeting 30fps. Also playable via Xbox Cloud Gaming. Rockstar has not published differences between Series X and Series S.",
+    status: "Out now",
+    note: "Runs at 30fps, with DualSense haptics and 3D audio.",
   },
   {
     name: "PS5 Pro",
-    status: "Enhanced",
-    note: "PSSR upscaling for improved clarity, plus ray-traced shadows only on PS5 Pro. No higher frame rate announced.",
+    status: "Out now",
+    note: "Still 30fps, but the steadiest version and the only one with ray-traced shadows.",
   },
   {
-    name: "PC",
-    status: "Not announced",
-    note: "No version, date or system requirements. Reports of a PC release soon after launch are unconfirmed.",
+    name: "Xbox Series X",
+    status: "Out now",
+    note: "Runs at 30fps, and very close to a standard PS5.",
+  },
+  {
+    name: "Xbox Series S",
+    status: "Out now",
+    note: "The same game at a lower resolution, with more frame rate dips.",
   },
   {
     name: "Xbox One",
     status: "Cloud only",
-    note: "Playable through Xbox Cloud Gaming at Xbox Series S graphics settings; the game is streamed, not installed.",
+    note: "Streams through Xbox Cloud Gaming at Series S settings. There is nothing to install.",
+  },
+  {
+    name: "PC",
+    status: "Not announced",
+    note: "No version, date or system requirements. Reports of an early 2027 release are unconfirmed.",
   },
   {
     name: "PS4",
     status: "Not supported",
-    note: "GTA 6 is a current-generation game; Rockstar has announced no PS4 version.",
+    note: "There is no PS4 version.",
   },
   {
-    name: "Switch 2, Steam Deck, mobile",
+    name: "Switch, Switch 2, Steam Deck, mobile",
     status: "Not announced",
-    note: "Rockstar has announced nothing for these platforms.",
+    note: "Rockstar has announced nothing for these.",
   },
 ];
 
+/** Post-launch test results, rounded: how each console actually runs the game. */
+const performanceTable: TableData = {
+  head: ["Console", "Resolution", "Frame rate in testing"],
+  rows: [
+    ["PS5 Pro", "1440p to 4K, sharpened with PSSR", "Almost always 30fps, with rare dips to about 24"],
+    ["PS5", "1440p to 4K", "Mostly 30fps, with dips to the high 20s and low 20s at worst"],
+    ["Xbox Series X", "1440p to 4K", "Mostly 30fps, with dips to the high 20s and low 20s at worst"],
+    ["Xbox Series S", "720p to about 1080p", "Often 25 to 30fps, and about 20 in heavy destruction"],
+  ],
+};
+
+/** How long PC players waited for Rockstar's recent games. */
+const pcGaps: TableData = {
+  head: ["Game", "Consoles", "PC", "Wait"],
+  rows: [
+    ["GTA 4", "April 2008", "December 2008", "About 7 months"],
+    ["GTA 5", "September 2013", "April 2015", "About 19 months"],
+    ["Red Dead Redemption 2", "October 2018", "November 2019", "About 12 months"],
+    ["GTA 6", "November 2026", "Not announced", "Unknown"],
+  ],
+};
 
 function platformsJsonLd() {
   return {
@@ -96,17 +122,19 @@ export default function PlatformsPage() {
           <h1 className="mt-2 font-display text-5xl sm:text-6xl">
             <span className="gradient-text">GTA 6 Platforms</span>
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-            Grand Theft Auto VI is confirmed for{" "}
+          <p
+            data-quick-answer
+            className="mt-5 max-w-2xl text-lg leading-relaxed text-muted"
+          >
+            GTA 6 is out on{" "}
             <strong className="text-foreground">
               PlayStation 5 and Xbox Series X|S
             </strong>{" "}
-            on November 19, 2026, targeting 30fps, with extra features on PS5
-            Pro. There is no PS4 version, Xbox One owners can only stream it
-            through Xbox Cloud Gaming, and Rockstar has not announced a PC
-            version. Here is the status of every
-            platform people ask about, plus requirements, file size and frame
-            rate, last checked {lastVerified}.
+            and nothing else. It runs at 30fps on every console. Xbox One owners
+            can stream it, there is no PS4 version, and Rockstar has not
+            announced a PC version. Below is the status of every platform people
+            ask about, how each console performs and how much space you need.
+            Last checked {lastVerified}.
           </p>
         </header>
 
@@ -136,126 +164,128 @@ export default function PlatformsPage() {
           </table>
         </section>
 
-        <section aria-labelledby="console-heading" className="mt-14 max-w-3xl">
-          <h2 id="console-heading" className="font-display text-3xl">
-            Why GTA 6 is PS5 and Xbox Series X|S only
-          </h2>
-          <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
-            <p>
-              Rockstar named PS5 and Xbox Series X|S at the December 2023 reveal
-              and has repeated only those two since. Just as important is what is
-              missing: the PlayStation 4 and Xbox One. Grand Theft Auto V launched on
-              the hardware of its day and was ported forward later, but GTA VI is a
-              current-generation title from the start. The one exception is
-              streaming: Rockstar says Xbox One owners can play through Xbox Cloud
-              Gaming at Xbox Series S settings, because the game runs on
-              Microsoft&rsquo;s servers rather than on the console.
-            </p>
-            <p>
-              That matters because a game built around one generation can push
-              harder on storage, memory and CPU than one that must also run on
-              machines from 2013. Rockstar now says as much: its November 10 post
-              describes the game as developed from the ground up for the current
-              generation, which fits the crowd density, draw distance and weather in the{" "}
-              <Link href="/trailers" className={link}>
-                official trailers
-              </Link>
-              , which Rockstar says were captured in-game on PlayStation 5.
-            </p>
-          </div>
-        </section>
-
-        <AdBreak />
-
-        <section aria-labelledby="pc-heading" className="mt-12 max-w-3xl">
+        <section aria-labelledby="pc-heading" id="pc" className="mt-14 max-w-3xl scroll-mt-24">
           <h2 id="pc-heading" className="font-display text-3xl">
             Is GTA 6 coming to PC?
           </h2>
           <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
             <p>
-              Not officially. Rockstar has not announced a PC version, a date or
-              system requirements. History points to a gap rather than a day-one
-              release: Grand Theft Auto V reached consoles in September 2013 and PC
-              in April 2015, and Red Dead Redemption 2 reached PC about a year
-              after its console launch. A PC edition is widely expected eventually,
-              but eventually is not a date.
-            </p>
-            <p>
-              In early October, a report that Xbox held exclusive cloud-streaming
-              rights briefly raised hopes of a PC route. Xbox chief strategy
-              officer Matthew Ball responded that GTA VI will not be streaming on PC
-              at launch and called the report misreporting. Separate press reports
-              of a PC release within roughly three months of launch trace to
-              anonymous sources, and Rockstar has not commented, so we list them as
-              rumour.
-            </p>
-            <p>
-              Because no PC version exists, there are no GTA 6 system requirements
-              to publish. Any requirements list, PC download, Steam page or
-              &ldquo;emulator&rdquo; you find is not from Rockstar, and files
-              claiming to be GTA VI builds are a common route for malware.
+              Not officially. Rockstar has not announced GTA 6 for PC, given a
+              date or published system requirements. A PC version is widely
+              expected because GTA 4, GTA 5 and Red Dead Redemption 2 all got one,
+              but each of them made PC players wait.
             </p>
           </div>
-        </section>
-
-        <section aria-labelledby="perf-heading" className="mt-12 max-w-3xl">
-          <h2 id="perf-heading" className="font-display text-3xl">
-            GTA 6 performance: 30fps, PS5 Pro and cloud
-          </h2>
-          <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
+          <DataTable {...pcGaps} />
+          <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
             <p>
-              GTA 6 targets 30fps. In its November 10, 2026 pre-load post, Rockstar
-              said the game was built from the ground up for current-generation
-              consoles and targets 30 frames per second, pushing both platforms to
-              keep the density and visual fidelity of Leonida intact. It announced
-              no 60fps or performance mode, and it has not published resolution
-              figures for any console.
+              The date you will see repeated most is the first quarter of 2027.
+              It comes from an October 2026 press report that relied on unnamed
+              sources, and Rockstar has not commented. Treat it as a rumor.
             </p>
             <p>
-              On PS5 Pro, Rockstar confirms PlayStation Spectral Super Resolution
-              (PSSR) for improved clarity and ray-traced shadows that are only
-              available on the Pro. Every PS5 gets DualSense haptic feedback across
-              the whole game (adjustable in accessibility settings), Tempest 3D
-              Audio and improved load times. Xbox Cloud Gaming runs the game at
-              Xbox Series S graphics settings on Series X|S and Xbox One, and
-              Remote Play is supported on both PlayStation and Xbox.
-            </p>
-            <p>
-              Before Rockstar spoke, analysts had read the same picture out of the
-              footage: Digital Foundry&rsquo;s analysis of An Extended Look points
-              to roughly native 1440p on a base PS5, upscaled to 4K, and argues the
-              30fps cap comes from CPU load, which is why the PS5 Pro&rsquo;s extra
-              power goes into image quality rather than frame rate.
+              Until there is an announcement, every &ldquo;GTA 6 PC
+              download&rdquo; is fake, including Steam pages, emulators and
+              leaked builds. Files like that are a common way to spread malware.
+              Any system requirements list is a guess too.
             </p>
           </div>
         </section>
 
         <AdBreak />
 
-        <section aria-labelledby="storage-heading" className="mt-12 max-w-3xl">
-          <h2 id="storage-heading" className="font-display text-3xl">
-            GTA 6 file size, preload and physical copies
+        <section aria-labelledby="xbox-heading" id="xbox" className="mt-12 max-w-3xl scroll-mt-24">
+          <h2 id="xbox-heading" className="font-display text-3xl">
+            GTA 6 on Xbox: Series X, Series S and Xbox One
           </h2>
           <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
             <p>
-              Rockstar&rsquo;s November 3 Newswire post says the game needs up
-              to 212 GB depending on your device. Digital pre-loading opened on
-              Tuesday, November 10, at midnight local time on PS5 and at 12 a.m.
-              GMT on Xbox Series X|S, and code-in-box copies were due at
-              retailers from November 12. The game itself went live worldwide on
-              November 19.
+              GTA 6 came out on Xbox Series X and Series S on the same day as
+              PS5, November 19, 2026. The game has the same content on both. The
+              Series S version is softer and drops frames more often, and it
+              fills more than half of the usable space on the 512 GB model.
             </p>
             <p>
-              Boxed copies are not discs. Rockstar&rsquo;s pre-order notes say they
-              contain a code for the digital download, and the Ultimate Edition is
-              digital only. Either way you need a stable connection and enough free
-              space. The dates and editions are in our{" "}
-              <Link href="/release-date" className={link}>
-                release date guide
+              You can&rsquo;t install it on Xbox One, and that includes the One
+              S and One X. You can stream it through Xbox Cloud Gaming instead.
+              The game runs on Microsoft&rsquo;s servers at Series S settings,
+              so a fast, steady connection matters more than the console.
+            </p>
+            <p>
+              If your Xbox ran the game at the wrong frame rate after you resumed it,
+              that was a bug. Rockstar fixed it in the November 30 update.
+            </p>
+          </div>
+        </section>
+
+        <section aria-labelledby="ps4-heading" id="ps4" className="mt-12 max-w-3xl scroll-mt-24">
+          <h2 id="ps4-heading" className="font-display text-3xl">
+            Is GTA 6 on PS4 or Nintendo Switch?
+          </h2>
+          <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
+            <p>
+              No. Rockstar built GTA 6 for the current generation of consoles,
+              so there is no PS4 or PS4 Pro version and no disc that upgrades
+              one. Nothing has been announced for Switch, Switch 2, Steam Deck
+              or phones either.
+            </p>
+            <p>
+              If you are staying on older hardware for now, several of the{" "}
+              <Link href="/games-like-gta-6" className={link}>
+                games like GTA 6
               </Link>{" "}
-              and{" "}
+              do run on PS4 and Xbox One.
+            </p>
+          </div>
+        </section>
+
+        <AdBreak />
+
+        <section aria-labelledby="perf-heading" id="performance" className="mt-12 max-w-3xl scroll-mt-24">
+          <h2 id="perf-heading" className="font-display text-3xl">
+            GTA 6 frame rate and resolution: 30fps, 60fps and 4K
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted">
+            GTA 6 runs at 30fps on every console. There is no 60fps mode, no
+            40fps mode and no graphics setting to choose between. The updates on
+            November 30 and December 8 didn&rsquo;t add one. These are the
+            results of technical tests after launch:
+          </p>
+          <DataTable {...performanceTable} />
+          <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
+            <p>
+              The PS5 Pro spends its extra power on image quality. It uses
+              Sony&rsquo;s PSSR upscaling for a cleaner picture and is the only
+              console with ray-traced shadows. It is the best way to play, but it
+              is not a faster one.
+            </p>
+            <p>
+              Every PS5 also gets DualSense haptic feedback, which you can adjust
+              in the accessibility settings, and Tempest 3D Audio. Remote Play
+              works on both PlayStation and Xbox.
+            </p>
+          </div>
+        </section>
+
+        <section aria-labelledby="storage-heading" id="file-size" className="mt-12 max-w-3xl scroll-mt-24">
+          <h2 id="storage-heading" className="font-display text-3xl">
+            GTA 6 file size and physical copies
+          </h2>
+          <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
+            <p>
+              GTA 6 needs up to 212 GB, depending on your console. Clear more
+              than that before you start, because updates need working space too.
+            </p>
+            <p>
+              The boxed version won&rsquo;t save you the download. It contains a
+              code and no disc, and the Ultimate Edition is digital only. Prices
+              and contents are in our{" "}
               <Link href="/editions" className={link}>
                 editions and price guide
+              </Link>
+              , and the launch timeline is in the{" "}
+              <Link href="/release-date" className={link}>
+                release date guide
               </Link>
               .
             </p>
@@ -264,16 +294,45 @@ export default function PlatformsPage() {
 
         <section aria-labelledby="choose-heading" className="mt-12 max-w-3xl">
           <h2 id="choose-heading" className="font-display text-3xl">
-            Which platform should you play GTA 6 on?
+            Which console should you play GTA 6 on?
           </h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted">
-            If you want to play on November 19, the answer is whichever of the two
-            consoles you already own, because nothing Rockstar has published
-            separates them. Do not buy a PS5 Pro or a new Xbox for GTA VI on the
-            strength of any performance claim above, and do not wait for a PC
-            version unless you are happy to wait for an announcement that has not
-            happened.
-          </p>
+          <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
+            <p>
+              If you already own a PS5 or an Xbox Series X, play it there. The
+              two are close enough that your friends list should decide it. If you
+              are buying a console for GTA 6, a PS5 Pro gives you the cleanest
+              picture and a standard PS5 or Series X gives you nearly the same
+              game for less. The Series S is the cheapest way in, as long as you
+              can accept a softer image.
+            </p>
+            <p>
+              Choose the console your friends have if you care about playing
+              together one day. There is{" "}
+              <Link href="/online" className={link}>
+                no GTA 6 Online yet
+              </Link>
+              , and nobody has promised crossplay.
+            </p>
+          </div>
+        </section>
+
+        <section aria-labelledby="wing-heading" id="chicken-wing" className="mt-12 max-w-3xl scroll-mt-24">
+          <h2 id="wing-heading" className="font-display text-3xl">
+            Can GTA 6 be played on a chicken wing?
+          </h2>
+          <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
+            <p>
+              No. A chicken wing has no processor, no storage and nowhere to plug
+              in a controller. It would also need 212 GB of free space, and most
+              wings ship with none.
+            </p>
+            <p>
+              The question is a joke that spread in 2026, when people started
+              asking search engines and AI assistants whether GTA 6 would run on
+              toasters, air fryers and cats to see what they would say. The real
+              answer never changes: you need a PS5 or an Xbox Series X|S.
+            </p>
+          </div>
         </section>
 
         <AdBreak />
@@ -296,10 +355,9 @@ export default function PlatformsPage() {
             the graphics. That would explain why the PS5 Pro gets better image
             quality and ray-traced shadows rather than more frames. It does not
             make the complaints wrong: for some players frame rate is the whole
-            experience. We have not found reliable post-launch survey data on
-            how players feel after actually playing, so treat the debate as
-            unsettled, and expect a performance mode to be a patch-era question
-            rather than a launch one.
+            experience. Two updates have now come out without
+            a performance mode, so we would not buy a console on the hope of
+            one.
           </p>
           <p>
             The missing platforms follow the same logic. Cloud play on Xbox One

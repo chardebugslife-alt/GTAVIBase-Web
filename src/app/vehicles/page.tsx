@@ -79,7 +79,12 @@ export default function VehiclesPage() {
           <Link href="/vehicles/picker" className="font-semibold text-pink hover:underline">
             Use the vehicle picker
           </Link>{" "}
-          to rank cars for a getaway, a heist run or a trip off-road.
+          to rank cars for a getaway, a heist run or a trip off-road. Want one to
+          keep? Here are the{" "}
+          <Link href="/how-to/cars-without-trackers" className="font-semibold text-pink hover:underline">
+            best cars without trackers
+          </Link>
+          .
         </p>
 
         <section aria-labelledby="db-heading">

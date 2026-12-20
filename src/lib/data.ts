@@ -1572,7 +1572,7 @@ export const characterFaqs: Faq[] = [
   {
     question: "What are the names of the GTA 6 characters?",
     answer:
-      "Rockstar has officially named the playable leads Lucia Caminos and Jason Duval, plus Cal Hampton, Boobie Ike, Dre'Quan Priest, the rap duo Real Dimez, Raul Bautista and Brian Heder. Any other names circulating online come from rumours, not Rockstar.",
+      "Rockstar has officially named the playable leads Lucia Caminos and Jason Duval, plus Cal Hampton, Boobie Ike, Dre'Quan Priest, the rap duo Real Dimez, Raul Bautista and Brian Heder. The finished game adds many more, including Lori Heder, Vicki, Mia Caminos and the rapper DWNPLY.",
   },
   {
     question: "Which GTA 6 characters appear in the trailers?",
@@ -1592,7 +1592,12 @@ export const characterFaqs: Faq[] = [
   {
     question: "Who are the GTA 6 voice actors?",
     answer:
-      "Rockstar has not announced a voice cast for any GTA 6 character. Names of actors circulating online come from rumours and fan speculation, not from Rockstar, and we will list them here once the studio confirms them.",
+      "Dylan Rourke plays Jason Duval and Manni L. Perez plays Lucia Caminos, according to the game's credits. Stephen Root plays Brian Heder, Bobby Moynihan plays Cal, and Manny Perez plays Raul Bautista.",
+  },
+  {
+    question: "Are GTA 6 characters based on real people?",
+    answer:
+      "Rockstar has not said that any of the main characters are based on a real person. They are performed by credited actors, and a few musicians appear as themselves, including Kodak Black and Sexyy Red.",
   },
   {
     question: "How old are Lucia and Jason in GTA 6?",
@@ -1655,47 +1660,57 @@ export const platformFaqs: Faq[] = [
   {
     question: "What platforms is GTA 6 on?",
     answer:
-      "PlayStation 5 and Xbox Series X|S. Those are the only platforms Rockstar Games has announced, from the December 2023 reveal through the November 19, 2026 launch.",
+      "PlayStation 5 and Xbox Series X|S. It launched on both on November 19, 2026, and Rockstar Games has not announced any other platform.",
   },
   {
     question: "Is GTA 6 coming to PC?",
     answer:
-      "Rockstar has not announced a PC version. Reports of a PC release within a few months of launch come from anonymous sources and are unconfirmed. Grand Theft Auto V reached PC about a year and a half after its console launch (September 2013 to April 2015), and Red Dead Redemption 2 about a year after.",
+      "Rockstar has not announced a PC version. A press report based on unnamed sources points to the first quarter of 2027, but that is unconfirmed. GTA 5 took about 19 months to reach PC, and Red Dead Redemption 2 took about a year.",
   },
   {
-    question: "Is GTA 6 on PS4 or Xbox One?",
+    question: "Is GTA 6 on Xbox One?",
     answer:
-      "Not natively. GTA 6 is a current-generation game for PS5 and Xbox Series X|S, and there is no PS4 version. Rockstar confirmed on November 10, 2026 that Xbox One owners can stream it through Xbox Cloud Gaming, using Xbox Series S graphics settings; the game runs on Microsoft's servers, not on the Xbox One itself.",
+      "Only through Xbox Cloud Gaming, which streams the game at Xbox Series S settings. You can't install it on an Xbox One, One S or One X.",
+  },
+  {
+    question: "Can GTA 6 be played on PS4?",
+    answer:
+      "No. There is no PS4 or PS4 Pro version, and Rockstar has not announced one. GTA 6 was built for PS5 and Xbox Series X|S.",
   },
   {
     question: "Is GTA 6 on Nintendo Switch 2, Steam or mobile?",
     answer:
-      "Rockstar has not announced GTA 6 for Nintendo Switch 2, Steam, Steam Deck or mobile. Any listing, app or download claiming otherwise is not from Rockstar.",
+      "No. Rockstar has not announced GTA 6 for Nintendo Switch, Switch 2, Steam, Steam Deck or mobile. Any listing, app or download claiming otherwise is not from Rockstar.",
+  },
+  {
+    question: "Does GTA 6 run at 60fps?",
+    answer:
+      "No. GTA 6 runs at 30fps on every console, including PS5 Pro, and there is no performance mode. The updates released on November 30 and December 8 did not add one.",
+  },
+  {
+    question: "Is GTA 6 in 4K?",
+    answer:
+      "Partly. In post-launch testing, PS5, PS5 Pro and Xbox Series X rendered between 1440p and 4K, depending on the scene. Xbox Series S ran at 720p to about 1080p.",
+  },
+  {
+    question: "Is GTA 6 better on PS5 Pro?",
+    answer:
+      "Yes, in picture quality. PS5 Pro has the cleanest image, the steadiest 30fps and is the only console with ray-traced shadows. It does not run the game at a higher frame rate.",
+  },
+  {
+    question: "How big is GTA 6?",
+    answer:
+      "Rockstar says GTA 6 needs up to 212 GB, depending on your device. Boxed copies contain a download code, so they need the full download too.",
   },
   {
     question: "What are the GTA 6 system requirements?",
     answer:
-      "There are none to publish: with no PC version announced, there are no PC system requirements, and any list you find online is invented. On console you simply need a PS5 or Xbox Series X|S with enough free storage, and Rockstar has not published the install size.",
+      "There are none, because no PC version has been announced. Any PC requirements list you find is a guess. On console you need a PS5 or Xbox Series X|S with up to 212 GB free.",
   },
   {
-    question: "How big is the GTA 6 download?",
+    question: "Can GTA 6 be played on a chicken wing?",
     answer:
-      "Rockstar says the pre-load file requires up to 212 GB, depending on your device. Pre-loading began November 10 on PS5 and Xbox Series X|S.",
-  },
-  {
-    question: "Will GTA 6 run at 60fps or 4K?",
-    answer:
-      "GTA 6 targets 30fps. Rockstar confirmed on November 10, 2026 that the game targets 30 frames per second on current-generation consoles, to keep Leonida's density and visual fidelity, and it has announced no 60fps mode. Rockstar has not published resolution figures; Digital Foundry's analysis of the Extended Look footage points to roughly native 1440p upscaled to 4K on a base PS5.",
-  },
-  {
-    question: "Does GTA 6 have PS5 Pro enhancements?",
-    answer:
-      "Yes. Rockstar confirmed on November 10, 2026 that on PS5 Pro the game uses PlayStation Spectral Super Resolution (PSSR) for improved clarity and adds ray-traced shadows that are only available on PS5 Pro. It did not announce a higher frame rate on Pro; the 30fps target applies there too.",
-  },
-  {
-    question: "Is there a physical copy of GTA 6?",
-    answer:
-      "Boxed copies exist, but Rockstar's pre-order notes say they contain a download code and no disc. The Ultimate Edition is digital only.",
+      "No. It is a joke question that spread in 2026, when people asked search engines and AI assistants whether GTA 6 runs on absurd objects. You need a PS5 or an Xbox Series X|S.",
   },
 ];
 
@@ -1753,6 +1768,16 @@ export const faqs: Faq[] = [
     question: "Where does GTA VI take place?",
     answer:
       "GTA VI is set in Vice City and the wider fictional state of Leonida, Rockstar's modern-day reimagining of Florida. It is the largest open world in the series to date.",
+  },
+  {
+    question: "Does GTA VI have online multiplayer?",
+    answer:
+      "Not yet. GTA VI launched as a single-player game, and Rockstar has not announced GTA 6 Online or a date for it. Press reports expect it in 2027. The existing GTA Online is still running.",
+  },
+  {
+    question: "How long is GTA VI?",
+    answer:
+      "Most players report about 50 to 60 hours for the story and around 200 hours to finish everything. Rockstar has not published an official figure.",
   },
   {
     question: "Who is the main character in GTA VI?",
@@ -1847,6 +1872,11 @@ export const editionFaqs: Faq[] = [
       "When did GTA VI pre-orders open and what is the pre-order bonus?",
     answer:
       "GTA VI pre-orders opened on June 25, 2026. Pre-orders placed through launch day included the Vintage Vice City Pack, and Rockstar called November 19 the last day to get it. The game launched November 19, 2026 on PlayStation 5 and Xbox Series X|S.",
+  },
+  {
+    question: "Is there a GTA 6 collector's edition?",
+    answer:
+      "Yes, but it is a merchandise box and not an edition of the game. The Goodtime State: Vice City Collection costs $399.99, has 11 items and does not include GTA 6.",
   },
 ];
 
@@ -2612,6 +2642,7 @@ const allCommunity: CommunityPost[] = [
       },
     ],
     related: [
+      { href: "/online", label: "GTA 6 Online: what is official so far" },
       { href: "/faq", label: "GTA VI FAQ" },
       { href: "/release-date", label: "GTA VI release date: the confirmed facts" },
     ],

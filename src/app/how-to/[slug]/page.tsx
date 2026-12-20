@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SiteImage } from "@/components/SiteImage";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import { DataTable } from "@/components/DataTable";
 import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { RichText } from "@/components/RichText";
@@ -208,6 +209,11 @@ export default async function HowToArticlePage({
                 <RichText text={t} />
               </p>
             ))}
+            {sec.table && (
+              <div className="max-w-3xl">
+                <DataTable {...sec.table} />
+              </div>
+            )}
             {sec.list && (
               <ul className="mt-3 max-w-3xl list-disc space-y-1.5 pl-6 leading-relaxed text-muted">
                 {sec.list.map((li) => (

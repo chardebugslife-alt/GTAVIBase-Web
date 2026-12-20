@@ -4,6 +4,7 @@ import { news, community } from "@/lib/data";
 import { blogPosts } from "@/lib/blog";
 import { howToArticles } from "@/lib/how-to";
 import { itemLocations } from "@/lib/locations";
+import { topicGuides } from "@/lib/topic-guides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Hub pages change when content is added, so date them by the newest
@@ -14,14 +15,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...news.map((a) => new Date(a.updated ?? a.date).getTime()),
       ...community.map((p) => new Date(p.date).getTime()),
       ...blogPosts.map((p) => new Date(p.updated ?? p.date).getTime()),
+      ...howToArticles.map((a) => new Date(a.updated).getTime()),
+      ...Object.values(topicGuides).map((g) => new Date(g.updated).getTime()),
     ),
+  );
+  // Topic guides carry their own date, so one edit doesn't re-date the rest.
+  const guideUpdated = new Map(
+    Object.entries(topicGuides).map(([slug, g]) => [`/${slug}`, new Date(g.updated)]),
   );
   // Legal/about pages are edited rarely; bump this when they change.
   const staticPagesUpdated = new Date("2026-12-20");
 
   const pages: MetadataRoute.Sitemap = [...mainNav, ...guideNav].map((item) => ({
     url: absoluteUrl(item.href),
-    lastModified: latestContent,
+    lastModified: guideUpdated.get(item.href) ?? latestContent,
     changeFrequency:
       item.href === "/" || item.href === "/news" || item.href === "/community" ||
       item.href === "/blog"

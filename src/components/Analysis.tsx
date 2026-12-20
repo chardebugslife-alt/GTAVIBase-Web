@@ -20,8 +20,8 @@ export function Analysis({
         {children}
       </div>
       <p className="mt-5 text-sm text-muted">
-        Opinion from the {editorial.author} team, reasoned from the facts above
-        rather than from hands-on play.
+        Opinion from {editorial.author}, reasoned from the facts above rather
+        than from hands-on play.
       </p>
     </section>
   );

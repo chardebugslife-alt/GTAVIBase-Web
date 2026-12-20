@@ -1,4 +1,92 @@
 {
+  "/images/collectors-edition-box.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/collectors-edition-hero.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/collectors-edition-poster.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/collectors-edition-sunglasses.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/endings-hero.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/endings-jason.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/endings-lucia.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/gameplay-dirt-bikes.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/gameplay-swamp-chase.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/games-like-gta-6-hero.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/games-like-gta-6-wildlife.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
   "/images/how-to-helicopters-planes-thumb.webp": {
     "width": 800,
     "sizes": [
@@ -49,6 +137,28 @@
       480,
       800,
       1080
+    ]
+  },
+  "/images/how-to-no-tracker-cars-bikers.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-no-tracker-cars-street.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-no-tracker-cars-thumb.webp": {
+    "width": 800,
+    "sizes": [
+      480
     ]
   },
   "/images/how-to-refuel-boat-party.webp": {
@@ -209,6 +319,62 @@
       800,
       1080,
       1600
+    ]
+  },
+  "/images/online-friends.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/online-hero.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/real-life-airboat.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/real-life-downtown-night.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/real-life-keys-bridge.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/real-life-red-canyon.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/real-life-vice-beach-hotels.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
     ]
   },
   "/images/vehicle-locations/lapwing-silver-bullet-mallard-card.webp": {

@@ -4,6 +4,8 @@
  * engines (AEO: a quotable quick answer, numbered steps and an FAQ) and
  * generative engines (GEO: clear entities, dates and consistent facts).
  */
+import type { TableData } from "@/components/DataTable";
+
 export type HowToStepImage = { src: string; alt: string };
 
 /** A figure in the article body: the hero or a section image (1600px WebP). */
@@ -28,6 +30,8 @@ export type HowToSection = {
   heading: string;
   /** May use the inline markup RichText supports, e.g. [label](/path) links. */
   paragraphs?: string[];
+  /** Optional table shown after the paragraphs. */
+  table?: TableData;
   list?: string[];
   /** Optional figure shown at the end of the section. */
   image?: HowToFigure;
@@ -606,6 +610,230 @@ export const howToArticles: HowToArticle[] = [
         question: "How do you play fetch with the dogs in GTA 6?",
         answer:
           "Pick up a Mini Football or a Wheee Disc from the beach, hold L2 / LT to aim and press R2 / RT to throw. One of the dogs brings it back so you can throw it again.",
+      },
+    ],
+  },
+  {
+    slug: "cars-without-trackers",
+    title: "Best Cars Without Trackers in GTA 6",
+    seoTitle: "GTA 6 Best Cars Without Trackers: Locations",
+    description:
+      "The best GTA 6 cars with no tracker, where to find each one and what it costs to register, plus how to check any car with WAiNK before you steal it.",
+    keywords: [
+      "gta 6 best cars without trackers",
+      "gta 6 cars without trackers",
+      "gta 6 cars with no tracker",
+      "gta 6 no tracker cars",
+      "gta 6 car tracker",
+      "gta 6 how to remove tracker",
+      "gta 6 standard tracker",
+      "gta 6 advanced tracker",
+      "gta 6 waink scan car",
+      "gta 6 register stolen car",
+      "gta 6 royal ruby emerus",
+      "gta 6 charred toros",
+      "gta 6 andrew node's thrax",
+      "gta 6 purple drank emerus",
+      "gta 6 vanessa's growler",
+      "gta 6 free cars",
+    ],
+    quickAnswer:
+      "The best cars without trackers in GTA 6 are Andrew Node's Thrax on Starfish Island, the Royal Ruby Emerus at Vespucci Mansion, the Purple Drank Emerus on Waxman Island, the Charred Toros in La Perle, the Devil's Rope Gauntlet in Ambrosia and Vanessa's Growler, which is free. To check any other car, scan it with the WAiNK app and look for None in the Tracker field.",
+    thumbnail: {
+      src: "/images/how-to-no-tracker-cars-thumb.webp",
+      alt: "A blue sedan on tall rims driving past painted flyover pillars in Vice City in GTA 6",
+    },
+    hero: {
+      src: "/images/how-to-no-tracker-cars-street.webp",
+      alt: "A blue sedan on tall rims, dirt bikes and other cars on a Vice City street lined with painted flyover pillars in GTA 6",
+      caption:
+        "Any of these could be carrying a tracker. Scan first, steal second. Official GTA VI screenshot (Rockstar Games).",
+    },
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    methods: [
+      {
+        id: "check-for-a-tracker",
+        heading: "How to check a car for a tracker",
+        summary:
+          "Scan the car with the WAiNK app on your phone before you get in. It takes a couple of seconds and tells you everything that matters.",
+        steps: [
+          "Stand near the car, hold Up on the D-pad and open WAiNK.",
+          "Point the phone at the car and press R1 (PS5) or RB (Xbox) to scan it. If nothing happens, hold the button.",
+          "Read the Tracker field. It says None, Standard or Advanced, and None is the one you want.",
+          "Check the rest of the card while you are there. It also shows the lock, the alarm, the sale value and what the car costs to register.",
+          "Already driving? Look above the minimap. A yellow tracker icon means standard and a red one means advanced.",
+        ],
+      },
+      {
+        id: "keep-the-car",
+        heading: "How to keep an untracked car for good",
+        summary:
+          "A stolen car is only yours once you register it. For a car with no tracker, you can do that from Chapter 2.",
+        steps: [
+          "Play Chapter 2 until you have met Moses, who runs an auto shop in Port Gellhorn.",
+          "Steal a car with no tracker, then lose any police before you go near the shop.",
+          "Make sure you have a free vehicle slot. Without one, there is nowhere to put the car.",
+          "Drive to Moses and choose Register. Your first registration with him is free, so save it for something expensive.",
+          "From early in Chapter 3, use any Pay 'n' Spray instead. Pick Register in its menu and pay the cost shown on the car's WAiNK card.",
+        ],
+      },
+    ],
+    sections: [
+      {
+        id: "best-cars",
+        heading: "The best cars with no tracker, and where to find them",
+        paragraphs: [
+          "These are the six worth a special trip. Guides agree on where each one is and that it carries no tracker, and all six are pinned on our map under [standout vehicles](/map?category=standout-vehicle).",
+        ],
+        table: {
+          head: ["Car", "Where it is", "Cost to register, and what to expect"],
+          rows: [
+            [
+              "Andrew Node's Thrax",
+              "A mansion garage on the south side of Starfish Island",
+              "**$70,000.** Scan 10 of the 15 No Flusher tags around Vice Beach to open the garage. Widely rated the fastest car in the game.",
+            ],
+            [
+              "Royal Ruby Emerus",
+              "An open garage by the front gate of Vespucci Mansion, Neptune Circle, Vespucci Island",
+              "**$29,900.** Armed guards patrol the grounds. The front gate is shut, so plan how you will open it before you drive off.",
+            ],
+            [
+              "Purple Drank Emerus",
+              "A shipping container at Chatfield Storage, Waxman Island",
+              "**Cost not confirmed,** so check WAiNK. The yard belongs to a crew of car thieves, and it is guarded.",
+            ],
+            [
+              "Charred Toros",
+              "The front yard of a San4San house off NW 10th Avenue, La Perle, with a fire station behind it",
+              "**$8,950.** It is unlocked, but the yard is full of armed gang members. Coming over the fence from the fire station side is the quieter way in.",
+            ],
+            [
+              "Devil's Rope Gauntlet",
+              "The Hog Stars garage in Ambrosia",
+              "**About $8,500.** It belongs to the Final Chapter bikers, so expect a fight.",
+            ],
+            [
+              "Vanessa's Growler",
+              "A lock-up on Del Rio Boulevard, at the La Perle and Rockridge end",
+              "**Free.** Enter the door code 92665 in Chapter 3. You keep the garage as well as the car.",
+            ],
+          ],
+        },
+      },
+      {
+        id: "which-first",
+        heading: "Which one should you get first?",
+        paragraphs: [
+          "**For nothing at all:** Vanessa's Growler. There is no fight and no fee, and the extra garage is worth as much as the car. Collect it as soon as Chapter 3 opens, because some players report that it can be missed if you move on without it.",
+          "**For your free registration:** the Royal Ruby Emerus. Moses doesn't charge for the first car you register with him, so using that on a $29,900 supercar beats spending it on a runabout.",
+          "**For a tight budget:** the Charred Toros. It is already unlocked, and $8,950 is a small fee for an SUV that looks like nothing else on the road.",
+          "**For outright speed:** Andrew Node's Thrax. The tag hunt takes a while, so treat it as a project for later in the story.",
+        ],
+        image: {
+          src: "/images/how-to-no-tracker-cars-bikers.webp",
+          alt: "Bikers in Final Chapter leather vests riding in a group along a road in Ambrosia in GTA 6",
+          caption:
+            "The Final Chapter in Ambrosia. These are the people who own the Devil's Rope Gauntlet. Official GTA VI screenshot (Rockstar Games).",
+        },
+      },
+      {
+        id: "everyday-cars",
+        heading: "Everyday cars that usually have no tracker",
+        paragraphs: [
+          "Away from the show cars, the rule is simple: the older and cheaper a car looks, the less likely it is to be tracked. The Vapid Montagne XL ($3,400 to register), the Imponte Ruiner '82 ($6,400) and the Canis '82 Crawler have all been scanned with no tracker by several players.",
+          "Treat that as a hint and not a promise. The same model can come up differently from one street to the next, so scan the actual car in front of you. Our [vehicle database](/vehicles) shows how each model compares once you have found a clean one.",
+        ],
+        image: {
+          src: "/images/vehicles/obey-tailgater-s.webp",
+          alt: "A red Obey Tailgater S on a Vice City street in GTA 6",
+          caption:
+            "An Obey Tailgater S. Two parked side by side can give two different scans. Captured in-game.",
+        },
+      },
+      {
+        id: "what-trackers-do",
+        heading: "What trackers do, and how to get rid of one",
+        paragraphs: [
+          "Registering the car is what removes a tracker. A respray on its own does not, and neither does a repair. Which shops will take the car depends on the type of tracker and how far you are through the story.",
+        ],
+        table: {
+          head: ["Tracker", "What happens when you drive it", "When you can register it"],
+          rows: [
+            ["None", "Nothing. Only witnesses and alarms can give you away.", "From Chapter 2 with Moses, or any Pay 'n' Spray from Chapter 3"],
+            [
+              "Standard (yellow)",
+              "Most guides say the police are alerted if you sit still for a few seconds, so keep moving.",
+              "From early Chapter 3, at any Pay 'n' Spray",
+            ],
+            [
+              "Advanced (red)",
+              "Drive slowly and the police get your position. Stay on fast roads.",
+              "Later, once you have finished Randy's car deliveries. Most guides put that in Chapter 4.",
+            ],
+          ],
+        },
+      },
+      {
+        id: "common-mistakes",
+        heading: "Mistakes that cost you the car",
+        list: [
+          "Confusing trackers with alarms. No tracker doesn't mean no alarm, so a clean car can still make plenty of noise when you break in.",
+          "Stealing a car right outside Moses's shop. He turns those away, even with no tracker.",
+          "Scraping it on the way. Damage lowers what you are paid if you sell.",
+          "Leaving it unregistered. A stolen car you haven't registered is temporary and can disappear for good.",
+          "Turning up with the police behind you. Lose them first, then drive in.",
+        ],
+      },
+      {
+        id: "after-you-register",
+        heading: "After you register it",
+        paragraphs: [
+          "A registered car is one of your personal vehicles, so you can have it repaired and delivered with the Scooter Bros app. Our guide to [repairing your vehicle](/how-to/repair-vehicle) covers that step by step. To find the nearest shop for your next registration, open the [Pay 'n' Spray locations on our map](/map?category=pay-n-spray).",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "What is the best car without a tracker in GTA 6?",
+        answer:
+          "Andrew Node's Thrax, in a mansion garage on Starfish Island, is widely rated the fastest car in the game and has no tracker. It costs $70,000 to register. The Royal Ruby Emerus at Vespucci Mansion is the best one you can get earlier.",
+      },
+      {
+        question: "How do you know if a car has a tracker in GTA 6?",
+        answer:
+          "Scan it with the WAiNK app and read the Tracker field, which says None, Standard or Advanced. If you are already driving, a yellow icon above the minimap means a standard tracker and a red one means an advanced tracker.",
+      },
+      {
+        question: "How do you remove a tracker in GTA 6?",
+        answer:
+          "Register the car. Pay 'n' Spray registers cars with standard trackers from early Chapter 3, and cars with advanced trackers once you have finished Randy's car deliveries, which most guides place in Chapter 4. A respray alone does not remove a tracker.",
+      },
+      {
+        question: "Does the Royal Ruby Emerus have a tracker?",
+        answer:
+          "No. It has no lock and no tracker. It is parked in an open garage at Vespucci Mansion on Neptune Circle, Vespucci Island, and the grounds are guarded.",
+      },
+      {
+        question: "Does the Charred Toros have a tracker?",
+        answer:
+          "No. The Charred Toros in La Perle is unlocked and has no tracker. The ordinary Pegassi Toros is a different car and has been scanned with an advanced tracker, so don't mix them up.",
+      },
+      {
+        question: "What is the garage code for Vanessa's Growler?",
+        answer:
+          "92665. It opens the lock-up on Del Rio Boulevard in Vice City during Chapter 3. The car and the garage are both free.",
+      },
+      {
+        question: "Can you keep a stolen car in GTA 6?",
+        answer:
+          "Yes, if you register it and have a free vehicle slot. Moses in Port Gellhorn registers untracked cars from Chapter 2, and your first one with him is free. An unregistered stolen car is temporary.",
+      },
+      {
+        question: "Is there a tracker jammer in GTA 6?",
+        answer:
+          "Previews before launch mentioned signal jammers, but we have not found one you can buy or use in the released game. Registering the car is the way to get rid of a tracker.",
       },
     ],
   },

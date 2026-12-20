@@ -46,7 +46,7 @@ export const gameFacts = {
   releaseDate: "2026-11-19",
   releaseDateLabel: "November 19, 2026",
   platforms: ["PlayStation 5", "Xbox Series X", "Xbox Series S"],
-  gameMode: ["SinglePlayer", "MultiPlayer"],
+  gameMode: ["SinglePlayer"],
   setting: "State of Leonida (Vice City)",
 } as const;
 
@@ -122,6 +122,9 @@ export const headerNav: NavItem[] = [
 export const guideNav: NavItem[] = [
   { href: "/release-date", label: "Release Date" },
   { href: "/platforms", label: "Platforms" },
+  { href: "/gameplay", label: "Gameplay" },
+  { href: "/online", label: "GTA 6 Online" },
+  { href: "/endings", label: "Endings (spoilers)" },
   { href: "/money", label: "Money Methods" },
   { href: "/how-to", label: "How To" },
   { href: "/cheats", label: "Cheat Codes" },
@@ -129,6 +132,9 @@ export const guideNav: NavItem[] = [
   { href: "/strangers-and-freaks", label: "Strangers & Freaks" },
   { href: "/weapons", label: "Weapons" },
   { href: "/easter-eggs", label: "Easter Eggs" },
+  { href: "/collectors-edition", label: "Collector's Edition" },
+  { href: "/real-life-locations", label: "GTA 6 vs Real Life" },
+  { href: "/games-like-gta-6", label: "Games Like GTA 6" },
   { href: "/blog", label: "Blog" },
 ];
 

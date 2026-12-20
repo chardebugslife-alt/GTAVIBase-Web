@@ -1,6 +1,7 @@
 import { absoluteUrl, siteConfig, editorial } from "@/lib/site";
 import { news } from "@/lib/data";
 import { howToArticles } from "@/lib/how-to";
+import { topicGuides } from "@/lib/topic-guides";
 
 export const dynamic = "force-static";
 
@@ -13,6 +14,9 @@ export function GET() {
   const guides = howToArticles.map(
     (a) => `- [${a.title}](${absoluteUrl(`/how-to/${a.slug}`)})`,
   );
+  const topics = Object.entries(topicGuides).map(
+    ([slug, g]) => `- [${g.title}](${absoluteUrl(`/${slug}`)}): ${g.description}`,
+  );
   const body = `# ${siteConfig.name}
 
 > ${siteConfig.description}
@@ -21,13 +25,16 @@ Independent fan site, not affiliated with Rockstar Games or Take-Two. Written by
 
 ## Core pages
 - [GTA 6 release date](${absoluteUrl("/release-date")}): launch date and what happened since
-- [Platforms and performance](${absoluteUrl("/platforms")}): PS5, PS5 Pro, Xbox Series X|S, 30fps target
+- [Platforms and performance](${absoluteUrl("/platforms")}): PS5, PS5 Pro, Xbox Series X|S, PC, PS4 and tested frame rates
 - [Editions and price](${absoluteUrl("/editions")}): Standard and Ultimate pricing
 - [Interactive map](${absoluteUrl("/map")}): Leonida locations and collectibles
 - [Vehicles](${absoluteUrl("/vehicles")}) and [vehicle picker](${absoluteUrl("/vehicles/picker")})
 - [Weapons](${absoluteUrl("/weapons")}), [cheats](${absoluteUrl("/cheats")}), [money methods](${absoluteUrl("/money")})
 - [Characters](${absoluteUrl("/characters")}), [trailers](${absoluteUrl("/trailers")}), [missions](${absoluteUrl("/missions")}), [Strangers & Freaks](${absoluteUrl("/strangers-and-freaks")}), [Easter eggs](${absoluteUrl("/easter-eggs")})
 - [FAQ](${absoluteUrl("/faq")}), [About and editorial standards](${absoluteUrl("/about")})
+
+## Topic guides
+${topics.join("\n")}
 
 ## How-to guides
 ${guides.join("\n")}

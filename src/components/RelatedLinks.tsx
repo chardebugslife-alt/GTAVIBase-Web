@@ -47,7 +47,7 @@ const destinations: Record<string, Item> = {
   platforms: {
     href: "/platforms",
     title: "Platforms",
-    blurb: "PS5 and Xbox Series X|S are confirmed. PC, PS4 and the rest, answered.",
+    blurb: "PS5, Xbox, PC and PS4 answered, with how each console runs the game.",
   },
   money: {
     href: "/money",
@@ -84,6 +84,36 @@ const destinations: Record<string, Item> = {
     title: "Easter Eggs",
     blurb: "Secrets players have found in Leonida, with where to look and how to trigger them.",
   },
+  gameplay: {
+    href: "/gameplay",
+    title: "Gameplay Explained",
+    blurb: "Switching characters, the six-star wanted system, carry limits and how long it takes.",
+  },
+  endings: {
+    href: "/endings",
+    title: "Endings (spoilers)",
+    blurb: "Every way the story can finish, and what the best ending needs.",
+  },
+  online: {
+    href: "/online",
+    title: "GTA 6 Online",
+    blurb: "Is there multiplayer yet? What is official on online, co-op and crossplay.",
+  },
+  realLife: {
+    href: "/real-life-locations",
+    title: "GTA 6 vs Real Life",
+    blurb: "Vice City next to Miami: the regions, neighborhoods and landmarks matched up.",
+  },
+  gamesLike: {
+    href: "/games-like-gta-6",
+    title: "Games Like GTA 6",
+    blurb: "Ten games to play next on PS5 and Xbox, sorted by what you liked most.",
+  },
+  collectors: {
+    href: "/collectors-edition",
+    title: "Collector's Edition & Controllers",
+    blurb: "What is in the $399.99 box, and the two limited edition PS5 controllers.",
+  },
   faq: {
     href: "/faq",
     title: "FAQ",
@@ -93,15 +123,15 @@ const destinations: Record<string, Item> = {
 
 export type Section = keyof typeof destinations;
 
-/** Curated onward links for each section — three relevant next stops. */
+/** Curated onward links for each section: three relevant next stops. */
 const related: Record<Section, Section[]> = {
-  characters: ["setting", "trailers", "faq"],
-  setting: ["characters", "vehicles", "trailers"],
+  characters: ["endings", "trailers", "setting"],
+  setting: ["realLife", "vehicles", "easterEggs"],
   vehicles: ["missions", "easterEggs", "editions"],
-  missions: ["easterEggs", "vehicles", "howTo"],
+  missions: ["endings", "easterEggs", "howTo"],
   easterEggs: ["missions", "vehicles", "setting"],
-  trailers: ["releaseDate", "characters", "vehicles"],
-  editions: ["platforms", "releaseDate", "faq"],
+  trailers: ["gameplay", "characters", "vehicles"],
+  editions: ["collectors", "platforms", "releaseDate"],
   news: ["releaseDate", "trailers", "community"],
   community: ["news", "blog", "releaseDate"],
   blog: ["setting", "howTo", "news"],
@@ -110,8 +140,14 @@ const related: Record<Section, Section[]> = {
   cheats: ["weapons", "howTo", "easterEggs"],
   howTo: ["vehicles", "weapons", "cheats"],
   weapons: ["vehicles", "cheats", "missions"],
-  releaseDate: ["howTo", "platforms", "editions"],
-  platforms: ["releaseDate", "howTo", "editions"],
+  releaseDate: ["online", "platforms", "editions"],
+  platforms: ["online", "gamesLike", "editions"],
+  gameplay: ["howTo", "weapons", "missions"],
+  endings: ["missions", "characters", "gamesLike"],
+  online: ["platforms", "gamesLike", "editions"],
+  realLife: ["setting", "easterEggs", "trailers"],
+  gamesLike: ["online", "gameplay", "easterEggs"],
+  collectors: ["editions", "platforms", "releaseDate"],
 };
 
 /**

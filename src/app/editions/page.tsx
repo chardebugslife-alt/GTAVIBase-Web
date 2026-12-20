@@ -185,6 +185,25 @@ export default function EditionsPage() {
           </p>
         </section>
 
+        <section aria-labelledby="collectors-heading" id="collectors-edition" className="mt-12 scroll-mt-24">
+          <h2 id="collectors-heading" className="font-display text-3xl">
+            What about the collector&rsquo;s edition?
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted">
+            The $399.99 collector&rsquo;s box, The Goodtime State, is
+            merchandise and does not include the game. You would still need one
+            of the two editions above. Our{" "}
+            <Link
+              href="/collectors-edition"
+              className="font-semibold text-pink hover:underline"
+            >
+              collector&rsquo;s edition and controller guide
+            </Link>{" "}
+            lists all 11 items, along with the two limited edition PS5
+            controllers.
+          </p>
+        </section>
+
         <Analysis heading="Who the $20 Ultimate Edition upgrade is for">
           <p>
             The Ultimate Edition costs $20 more than Standard and, by Rockstar&rsquo;s
@@ -197,7 +216,8 @@ export default function EditionsPage() {
           </p>
           <p>
             Two details tip the decision. The Ultimate Edition is digital only,
-            so anyone who wants a disc is choosing Standard by default. And
+            so anyone who wants a box on the shelf is choosing Standard, and that
+            box holds a download code and no disc. And
             because the month of GTA+ comes with any digital purchase around
             launch, it is not a reason on its own to pay the difference. The
             upgrade makes sense for players who already know they will spend

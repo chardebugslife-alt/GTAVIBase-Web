@@ -3,6 +3,7 @@ import { AdRails } from "@/components/AdRails";
 import { Fragment } from "react";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { DataTable } from "@/components/DataTable";
 import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { pageMetadata, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
@@ -15,14 +16,36 @@ import {
 import { AdBreak } from "@/components/AdUnit";
 
 export const metadata: Metadata = pageMetadata({
-  title: "GTA 6 Characters: Lucia, Jason & Full Cast",
+  title: "GTA 6 Characters, Cast & Voice Actors",
   description:
-    "Who are the GTA 6 main characters? Lucia Caminos and Jason Duval, both playable. Every character Rockstar has named — Cal Hampton, Boobie Ike, Dre’Quan Priest, Real Dimez, Raul Bautista and Brian Heder — with roles, backstories and trailer appearances.",
+    "Meet the GTA 6 characters and the actors who play them: Dylan Rourke as Jason Duval, Manni L. Perez as Lucia Caminos, plus Cal, Boobie Ike, Raul and more.",
   path: "/characters",
 });
 
 /** Bump when the cast changes or the page is re-checked against Rockstar's site. */
-const lastVerified = "October 26, 2026";
+const lastVerified = "December 20, 2026";
+
+/** Main roles as credited in the game. */
+const voiceCast = {
+  head: ["Character", "Actor", "Good to know"],
+  rows: [
+    ["Jason Duval", "Dylan Rourke", "One of the two playable leads"],
+    ["Lucia Caminos", "Manni L. Perez", "Nominated for Best Performance at The Game Awards 2026"],
+    ["Cal Hampton", "Bobby Moynihan", "From Saturday Night Live"],
+    ["Brian Heder", "Stephen Root", "From Office Space and Barry"],
+    ["Raul Bautista", "Manny Perez", "A different actor from Manni L. Perez"],
+    ["Boobie Ike", "Mike Forbs", "Plays the club and studio boss"],
+    ["Dre’Quan Priest", "Naiqui Macabroad", "Plays the label owner"],
+    ["Bae-Luxe (Real Dimez)", "Hood Brat", "Half of the rap duo"],
+    ["Roxy (Real Dimez)", "Krissy Celess", "The other half of the duo"],
+    ["Lori Heder", "Orlagh Cassidy", "Plays Brian’s wife"],
+    ["Vicki", "Taryn Manning", "From Orange Is the New Black"],
+    ["Mia Caminos", "Roselyn Sanchez", "From Without a Trace"],
+    ["Kordell Grant", "Michael Jai White", "From Black Dynamite and Spawn"],
+    ["DWNPLY", "Denzel Curry", "Rapper in real life too"],
+    ["Kenton Rees", "Machel Montano", "Soca singer from Trinidad and Tobago"],
+  ],
+};
 
 export default function CharactersPage() {
   return (
@@ -164,6 +187,25 @@ export default function CharactersPage() {
           </div>
         </section>
 
+        <section aria-labelledby="voice-heading" id="voice-actors" className="mt-16 scroll-mt-24">
+          <h2 id="voice-heading" className="font-display text-3xl">
+            GTA 6 voice actors
+          </h2>
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">
+            Rockstar kept the cast quiet until launch, and the credits settled
+            it. <strong className="text-foreground">Dylan Rourke</strong> plays
+            Jason and{" "}
+            <strong className="text-foreground">Manni L. Perez</strong> plays
+            Lucia. These are the main roles, as credited in the game.
+          </p>
+          <DataTable {...voiceCast} />
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted">
+            Music fans will hear familiar voices too. Bad Bunny, Lana Del Rey
+            and &ldquo;Weird Al&rdquo; Yankovic all have parts on the in-game
+            radio, and Kodak Black and Sexyy Red appear as themselves.
+          </p>
+        </section>
+
         <AdBreak />
 
         <section aria-labelledby="duo-heading" className="mt-16 max-w-3xl">
@@ -230,16 +272,19 @@ export default function CharactersPage() {
             <p>
               Rockstar has established who its cast are, where they start and how
               they connect. What the official bios stop short of is everything
-              that happens next: it has not confirmed a voice cast, or detailed
-              how the character-switching system, missions or endings work, and
-              the supporting players arrive with roles rather than arcs. A great
-              deal of confident &ldquo;detail&rdquo; circulating online — specific
-              backstories, chapter counts, who betrays whom — traces back to rumours
-              and insider posts, not to Rockstar.
+              that happens next, and this page stays free of story spoilers for
+              the same reason. If you want to know how it finishes, our{" "}
+              <Link
+                href="/endings"
+                className="font-semibold text-pink hover:underline"
+              >
+                GTA 6 endings guide
+              </Link>{" "}
+              covers every outcome.
             </p>
             <p>
-              That includes the stat-sheet details people search for most. Rockstar
-              has never published ages or heights for Lucia or Jason. Figures like
+              Some details people search for are still unknown. Rockstar has never
+              published ages or heights for Lucia or Jason. Figures like
               5&prime;3&Prime; for Lucia and 6&prime;1&Prime; for Jason are quoted
               confidently across the web, but they originate from fan wikis rather
               than any Rockstar source, and the ages attached to the pair are
@@ -249,8 +294,9 @@ export default function CharactersPage() {
               quoting a precise number.
             </p>
             <p>
-              Everything on this page is drawn from Rockstar&rsquo;s official
-              trailers and reveals. Fan discussion and trailer breakdowns live in
+              The character write-ups on this page are drawn from Rockstar&rsquo;s
+              official trailers and reveals, and the cast list from the
+              game&rsquo;s credits. Fan discussion and trailer breakdowns live in
               our clearly labelled{" "}
               <Link
                 href="/community"
