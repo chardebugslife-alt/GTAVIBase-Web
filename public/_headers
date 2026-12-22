@@ -1,0 +1,25 @@
+# Headers for files served straight from static assets, without the Worker
+# (the "!/..." entries of runWorkerFirst in cloudflare.config.ts). Those
+# requests skip next.config.ts headers(), which still covers pages: keep the
+# two in step.
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noai, noimageai
+
+# vinext writes this rule itself only when there is no public/_headers.
+# Scripts, styles and fonts have content hashes in their names.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# A replaced picture keeps its name, so cache for a day, not for ever.
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Map pin icons never change at the same URL.
+/map-icons/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Map markers: serve from cache for a day, refresh in the background.
+/data/map.json
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

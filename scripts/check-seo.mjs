@@ -28,17 +28,39 @@ const decode = (s) =>
     .replace(/&gt;/g, ">")
     .replace(/&amp;/g, "&");
 
-const sitemap = await (await fetch(`${origin}/sitemap.xml`)).text();
+// The live site answers bursts with 429 Too Many Requests: wait and try again.
+async function get(url) {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(url);
+    if (res.status !== 429 || attempt === 4) return res;
+    const wait = Number(res.headers.get("retry-after")) || 2 ** attempt * 2;
+    await new Promise((r) => setTimeout(r, wait * 1000));
+  }
+}
+
+const sitemapRes = await get(`${origin}/sitemap.xml`).catch((e) => {
+  console.log(`Could not reach ${origin}: ${e.cause?.code ?? e.message}`);
+  process.exit(1);
+});
+if (!sitemapRes.ok) {
+  console.log(`Could not read ${origin}/sitemap.xml: HTTP ${sitemapRes.status}`);
+  process.exit(1);
+}
+const sitemap = await sitemapRes.text();
 const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   (m) => new URL(m[1]).pathname,
 );
+if (!paths.length) {
+  console.log(`${origin}/sitemap.xml lists no pages.`);
+  process.exit(1);
+}
 
 const problems = [];
 let next = 0;
 async function worker() {
   while (next < paths.length) {
     const path = paths[next++];
-    const res = await fetch(origin + path);
+    const res = await get(origin + path);
     if (!res.ok) {
       problems.push(`${path}: HTTP ${res.status}`);
       continue;
@@ -51,7 +73,9 @@ async function worker() {
       problems.push(`${path}: description is ${desc.length} characters (${DESC_MIN}-${DESC_MAX}): ${desc}`);
   }
 }
-await Promise.all(Array.from({ length: 8 }, worker));
+// Fewer requests at once against the live site than a local build.
+const workers = /^https?:\/\/(localhost|127\.0\.0\.1)/.test(origin) ? 8 : 3;
+await Promise.all(Array.from({ length: workers }, worker));
 
 if (problems.length) {
   console.log(problems.sort().join("\n"));

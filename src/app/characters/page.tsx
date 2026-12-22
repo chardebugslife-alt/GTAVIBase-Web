@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AdRails } from "@/components/AdRails";
 import { Fragment } from "react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { JsonLd } from "@/components/JsonLd";
 import { DataTable } from "@/components/DataTable";
 import { FaqGrid } from "@/components/FaqGrid";

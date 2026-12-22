@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { FaqGrid } from "@/components/FaqGrid";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { Fragment } from "react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import {
   pageMetadata,
   breadcrumbJsonLd,

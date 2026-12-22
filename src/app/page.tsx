@@ -1,6 +1,6 @@
 import { AdRails } from "@/components/AdRails";
 import { Fragment } from "react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { FaqGrid } from "@/components/FaqGrid";
 import { JsonLd } from "@/components/JsonLd";
 import { videoGameJsonLd, videoObjectJsonLd } from "@/lib/seo";

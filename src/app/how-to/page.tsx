@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AdRails } from "@/components/AdRails";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { SiteImage } from "@/components/SiteImage";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";

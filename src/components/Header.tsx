@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { headerNav } from "@/lib/site";
 import { MobileNav } from "@/components/MobileNav";
 import { NavLink } from "@/components/NavLink";

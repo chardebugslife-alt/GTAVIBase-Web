@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { AdRails } from "@/components/AdRails";
 import { JsonLd } from "@/components/JsonLd";
 import { VehiclePicker } from "@/components/VehiclePicker";

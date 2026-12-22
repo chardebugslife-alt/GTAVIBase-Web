@@ -4,7 +4,7 @@ import { vehicleStats, vehiclePhotos } from "@/lib/vehicle-stats";
 import { vehicleLocations } from "@/lib/vehicle-locations";
 import { VehicleLocationButton } from "@/components/VehicleLocationButton";
 import { Fragment } from "react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { AdRails } from "@/components/AdRails";
 import { VehicleFilter } from "@/components/VehicleFilter";
 import { CompareButton, CompareTray } from "@/components/VehicleCompare";

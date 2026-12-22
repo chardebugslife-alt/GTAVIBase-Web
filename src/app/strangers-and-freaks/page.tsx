@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { AdRails } from "@/components/AdRails";
 import { AdBreak } from "@/components/AdUnit";
 import { FaqGrid } from "@/components/FaqGrid";

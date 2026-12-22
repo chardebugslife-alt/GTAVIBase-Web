@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { mainNav, guideNav, siteConfig, gameFacts, socialLinks } from "@/lib/site";
 import { cmpEnabled } from "@/lib/ads";
 import { PrivacySettingsLink } from "@/components/PrivacySettingsLink";
