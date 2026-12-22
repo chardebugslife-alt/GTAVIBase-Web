@@ -18,7 +18,7 @@ import { AdBreak } from "@/components/AdUnit";
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Trailer: Every Official GTA VI Trailer",
   description:
-    "Watch the new GTA 6 Launch Trailer and every official Grand Theft Auto VI trailer in full: Trailer 1, Trailer 2 and the 27-minute Extended Look, with release dates, run times, songs and what each one shows.",
+    "Watch every official GTA 6 trailer in full: Trailer 1, Trailer 2, the Launch Trailer and the 27-minute Extended Look, with dates, run times and songs.",
   path: "/trailers",
 });
 

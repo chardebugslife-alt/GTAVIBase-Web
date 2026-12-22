@@ -62,6 +62,19 @@ function Block({ block }: { block: GuideBlock }) {
       return <DataTable head={block.head} rows={block.rows} />;
     case "figure":
       return <Figure image={block} />;
+    case "downloads":
+      return (
+        <div className="mt-6 max-w-3xl">
+          <div className="flex flex-wrap gap-3">
+            {block.links.map((link) => (
+              <a key={link.href} href={link.href} target="_blank" rel="noopener" className="btn-accent">
+                {link.label}
+              </a>
+            ))}
+          </div>
+          <p className="mt-3 text-sm text-muted">{block.note}</p>
+        </div>
+      );
     case "tip":
       return (
         <p className="mt-5 max-w-3xl border-l-2 border-accent bg-accent-wash px-5 py-4 leading-relaxed text-secondary">

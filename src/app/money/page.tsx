@@ -117,6 +117,14 @@ export default function MoneyPage() {
           <p className="mt-5 max-w-2xl rounded-xl border border-white/10 p-4 font-semibold leading-relaxed text-foreground">
             {moneyPatchedNote}
           </p>
+          <p className="mt-5 max-w-2xl leading-relaxed text-muted">
+            Looking for something that still pays?{" "}
+            <Link href="/how-to/rob-bank-vaults" className="text-accent-deep underline underline-offset-4">
+              Robbing bank vaults
+            </Link>{" "}
+            brings in $65,000 to $205,000 a time once you are near the end of
+            Chapter 4.
+          </p>
         </header>
 
         {moneyMethods.map((m, i) => (

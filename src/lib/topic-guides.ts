@@ -1,7 +1,8 @@
 /**
  * Long-form reference pages that each answer one popular GTA 6 search:
- * /gameplay, /endings, /online, /real-life-locations, /games-like-gta-6 and
- * /collectors-edition. All are rendered by src/components/TopicGuide.tsx.
+ * /gameplay, /endings, /choices, /online, /real-life-locations,
+ * /games-like-gta-6, /collectors-edition and /wallpapers. All are rendered by
+ * src/components/TopicGuide.tsx.
  *
  * Text may use the inline markup RichText supports: **bold**, *italic* and
  * [label](/path). FAQ answers and quick answers are plain text, because they
@@ -24,6 +25,8 @@ export type GuideBlock =
   | { type: "p" | "h3" | "tip"; text: string }
   | { type: "ul" | "ol"; items: string[] }
   | ({ type: "table" } & TableData)
+  /** Buttons to official downloads on other sites, which RichText doesn't link. */
+  | { type: "downloads"; links: { href: string; label: string }[]; note: string }
   | ({ type: "figure" } & GuideFigure);
 
 export type TopicGuideData = {
@@ -111,7 +114,7 @@ const gameplay: TopicGuideData = {
         },
         {
           type: "p",
-          text: "They are more than two character models. Each has a relationship with the other that rises and falls, plus a criminal profile based on how violent you are. Both carry through to the finale, so the way you play in hour ten can matter in hour fifty. Our [endings guide](/endings) explains how, and it has spoilers.",
+          text: "The two have a relationship that rises and falls, and each has a criminal profile based on how violent you are. Both carry through to the finale, so the way you play in hour ten can matter in hour fifty. Our [endings guide](/endings) explains how, and it has spoilers.",
         },
       ],
     },
@@ -145,7 +148,7 @@ const gameplay: TopicGuideData = {
       blocks: [
         {
           type: "p",
-          text: "You carry two handguns and two long guns, and the rest stay in storage. There is no dual-wielding. That turns a loadout into a decision, so it's worth knowing what each gun is good for before a big job. Our [weapons database](/weapons) lists all 200 with prices.",
+          text: "You carry two handguns and two long guns, and the rest stay in storage. There is no dual-wielding, so it's worth knowing what each gun is good for before you pick a loadout for a big job. Our [weapons database](/weapons) lists all 200 with prices.",
         },
         {
           type: "p",
@@ -182,7 +185,7 @@ const gameplay: TopicGuideData = {
       blocks: [
         {
           type: "p",
-          text: "Most players who finish the story report 50 to 60 hours, and slower playthroughs reach about 80. Full completion is closer to 200. These are player reports, because Rockstar has not published a figure.",
+          text: "Most players who finish the story report 50 to 60 hours, and slower playthroughs reach about 80. Full completion is closer to 200. These numbers come from players, because Rockstar has not published one.",
         },
         {
           type: "p",
@@ -218,7 +221,7 @@ const gameplay: TopicGuideData = {
         },
         {
           type: "p",
-          text: "Short on cash for any of it? Start with our [money methods](/money).",
+          text: "If you're short on cash for any of it, start with our [money methods](/money).",
         },
       ],
     },
@@ -397,7 +400,7 @@ const endings: TopicGuideData = {
       blocks: [
         {
           type: "p",
-          text: "These two ratings build up over the whole game. Check them before you start the last missions.",
+          text: "These two ratings build up over the whole game. Check them before you start the last missions. Sparing people helps your profile, and our guide to [who you can save](/choices) lists every chance you get.",
         },
         {
           type: "table",
@@ -433,7 +436,7 @@ const endings: TopicGuideData = {
         },
         {
           type: "p",
-          text: "The tower is harder, because the couple have to be broken up first. Load an older save for that one. It's also why a manual save before Protective Custody is worth making. Once you start the finale, you can't go back to free roam until it's over.",
+          text: "The tower is harder, because the couple have to be broken up first, so load an older save for that one. That's another reason to make a manual save before Protective Custody: once you start the finale, you can't go back to free roam until it's over.",
         },
         {
           type: "p",
@@ -567,7 +570,7 @@ const online: TopicGuideData = {
         },
         {
           type: "p",
-          text: "Want something to play with friends tonight? Several of the [games like GTA 6](/games-like-gta-6) on our list have co-op or online play.",
+          text: "If you want something to play with friends tonight, several of the [games like GTA 6](/games-like-gta-6) on our list have co-op or online play.",
         },
       ],
     },
@@ -581,7 +584,7 @@ const online: TopicGuideData = {
         },
         {
           type: "p",
-          text: "It's worth remembering that GTA Online has never had crossplay between PlayStation and Xbox. If you plan to play with a group later, the safe choice is to buy on the [same console](/platforms) as your friends.",
+          text: "GTA Online has never had crossplay between PlayStation and Xbox, so if you plan to play with a group later, the safe choice is to buy on the [same console](/platforms) as your friends.",
         },
       ],
     },
@@ -829,7 +832,7 @@ const realLife: TopicGuideData = {
     {
       question: "What is Mount Kalaga based on?",
       answer:
-        "Nobody agrees. The red canyon looks most like Providence Canyon in Georgia, while others point to the hills of north Florida. Rockstar has not said.",
+        "Nobody agrees. The red canyon looks most like Providence Canyon in Georgia, but some people point to the hills of north Florida instead. Rockstar has not said.",
     },
   ],
   related: "realLife",
@@ -856,7 +859,7 @@ const gamesLike: TopicGuideData = {
   hero: {
     src: "/images/games-like-gta-6-hero.webp",
     alt: "Key art for GTA VI: An Extended Look, with Jason and Lucia wearing bandanas outside a gas station",
-    caption: "Finished with Leonida for now? Official GTA VI key art (Rockstar Games).",
+    caption: "Jason and Lucia outside a gas station. Official GTA VI key art (Rockstar Games).",
   },
   published: "2026-12-20",
   updated: "2026-12-20",
@@ -894,7 +897,7 @@ const gamesLike: TopicGuideData = {
         { type: "h3", text: "Red Dead Redemption 2" },
         {
           type: "p",
-          text: "This is the one to play first. It's Rockstar's previous game, and you can see where GTA 6 got its ideas: animals that hunt each other, strangers who remember you, and two carried long guns instead of a pocket arsenal. It's slower, and it's a western. It also has one of the best stories Rockstar has told.",
+          text: "This is the one to play first. It's Rockstar's previous game, and you can see where GTA 6 got its ideas: animals that hunt each other, strangers who remember you, and two carried long guns instead of a pocket arsenal. It's slower and it's a western, but it also has one of the best stories Rockstar has told.",
         },
         {
           type: "figure",
@@ -921,7 +924,7 @@ const gamesLike: TopicGuideData = {
         { type: "h3", text: "Mafia: Definitive Edition" },
         {
           type: "p",
-          text: "A full remake of the 2002 original, set in the 1930s city of Lost Heaven. Great cars, sharp suits and a story that knows when to stop. A version for PS5 and Xbox Series X|S arrived in August 2026.",
+          text: "A full remake of the 2002 original, set in the 1930s city of Lost Heaven. It has great cars, sharp suits and a story that knows when to stop. A version for PS5 and Xbox Series X|S arrived in August 2026.",
         },
         { type: "h3", text: "Sleeping Dogs: Definitive Edition" },
         {
@@ -981,7 +984,7 @@ const gamesLike: TopicGuideData = {
         },
         {
           type: "p",
-          text: "Not finished with GTA 6 yet? There are [cheat codes](/cheats), [Easter eggs](/easter-eggs) and [other endings](/endings) to see first.",
+          text: "If you haven't finished with GTA 6 yet, there are [cheat codes](/cheats), [Easter eggs](/easter-eggs) and [other endings](/endings) to see first.",
         },
       ],
     },
@@ -1062,7 +1065,7 @@ const collectors: TopicGuideData = {
         },
         {
           type: "p",
-          text: "Only looking for the game? Our [editions and price guide](/editions) compares Standard and Ultimate.",
+          text: "If you only want the game, our [editions and price guide](/editions) compares Standard and Ultimate.",
         },
       ],
     },
@@ -1169,7 +1172,7 @@ const collectors: TopicGuideData = {
         },
         {
           type: "p",
-          text: "Sony hasn't announced a GTA 6 console or an official PS5 bundle either. Some stores put a PS5 and a game code together themselves. That can be convenient, but add up the separate prices before assuming it's a deal. Not sure which console to get? See our [platform comparison](/platforms).",
+          text: "Sony hasn't announced a GTA 6 console or an official PS5 bundle either. Some stores put a PS5 and a game code together themselves. That can be convenient, but add up the separate prices before assuming it's a deal. If you're not sure which console to get, see our [platform comparison](/platforms).",
         },
       ],
     },
@@ -1183,7 +1186,7 @@ const collectors: TopicGuideData = {
         },
         {
           type: "p",
-          text: "Buying for a fan? A controller is the safer gift for someone on PS5. Rockstar's T-shirts, caps and bags cost far less, and you can see them in our [setup and merch guide](/blog/gta-6-setup-and-merch).",
+          text: "If you're buying for a fan on PS5, a controller is the safer gift. Rockstar's T-shirts, caps and bags cost far less, and you can see them in our [setup and merch guide](/blog/gta-6-setup-and-merch).",
         },
       ],
     },
@@ -1224,13 +1227,481 @@ const collectors: TopicGuideData = {
   related: "collectors",
 };
 
+const choices: TopicGuideData = {
+  label: "Story Choices",
+  title: "GTA 6 Choices: Who Can You Save?",
+  seoTitle: "GTA 6 Choices: Save Nicole, Kill Felipe or Not",
+  description:
+    "Every GTA 6 choice that decides who lives: how to save Nicole in The Cartel Heist, whether to kill or spare Felipe, if Yago can be saved, and what you get.",
+  keywords: [
+    "gta 6 choices",
+    "gta 6 how to save nicole",
+    "gta 6 kill felipe or not",
+    "gta 6 kill or spare felipe",
+    "gta 6 is it possible to save yago",
+    "gta 6 save or leave yago",
+    "gta 6 cartel heist perfect run",
+    "gta 6 cartel heist 10 million",
+    "gta 6 spare or kill arnold",
+    "gta 6 do choices matter",
+  ],
+  warning: "Story spoilers for Chapters 1 to 5. This page names characters who can die.",
+  quickAnswer:
+    "You can save Nicole in GTA 6 by finishing The Cartel Heist without an alarm and with all $10 million. If you don't, Felipe abandons the crew, and a later mission lets you kill him for $20,000 or spare him for his '80 Impaler. Sparing him is better for your criminal profile. Yago can't be saved, whichever option you pick.",
+  hero: {
+    src: "/images/choices-hero.webp",
+    alt: "Jason and Lucia seen from behind, carrying bags and guns towards a burning car at night in GTA 6",
+    caption: OFFICIAL,
+  },
+  published: "2026-12-20",
+  updated: "2026-12-20",
+  sections: [
+    {
+      id: "every-choice",
+      heading: "Every choice that decides who lives",
+      blocks: [
+        {
+          type: "p",
+          text: "Most deaths in GTA 6 are part of the story and nothing you do will stop them. These are the moments where you get a say, in the order you reach them.",
+        },
+        {
+          type: "table",
+          head: ["Who and where", "Can you save them?", "What changes"],
+          rows: [
+            [
+              "Arnold, in Hey Arnold! (Chapter 1)",
+              "Yes. Kill or spare.",
+              "Sparing keeps your profile cleaner. Some guides also report $10,000 from Brian in Chapter 4.",
+            ],
+            [
+              "Halifax, in Dubious Provenance (Chapter 3)",
+              "Yes. Shoot or spare.",
+              "Sparing is better for your profile.",
+            ],
+            [
+              "Yago, in Brother to Brother (from Chapter 3)",
+              "No. Both options end the same way.",
+              "Leaving him marks you as Ruthless. Trying to save him doesn't.",
+            ],
+            [
+              "Nicole, in The Cartel Heist (Chapter 3)",
+              "Yes, with a perfect run.",
+              "A quiet escape with the full $10 million, and Felipe stays loyal.",
+            ],
+            [
+              "Felipe, in Bad Driver! (Chapter 4)",
+              "Yes. Kill or spare.",
+              "$20,000 for killing him, or his '80 Impaler for sparing him.",
+            ],
+            [
+              "Omar, in VCIA Takedown (Chapter 4)",
+              "Yes. Wound him or knock him out.",
+              "Killing him counts against your profile.",
+            ],
+          ],
+        },
+        {
+          type: "p",
+          text: "The last big decision, what to do with Captain Méndez in Chapter 5, changes the ending itself. It has its own page: [every GTA 6 ending](/endings).",
+        },
+      ],
+    },
+    {
+      id: "save-nicole",
+      heading: "How to save Nicole in The Cartel Heist",
+      blocks: [
+        {
+          type: "p",
+          text: "Nicole Park is the crew's safe cracker. She lives if you leave the bank with all ten $1 million stacks and no alarm. Take nine, or trip an alarm, and she is shot during the escape.",
+        },
+        {
+          type: "p",
+          text: "The vault timer decides it. A good run gives you about 55 seconds inside, which is enough for all ten stacks. A bad one gives you about 31, which isn't. Four earlier missions affect how long you get.",
+        },
+        {
+          type: "table",
+          head: ["Mission before the heist", "What to do", "How you know it worked"],
+          rows: [
+            [
+              "Company Property",
+              "Stop the police cars ramming Brian's truck",
+              "You arrive with every piece of cargo",
+            ],
+            [
+              "Safe Word",
+              "Keep practicing on the safe with Nicole",
+              "She tells you it was a perfect run",
+            ],
+            [
+              "The Missing Link",
+              "Question Monty until he has nothing left",
+              "The game shows Fully Interrogated",
+            ],
+            [
+              "Hidden Charges",
+              "Ask for help, then plant all three charges",
+              "All three cell towers are rigged",
+            ],
+          ],
+        },
+        { type: "h3", text: "On the day" },
+        {
+          type: "ol",
+          items: [
+            "**Make a manual save** in its own slot before you start The Cartel Heist.",
+            "**Turn on Simplified Minigames** in the settings. It makes the safe easier, and you can switch it off afterwards.",
+            "**Call Nicole as Lucia** first. Two guides include this step, and it only takes a minute.",
+            "**Gather the hostages** in the middle of the lobby and watch the man in the side office, who reaches for a gun. Knock him out. Don't kill anyone.",
+            "**Let the guard downstairs switch off the alarms** before you knock him out. Wait for the message that says they're disabled.",
+            "**Clear the roof quickly** as Jason, so nobody reaches the alarm panel. Aim for the legs.",
+            "**Hook the cable on the safe fast, then listen.** A chime means you have the long timer. If you don't hear it, load the last checkpoint and try that part again.",
+            "**Grab the stacks in the middle first,** then work around the edge until you have all ten.",
+          ],
+        },
+        {
+          type: "figure",
+          src: "/images/choices-raul.webp",
+          alt: "Official artwork of Raul Bautista in a pale suit holding a red leather bag in GTA 6",
+          caption: "Raul Bautista, who plans the bank job. Official GTA VI artwork (Rockstar Games).",
+        },
+        {
+          type: "tip",
+          text: "**One disagreement.** Nearly every guide says Nicole survives a perfect run. One says she can't be saved at all. The perfect run is also the biggest payout, so it's worth doing either way.",
+        },
+      ],
+    },
+    {
+      id: "felipe",
+      heading: "Should you kill or spare Felipe?",
+      blocks: [
+        {
+          type: "p",
+          text: "Felipe is the getaway driver who leaves when The Cartel Heist goes wrong. Andrea then asks you to track him down to Jacob's Tavern in Millport, in an optional Chapter 4 mission called Bad Driver!",
+        },
+        {
+          type: "table",
+          head: ["What you get", "Kill Felipe", "Spare Felipe"],
+          rows: [
+            ["Money", "$20,000 from Andrea", "Nothing from Andrea"],
+            [
+              "Car",
+              "None",
+              "His Declasse '80 Impaler, which you collect later after he texts you",
+            ],
+            ["Criminal profile", "No bonus", "A boost toward Professional"],
+            ["Story", "No change", "No change"],
+          ],
+        },
+        {
+          type: "p",
+          text: "**Spare him if you want the best ending,** because that needs a Professional profile. **Kill him if you need the cash.** The Impaler won't make up the difference: it sells for about $2,450, and costs $1,050 to register if you'd rather keep it.",
+        },
+        {
+          type: "p",
+          text: "Play Bad Driver! before you start Power Play, or you lose the mission and both rewards. If it never showed up in the first place, that's good news: Felipe stayed, so you got the perfect heist.",
+        },
+        {
+          type: "figure",
+          src: "/images/choices-armed.webp",
+          alt: "Jason and Lucia standing side by side with guns in a dark building in GTA 6",
+          caption: OFFICIAL,
+        },
+      ],
+    },
+    {
+      id: "yago",
+      heading: "Is it possible to save Yago?",
+      blocks: [
+        {
+          type: "p",
+          text: "No. At the end of Brother to Brother his car flips, and you can choose Save Yago or Leave Yago. Jason can't get the door open in time, so the car explodes either way.",
+        },
+        {
+          type: "p",
+          text: "Pick Save Yago anyway. Leaving him puts a Ruthless mark on Jason's criminal profile. You keep Yago's car whichever you choose. His missions are part of the [Strangers & Freaks](/strangers-and-freaks) list.",
+        },
+      ],
+    },
+    {
+      id: "do-choices-matter",
+      heading: "Do your choices change the ending?",
+      blocks: [
+        {
+          type: "p",
+          text: "Not directly. Saving any one person on this list doesn't switch you to a different ending. What counts is the total: each time you spare someone your criminal profile stays cleaner, and the best ending needs a Professional profile, a strong relationship and $2,000,000 saved.",
+        },
+        {
+          type: "p",
+          text: "There's no mission replay during the story, and the autosave gets overwritten. Make a manual save before each mission in the first table, because you can't save once a mission has started. The [missions page](/missions) shows where each one falls in its chapter.",
+        },
+      ],
+    },
+  ],
+  faqHeading: "GTA 6 choices FAQ",
+  faq: [
+    {
+      question: "How do you save Nicole in GTA 6?",
+      answer:
+        "Finish The Cartel Heist without setting off an alarm and take all ten $1 million stacks. Doing Company Property, Safe Word, The Missing Link and Hidden Charges properly beforehand gives you enough time in the vault.",
+    },
+    {
+      question: "Should you kill Felipe in GTA 6 or not?",
+      answer:
+        "Spare him if you are aiming for the best ending, since it helps your criminal profile and gets you his Declasse '80 Impaler. Kill him if you would rather have $20,000. The story carries on the same way.",
+    },
+    {
+      question: "Is it possible to save Yago in GTA 6?",
+      answer:
+        "No. Yago dies in Brother to Brother whichever option you choose. Choosing Save Yago avoids a Ruthless mark on your criminal profile.",
+    },
+    {
+      question: "Why did I not get the Bad Driver! mission?",
+      answer:
+        "It only appears if Felipe abandoned you, which happens when The Cartel Heist goes loud or you take less than $10 million. It also disappears if you start Power Play first.",
+    },
+    {
+      question: "Should you kill or spare Arnold in GTA 6?",
+      answer:
+        "Spare him. It keeps your criminal profile cleaner, and some guides report a $10,000 payment from Brian in Chapter 4.",
+    },
+    {
+      question: "Can you replay missions to change a choice in GTA 6?",
+      answer:
+        "No. There is no mission replay during the story, so the only way back is a manual save from before the mission.",
+    },
+  ],
+  related: "choices",
+};
+
+const ROCKSTAR_ARTWORK = "https://www.rockstargames.com/VI/media/artwork-wallpapers";
+const ROCKSTAR_SCREENSHOTS = "https://www.rockstargames.com/VI/media/screenshots";
+
+const wallpapers: TopicGuideData = {
+  label: "Wallpapers",
+  title: "GTA 6 Wallpapers in 4K",
+  seoTitle: "GTA 6 Wallpapers: Free 4K and Phone Downloads",
+  description:
+    "Free official GTA 6 wallpapers in 4K for desktop, phone, tablet and ultrawide: what each one looks like, which size to choose, and where to download them.",
+  keywords: [
+    "gta 6 wallpaper",
+    "gta 6 wallpapers",
+    "gta 6 4k wallpaper",
+    "gta 6 wallpaper phone",
+    "gta 6 wallpaper iphone",
+    "gta 6 wallpaper pc",
+    "gta 6 ultrawide wallpaper",
+    "gta 6 4k screenshots",
+    "gta 6 images",
+    "gta 6 cover art",
+    "gta 6 map poster",
+  ],
+  quickAnswer:
+    "The best GTA 6 wallpapers are free on Rockstar's own website, in the Artwork & Wallpapers section. There are 28 pieces as of December 20, 2026, in 4K for desktop (3840 x 2160), phone (2160 x 4800), tablet and ultrawide (5120 x 2160). You can save one at a time or download them all in a single 324 MB zip file. No account is needed.",
+  hero: {
+    src: "/images/wallpapers-hero.webp",
+    alt: "GTA 6 wallpaper of Jason and Lucia holding each other on a beach at sunset, with palm trees and the Vice City skyline behind them",
+    caption: "Jason and Lucia Beach, one of the official wallpapers. Artwork by Rockstar Games.",
+  },
+  published: "2026-12-20",
+  updated: "2026-12-20",
+  sections: [
+    {
+      id: "download",
+      heading: "Where to download GTA 6 wallpapers",
+      blocks: [
+        {
+          type: "p",
+          text: "Get them from Rockstar. The pictures on this page are smaller previews so you can see what's there. The full-size files are on the official site, they're free, and they have no watermarks.",
+        },
+        {
+          type: "downloads",
+          links: [
+            { href: ROCKSTAR_ARTWORK, label: "Official wallpapers" },
+            { href: ROCKSTAR_SCREENSHOTS, label: "Official 4K screenshots" },
+          ],
+          note: "Both open rockstargames.com in a new tab.",
+        },
+        {
+          type: "ol",
+          items: [
+            "Open the official wallpapers page and pick a piece you like.",
+            "Click it to see the sizes, then choose the one that fits your screen.",
+            "For everything at once, use Download All at the top. The zip file is 324 MB, so do that on Wi-Fi.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "sizes",
+      heading: "Which size should you pick?",
+      blocks: [
+        {
+          type: "p",
+          text: "Most pieces come in six shapes. Picking the right one matters more than the number of pixels, because the wrong shape gets cropped.",
+        },
+        {
+          type: "table",
+          head: ["Size name", "Pixels", "Best for"],
+          rows: [
+            ["Landscape", "3840 x 2160 (4K)", "PC, Mac and TV"],
+            ["Ultrawide", "5120 x 2160", "21:9 monitors"],
+            ["Phone", "2160 x 4800", "iPhone and Android lock screens"],
+            ["Tablet", "Up to 3840 x 3840", "iPad and Android tablets, either way up"],
+            ["Portrait", "2160 x 3840", "Monitors turned on their side"],
+            ["Square", "2160 x 2160", "Profile pictures"],
+          ],
+        },
+        {
+          type: "p",
+          text: "Versions with the GTA VI logo only come in landscape, portrait and square. For a phone, use the plain version, which leaves room for the clock.",
+        },
+      ],
+    },
+    {
+      id: "phone",
+      heading: "Best GTA 6 phone wallpapers",
+      blocks: [
+        {
+          type: "figure",
+          src: "/images/wallpapers-phone.webp",
+          alt: "Four tall GTA 6 phone wallpapers side by side: Jason and Lucia on a car, on a beach, on a rooftop with a police helicopter, and the Vice City postcard",
+          caption: "Four of the phone versions. Artwork by Rockstar Games.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Jason and Lucia Rooftop** has the most empty sky, so your clock and widgets stay readable.",
+            "**Jason and Lucia 01** is the original key art, with the pair sitting on a car under the palms.",
+            "**The postcards** keep the picture in the middle and a plain color around it, which suits a home screen full of icons.",
+          ],
+        },
+        { type: "h3", text: "How to set it" },
+        {
+          type: "ul",
+          items: [
+            "**iPhone:** save the picture to Photos, then open Settings, Wallpaper, Add New Wallpaper.",
+            "**Android:** open the picture in your gallery app and choose Set as wallpaper from the menu.",
+            "**Windows:** right-click the file and choose Set as desktop background.",
+            "**Mac:** open System Settings, Wallpaper, then add the photo.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "desktop",
+      heading: "Best 4K desktop wallpapers",
+      blocks: [
+        {
+          type: "figure",
+          src: "/images/wallpapers-robbery.webp",
+          alt: "GTA 6 wallpaper of Jason and Lucia pulling up bandanas outside a gas station at dusk",
+          caption: "Jason and Lucia Robbery. Artwork by Rockstar Games.",
+        },
+        {
+          type: "p",
+          text: "**Jason and Lucia Robbery** works well on a desktop because the pair stand to the right, so icons on the left don't cover any faces. **Rooftop** does the same with the whole city behind it. If you want every character at once, choose the **Official Cover Art**.",
+        },
+        {
+          type: "figure",
+          src: "/images/wallpapers-characters.webp",
+          alt: "Six GTA 6 character wallpapers in a grid: Boobie Ike, Brian Heder, Cal Hampton, Dre'Quan Priest, Raul Bautista and Real Dimez",
+          caption:
+            "Boobie Ike, Brian Heder and Cal Hampton, then Dre'Quan Priest, Raul Bautista and Real Dimez. Artwork by Rockstar Games.",
+          height: 610,
+        },
+        {
+          type: "p",
+          text: "The main supporting characters have one each. If you're not sure who somebody is, our [characters page](/characters) introduces them all.",
+        },
+      ],
+    },
+    {
+      id: "postcards",
+      heading: "Leonida postcards and posters",
+      blocks: [
+        {
+          type: "figure",
+          src: "/images/wallpapers-postcards.webp",
+          alt: "Six GTA 6 postcard wallpapers: Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga National Park",
+          caption: "One postcard for each region of Leonida. Artwork by Rockstar Games.",
+          height: 610,
+        },
+        {
+          type: "p",
+          text: "There's a postcard for each of the six regions. The same section has two posters, the cover art and the map of Leonida, and both come in a larger version made for printing. For a map you can search, use our [interactive map](/map) instead.",
+        },
+      ],
+    },
+    {
+      id: "screenshots",
+      heading: "GTA 6 images and 4K screenshots",
+      blocks: [
+        {
+          type: "p",
+          text: "If you'd rather have a picture from the game itself, Rockstar also has 138 screenshots to download. The ones we checked are all 3840 x 2160, so they fill a 4K screen without stretching. They come in landscape only.",
+        },
+        {
+          type: "figure",
+          src: "/images/wallpapers-skyline.webp",
+          alt: "The Vice City skyline lit up at dusk under a purple sky in GTA 6",
+          caption: "Vice City 27, one of the 4K screenshots. Official GTA VI screenshot (Rockstar Games).",
+        },
+        {
+          type: "p",
+          text: "There's also an animated version of the cover art in the videos section, if your computer can use a video as its background.",
+        },
+        {
+          type: "tip",
+          text: "**About using them.** They're free to download for your own screens, but the artwork still belongs to Rockstar Games. Don't sell prints or put them on products.",
+        },
+      ],
+    },
+  ],
+  faqHeading: "GTA 6 wallpaper FAQ",
+  faq: [
+    {
+      question: "Where can I download GTA 6 wallpapers for free?",
+      answer:
+        "From the Artwork & Wallpapers section of Rockstar's official GTA VI website. Every piece is free, has no watermark and needs no account.",
+    },
+    {
+      question: "Are there GTA 6 wallpapers in 4K?",
+      answer:
+        "Yes. The landscape versions are 3840 x 2160, which is 4K, and the ultrawide versions are 5120 x 2160.",
+    },
+    {
+      question: "What size is a GTA 6 phone wallpaper?",
+      answer:
+        "The official phone versions are 2160 x 4800 pixels, a tall 20:9 shape that suits current iPhones and Android phones.",
+    },
+    {
+      question: "How many official GTA 6 wallpapers are there?",
+      answer:
+        "Rockstar lists 28 pieces of artwork and wallpapers as of December 20, 2026, most of them in six sizes. It has added more over time.",
+    },
+    {
+      question: "Is there a GTA 6 wallpaper without the logo?",
+      answer:
+        "Yes. The Jason and Lucia pieces come without a logo by default, and most also have a separate version with the logo added.",
+    },
+    {
+      question: "Where can I get GTA 6 screenshots in 4K?",
+      answer:
+        "From the Screenshots section of Rockstar's official GTA VI website. It has 138 screenshots, which you can save one by one or together.",
+    },
+  ],
+  related: "wallpapers",
+};
+
 export const topicGuides = {
   gameplay,
   endings,
+  choices,
   online,
   "real-life-locations": realLife,
   "games-like-gta-6": gamesLike,
   "collectors-edition": collectors,
+  wallpapers,
 } satisfies Record<string, TopicGuideData>;
 
 export type GuideSlug = keyof typeof topicGuides;

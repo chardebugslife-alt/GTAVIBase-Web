@@ -23,8 +23,8 @@ const sfTotal = total(strangersAndFreaks);
 const otherTotal = total(otherOptional);
 
 export const metadata: Metadata = pageMetadata({
-  title: "GTA 6 Strangers & Freaks and Side Missions List",
-  description: `Every GTA 6 Strangers & Freaks mission (${sfTotal}) and optional side mission (${otherTotal}), grouped by chapter, with who gives them, how strands work, trophies and 100% completion.`,
+  title: "GTA 6 Strangers & Freaks and Side Missions",
+  description: `All ${sfTotal} GTA 6 Strangers & Freaks missions and ${otherTotal} side missions by chapter, with who gives them, how strands work, trophies and 100% completion.`,
   path: "/strangers-and-freaks",
 });
 

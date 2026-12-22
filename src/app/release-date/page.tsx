@@ -14,7 +14,7 @@ import { AdBreak } from "@/components/AdUnit";
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Release Date: Out Nov 19, 2026",
   description:
-    "GTA 6 launched Thursday, November 19, 2026 on PS5 and Xbox Series X|S. The full release timeline, how the date moved, what shipped at launch and what is still unconfirmed, such as PC.",
+    "GTA 6 launched on Thursday, November 19, 2026 for PS5 and Xbox Series X|S. The full release timeline, how the date moved and what is still unconfirmed, like PC.",
   path: "/release-date",
 });
 

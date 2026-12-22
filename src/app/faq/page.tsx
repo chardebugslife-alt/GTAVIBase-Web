@@ -11,7 +11,7 @@ import { faqs, editionFaqs } from "@/lib/data";
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 FAQ: Release Date, Price & Platforms",
   description:
-    "Answers to the most common Grand Theft Auto VI questions: release date, price, Standard vs Ultimate editions, platforms, setting, characters and developer — concise, confirmed and up to date.",
+    "Answers to common GTA 6 questions: release date, price, Standard vs Ultimate editions, platforms, setting, characters and developer, kept up to date.",
   path: "/faq",
 });
 

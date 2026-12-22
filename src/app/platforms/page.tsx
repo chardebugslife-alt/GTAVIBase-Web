@@ -14,7 +14,7 @@ import { AdBreak } from "@/components/AdUnit";
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Platforms: PC, Xbox, PS5 & PS4 Explained",
   description:
-    "Is GTA 6 on PC, Xbox One, PS4 or Switch? It is out on PS5 and Xbox Series X|S only. See how each console runs it, the 212 GB file size and the PC release rumors.",
+    "Is GTA 6 on PC, Xbox One, PS4 or Switch? It's out on PS5 and Xbox Series X|S only. How each console runs it, the 212 GB file size and the PC rumors.",
   path: "/platforms",
 });
 

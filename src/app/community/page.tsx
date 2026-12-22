@@ -9,7 +9,7 @@ import { community, communityCategories, type CommunityPost } from "@/lib/data";
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Fan Theories & Community Discussion",
   description:
-    "The unofficial side of the GTA VI countdown: fan theories, story speculation, trailer breakdowns and conspiracy talk — curated summaries with links back to where the discussion lives.",
+    "The unofficial side of GTA 6: fan theories, story speculation, trailer breakdowns and conspiracy talk, with links to where each discussion lives.",
   path: "/community",
 });
 

@@ -14,9 +14,9 @@ import {
 } from "@/lib/blog";
 
 export const metadata: Metadata = pageMetadata({
-  title: "GTA 6 Blog: Map Guide, Previews and Launch Prep",
+  title: "GTA 6 Blog: Map Guide, Previews & Launch Prep",
   description:
-    "Long-form GTA 6 guides and analysis: a region-by-region Leonida map guide, every Launch Gallery screenshot broken down, what the previews revealed, and launch prep.",
+    "Long-form GTA 6 guides and analysis: a region-by-region Leonida map guide, every Launch Gallery screenshot broken down, the previews and launch prep.",
   path: "/blog",
 });
 

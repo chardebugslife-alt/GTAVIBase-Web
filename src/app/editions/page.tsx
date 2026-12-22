@@ -20,7 +20,7 @@ import { AdBreak } from "@/components/AdUnit";
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Price: Standard $79.99, Ultimate $99.99",
   description:
-    "How much is GTA VI and what editions are there? The Standard Edition is $79.99 and the Ultimate Edition is $99.99. Compare what each digital edition includes, pre-order bonuses and platforms.",
+    "GTA 6 costs $79.99 for the Standard Edition and $99.99 for the Ultimate Edition. Compare what each digital edition includes, the bonuses and platforms.",
   path: "/editions",
 });
 

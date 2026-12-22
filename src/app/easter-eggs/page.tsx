@@ -18,7 +18,7 @@ import { adUnitsEnabled } from "@/lib/ads";
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Easter Eggs and Secrets",
   description:
-    "Easter eggs and secrets players have found in Grand Theft Auto VI, with where to look and how to trigger them. Only finds reported by multiple outlets are listed.",
+    "Easter eggs and secrets players have found in GTA 6, with where to look and how to trigger them. We only list finds reported by more than one outlet.",
   path: "/easter-eggs",
 });
 

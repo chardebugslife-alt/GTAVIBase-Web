@@ -1,4 +1,28 @@
 {
+  "/images/choices-armed.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/choices-hero.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/choices-raul.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
   "/images/collectors-edition-box.webp": {
     "width": 1600,
     "sizes": [
@@ -87,6 +111,66 @@
       1080
     ]
   },
+  "/images/how-to-85-sentinel-capri.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-85-sentinel-southside.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-85-sentinel-thumb.webp": {
+    "width": 800,
+    "sizes": [
+      480
+    ]
+  },
+  "/images/how-to-bank-vaults-hero.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-bank-vaults-map.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-bank-vaults-teller.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-bank-vaults-thumb.webp": {
+    "width": 800,
+    "sizes": [
+      480
+    ]
+  },
+  "/images/how-to-bank-vaults-van.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
   "/images/how-to-helicopters-planes-thumb.webp": {
     "width": 800,
     "sizes": [
@@ -137,6 +221,36 @@
       480,
       800,
       1080
+    ]
+  },
+  "/images/how-to-key-cloner-cars.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-key-cloner-hero.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-key-cloner-map.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/how-to-key-cloner-thumb.webp": {
+    "width": 800,
+    "sizes": [
+      480
     ]
   },
   "/images/how-to-no-tracker-cars-bikers.webp": {
@@ -427,6 +541,54 @@
   },
   "/images/vehicles/pfister-astron.webp": {
     "width": 1200,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/wallpapers-characters.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/wallpapers-hero.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/wallpapers-phone.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/wallpapers-postcards.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/wallpapers-robbery.webp": {
+    "width": 1600,
+    "sizes": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "/images/wallpapers-skyline.webp": {
+    "width": 1600,
     "sizes": [
       480,
       800,

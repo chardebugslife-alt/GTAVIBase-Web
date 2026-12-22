@@ -84,6 +84,14 @@ export default function VehiclesPage() {
           <Link href="/how-to/cars-without-trackers" className="font-semibold text-pink hover:underline">
             best cars without trackers
           </Link>
+          , where to find the{" "}
+          <Link href="/how-to/85-sentinel-location" className="font-semibold text-pink hover:underline">
+            &rsquo;85 Sentinel
+          </Link>{" "}
+          and how to get the{" "}
+          <Link href="/how-to/key-cloner" className="font-semibold text-pink hover:underline">
+            key cloner
+          </Link>
           .
         </p>
 

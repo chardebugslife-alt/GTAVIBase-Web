@@ -126,11 +126,11 @@ const allBlogPosts: BlogPost[] = [
         "**Mount Kalaga National Park:** the whole northern edge.",
       ] },
       { type: "p", text: "Aaron Garbut from Rockstar North told Game Informer the map is roughly twice the size of GTA 5's, and the biggest Rockstar has ever made. Nobody at Rockstar has given an exact number. On the fan map, the bottom of the Keys to Mount Kalaga comes out at around 13 km. For comparison, Los Santos airport to Paleto Bay is about 9.5 km." },
-      { type: "p", text: "It will probably feel even bigger than that. The roads are narrower, closer to real width, and there's more traffic on them. And according to Edge, a day in Leonida lasts longer than a day in Los Santos. That means less sprinting across the map and more actually living in it." },
+      { type: "p", text: "It will probably feel even bigger than that. The roads are narrower, closer to real width, and there's more traffic on them. And according to Edge, a day in Leonida lasts longer than a day in Los Santos." },
 
       { type: "h2", text: "Leonida Keys" },
       { type: "p", text: "The game starts here. Rockstar calls the Keys \"the gateway to paradise\": casual dress code, loaded bars, and some of the most beautiful and dangerous waters in America. The fan map puts Brian's boat works where a real marina sits on Key Largo. A little further along is the Rusty Anchor, the bar from the official screenshots." },
-      { type: "p", text: "Those dangerous waters aren't just marketing. Rockstar's screenshots show divers on the reef, and Edge printed one with a hammerhead cruising right over it. There's still a reason to get wet, though: previews mention diving for treasure and shipwrecks. Back on land, get used to iguanas." },
+      { type: "p", text: "The \"dangerous\" part is meant literally. Rockstar's screenshots show divers on the reef, and Edge printed one with a hammerhead cruising right over it. There's still a reason to get wet, though: previews mention diving for treasure and shipwrecks. Back on land, get used to iguanas." },
       { type: "tip", text: "**Go for:** boats, bars and whatever's on the seabed. **Watch out for:** anything with a fin." },
 
       { type: "h2", text: "Vice City" },
@@ -186,7 +186,7 @@ const allBlogPosts: BlogPost[] = [
 
       { type: "h2", text: "Gangs and stashes" },
       { type: "p", text: "My favorite detail in GTA 6 so far: Nelson told Famitsu you can scope out gang hideouts, sneak in and walk out with their cash or drugs. The map itself shows how much cash and how many drugs are sitting at each hideout. The drugs go to a fence." },
-      { type: "p", text: "Officially we know of two gangs so far: the bikers in Ambrosia and the PTT Youngins in Southside Vice City. There's no full list yet, and no actual numbers. It's not just a side activity, either. Nelson said missions alone won't pay for the story. Stashes, store jobs and stolen cars for a fence called Randy are where the money for your next chapter comes from." },
+      { type: "p", text: "Officially we know of two gangs so far: the bikers in Ambrosia and the PTT Youngins in Southside Vice City. There's no full list yet, and no actual numbers. You'll want to find them, because Nelson said missions alone won't pay for the story. Stashes, store jobs and stolen cars for a fence called Randy are where the money for your next chapter comes from." },
 
       { type: "h2", text: "Weather" },
       { type: "p", text: "Hurricanes and tropical storms are confirmed, with heavy clouds, strong winds and a lot of rain. Weather changes across the state, so it can be sunny in Ambrosia while a storm hammers the Keys. Puddles stick around after rain, rainbows come out after a shower, and the wind ripples the water and bends the swamp grass." },
@@ -253,7 +253,7 @@ const allBlogPosts: BlogPost[] = [
       { type: "ul", items: [
         "**Street robbery:** Lucia hangs out of a convertible, firing a rifle during a daylight armored-truck job, with masked bikers and a wall of police cars. It's a clear nod to the movie *Heat*.",
         "**Mansion raid:** police raid a waterfront mansion at night while a yacht pulls away with a police boat on its tail. It's the same mansion we saw in daylight in Trailer 2.",
-        "**The bank job:** Jason and Lucia hold up a local **Fleeca** branch. It's the first time the marketing has shown them robbing a regular bank, rather than gas stations, jewelry stores or story-mission vaults.",
+        "**The bank job:** Jason and Lucia hold up a local Fleeca branch. It's the first time the marketing has shown them robbing a regular bank, rather than gas stations, jewelry stores or story-mission vaults.",
       ] },
       { type: "h2", text: "Meet Rocco" },
       { type: "p", text: "Jason in full tactical gear, mid-firefight, with backup: a dog in a stars-and-stripes bandana with his name on it, Rocco." },
@@ -288,7 +288,7 @@ const allBlogPosts: BlogPost[] = [
     title: "What GTA 6's Previews Revealed: Car Trackers, POACH and a Slower Sun",
     seoTitle: "GTA 6 Previews: Car Trackers and POACH",
     summary:
-      "Car trackers that call the cops, a wildlife agency watching your hunts, longer days and no more shotguns from thin air. The biggest gameplay details from GTA 6's previews.",
+      "Car trackers that call the cops, a wildlife agency watching your hunts, longer days and no guns from thin air: the big gameplay details from GTA 6 previews.",
     category: "guides",
     date: "2026-11-16",
     dateLabel: "November 16, 2026",
@@ -301,13 +301,13 @@ const allBlogPosts: BlogPost[] = [
       "Rockstar slowed the day-night cycle, and you now carry two concealed handguns plus up to two long guns.",
     ],
     body: [
-      { type: "p", text: "The last wave of GTA 6 previews changed how I'm planning to play. Rob Nelson, co-studio head at Rockstar North, played a 90-minute demo for Edge magazine, Game Informer ran its cover story, and a handful of details came out that will catch people out on launch night. Here are the three that matter most: stealing cars, hunting, and how the world itself moves." },
+      { type: "p", text: "The last wave of GTA 6 previews changed how I'm planning to play. Rob Nelson, co-studio head at Rockstar North, played a 90-minute demo for Edge magazine, Game Informer ran its cover story, and a handful of details came out that will catch people out on launch night. The ones that matter most are about stealing cars, hunting, and how the world itself moves." },
 
       { type: "h2", text: "Never steal an expensive car until you know what's hiding inside it" },
       { type: "h3", text: "Expensive cars are harder to steal" },
       { type: "p", text: "Fancier cars have better security, and Rockstar says you need certain tools just to get in. You can no longer hotwire anything you walk up to." },
       { type: "h3", text: "The real problem: trackers" },
-      { type: "p", text: "Some of these cars have a tracker installed, and it broadcasts your location straight to the police. That dream car you just took? The cops can follow it. Carjacking someone on the street has its own risks too: the driver might be armed, and the owner might report the theft." },
+      { type: "p", text: "Some of these cars have a tracker installed that broadcasts your location straight to the police, so the cops can follow that dream car you just took. Carjacking someone on the street has its own risks too: the driver might be armed, and the owner might report the theft." },
       { type: "h3", text: "WAINK, fences and the jammer" },
       { type: "p", text: "There's an in-game app called **WAINK** that lists the cars fences want, along with each model's security, including whether it has a tracker. Fences usually have a signal jammer at the drop-off, which cuts the tracker. You still have to get there first." },
       { type: "h3", text: "Every crash costs you" },
@@ -332,7 +332,7 @@ const allBlogPosts: BlogPost[] = [
       { type: "p", text: "In GTA 5, you could pull a shotgun out of nowhere and nobody cared. Nelson says that doesn't work at this level of detail. Now you carry two concealed handguns and up to two long guns, and people notice which one is out. A rifle on your back is mostly fine. In your hands, people start running, and some of them fight back." },
 
       { type: "h2", text: "What it adds up to" },
-      { type: "p", text: "All three changes push the same way: the world notices what you do. A car can report you, a wildlife officer can catch you, and a stranger can see the rifle in your hands. It fits everything else we know about wanted levels and heat, which I cover region by region in the [GTA 6 map guide](/blog/gta-6-map-guide-leonida)." },
+      { type: "p", text: "In all three, the world notices what you do: a car can report you, a wildlife officer can catch you, and a stranger can see the rifle in your hands. It fits everything else we know about wanted levels and heat, which I cover region by region in the [GTA 6 map guide](/blog/gta-6-map-guide-leonida)." },
     ],
     videos: [
       { title: "Don't Hunt an Alligator in GTA 6 Until You Know This!", url: "https://www.youtube.com/watch?v=SKEUFR4tbQk", length: "Short" },
@@ -382,7 +382,7 @@ const allBlogPosts: BlogPost[] = [
       { type: "h2", text: "Burger Shot is real" },
       { type: "p", text: "Burger Shot and Cluckin' Bell opened inside the Kaseya Center, with staff in full Burger Shot uniforms, GTA packaging and a reported $28.50 combo. On November 18, the Heat play the Bucks as Vice City." },
       { type: "h2", text: "The pushback" },
-      { type: "p", text: "Not everyone is on board. Miami-Dade Sheriff Rosie Cordero-Stutz pushed back on a bigger county promotion with one line: \"Miami-Dade County is not Vice City.\" Miami Beach and county law enforcement also turned down promotional deals. You can see why. Miami has spent decades shaking off the image it got from *Miami Vice*." },
+      { type: "p", text: "Not everyone is on board. Miami-Dade Sheriff Rosie Cordero-Stutz pushed back on a bigger county promotion with one line: \"Miami-Dade County is not Vice City.\" Miami Beach and county law enforcement also turned down promotional deals. It's easy to see why, since Miami has spent decades shaking off the image it got from *Miami Vice*." },
       { type: "h2", text: "The creator rush" },
       { type: "p", text: "Content creators are flocking to Miami to film real spots from the trailers side by side with the game. Whether the city likes it or not, Miami is already the unofficial home of GTA 6. Rockstar is leaning in too, with an official launch festival in Wynwood." },
       { type: "p", text: "Is it a cheap gimmick, or the best marketing Rockstar has ever done? Would you go see the sign in person?" },

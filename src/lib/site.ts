@@ -13,7 +13,7 @@ export const siteConfig = {
   ),
   tagline: "Your information hub for Grand Theft Auto VI",
   description:
-    "GTA VI Base is an independent fan guide to Grand Theft Auto VI: step-by-step how-tos with our own screenshots, an interactive Leonida map, vehicle and weapon databases, cheats, missions, characters and patch notes.",
+    "Independent GTA 6 guide: step-by-step how-tos with our own screenshots, an interactive Leonida map, vehicle and weapon databases, cheats and missions.",
   locale: "en_US",
   // The real X account (see socialLinks). Drives twitter:site / twitter:creator.
   twitter: "@avrggmryt",
@@ -125,6 +125,7 @@ export const guideNav: NavItem[] = [
   { href: "/gameplay", label: "Gameplay" },
   { href: "/online", label: "GTA 6 Online" },
   { href: "/endings", label: "Endings (spoilers)" },
+  { href: "/choices", label: "Story Choices (spoilers)" },
   { href: "/money", label: "Money Methods" },
   { href: "/how-to", label: "How To" },
   { href: "/cheats", label: "Cheat Codes" },
@@ -135,6 +136,7 @@ export const guideNav: NavItem[] = [
   { href: "/collectors-edition", label: "Collector's Edition" },
   { href: "/real-life-locations", label: "GTA 6 vs Real Life" },
   { href: "/games-like-gta-6", label: "Games Like GTA 6" },
+  { href: "/wallpapers", label: "Wallpapers" },
   { href: "/blog", label: "Blog" },
 ];
 

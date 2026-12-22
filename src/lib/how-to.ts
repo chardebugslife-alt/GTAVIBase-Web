@@ -69,7 +69,7 @@ export const howToArticles: HowToArticle[] = [
   {
     slug: "repair-vehicle",
     title: "How to Repair Your Vehicle in GTA 6",
-    seoTitle: "How to Repair Your Vehicle in GTA 6 (Scooter Bros, 2026/2027)",
+    seoTitle: "How to Repair Your Car in GTA 6 (Scooter Bros)",
     description:
       "Fix your damaged car in GTA 6 in five quick steps with screenshots, using the Scooter Bros app. Includes the repair cost.",
     keywords: [
@@ -101,7 +101,7 @@ export const howToArticles: HowToArticle[] = [
         summary:
           "Use the Scooter Bros app on your in-game phone to repair the vehicle you are sitting in.",
         steps: [
-          "Be seated in your damaged vehicle.",
+          "Sit in your damaged vehicle.",
           "Press the up arrow on the D-pad and click on the Scooter Bros app.",
           "Select the vehicle you are in.",
           "Click on Repair vehicle.",
@@ -157,7 +157,7 @@ export const howToArticles: HowToArticle[] = [
   {
     slug: "get-helicopters-and-planes",
     title: "How to Get Helicopters and Planes in GTA 6",
-    seoTitle: "How to Get Helicopters and Planes in GTA 6 (2026/2027 Guide)",
+    seoTitle: "How to Get Helicopters and Planes in GTA 6",
     description:
       "How to get a helicopter or plane in GTA 6: where to find aircraft, how to steal one, seaplanes, flying controls, and whether you can own them.",
     keywords: [
@@ -183,7 +183,7 @@ export const howToArticles: HowToArticle[] = [
       "gta6 helicopter location",
     ],
     quickAnswer:
-      "To get a helicopter or plane in GTA 6, go to an airstrip or helipad, climb into a parked aircraft and take off; you do not need to wait for chapter progression. Some higher-class aircraft need the door broken open or hotwiring first. You cannot register or keep aircraft: you can only use stolen ones temporarily.",
+      "To get a helicopter or plane in GTA 6, go to an airstrip or helipad, climb into a parked aircraft and take off. You don't have to wait for a later chapter. Some higher-class aircraft need the door broken open or hotwiring first. You cannot register or keep aircraft: you can only use stolen ones temporarily.",
     thumbnail: {
       src: "/images/how-to-helicopters-planes-thumb.webp",
       alt: "Polished silver propeller plane parked on a runway at Wild Hog Point in GTA 6",
@@ -198,9 +198,9 @@ export const howToArticles: HowToArticle[] = [
           "Airstrips and helipads across Leonida hold parked helicopters and planes you can take straight away.",
         steps: [
           "Head to an airstrip or helipad. Both appear in every region: Leonida Keys, Grassrivers, Vice City, Ambrosia, Port Gellhorn and Mount Kalaga National Park.",
-          "Pick a helicopter or plane parked in the open. Open spaces make stealing one hassle-free.",
+          "Pick a helicopter or plane parked in the open, where it is easiest to steal.",
           "Get in. Some higher-class aircraft ask you to break the door open or hotwire them first.",
-          "Take off and fly. Most aircraft equip you with a parachute when you get in.",
+          "Take off and fly. Most aircraft give you a parachute when you get in.",
         ],
       },
     ],
@@ -254,7 +254,7 @@ export const howToArticles: HowToArticle[] = [
         id: "owning-aircraft",
         heading: "Can you own or register a helicopter or plane?",
         paragraphs: [
-          "Not at the moment. There is no way to register or save a helicopter or plane, so you can only steal them for temporary use. That could change with an Online mode, but for now you cannot own aircraft.",
+          "Not at the moment. There is no way to register or save a helicopter or plane, so you can only steal them for temporary use. That could change with an Online mode.",
         ],
       },
     ],
@@ -294,7 +294,7 @@ export const howToArticles: HowToArticle[] = [
   {
     slug: "refuel-boats-planes-helicopters",
     title: "Can You Refuel Boats, Planes, and Helicopters in GTA 6?",
-    seoTitle: "Can You Refuel Boats, Planes & Helicopters in GTA 6?",
+    seoTitle: "Can You Refuel Boats and Aircraft in GTA 6?",
     description:
       "No: GTA 6 has no way to refuel boats, planes or helicopters, and jerry cans won't help. The save-reload workaround, the boats you own and low-fuel tips.",
     keywords: [
@@ -457,7 +457,7 @@ export const howToArticles: HowToArticle[] = [
   {
     slug: "jet-ski-dog-location",
     title: "Where to Find the Jet Ski Dog in GTA 6",
-    seoTitle: "GTA 6 Jet Ski Dog Location: How to Find the Cool Dog",
+    seoTitle: "GTA 6 Jet Ski Dog Location: Find the Cool Dog",
     description:
       "Find the Jet Ski Dog in GTA 6: swim in open water at Gambit Bay, west of Key Lento, then ride to his hidden beach for $1,218 and free sunglasses.",
     keywords: [
@@ -481,7 +481,7 @@ export const howToArticles: HowToArticle[] = [
       "gta6 jet ski dog",
     ],
     quickAnswer:
-      "The Jet Ski Dog, also known as the Cool Dog, has no fixed spawn point. He finds you when you are stranded in open water, and Gambit Bay, west of Key Lento, is a good place to try. Take a boat or jet ski far from the shore, small islands and other boats, swim away from it and wait for barking, which can take several minutes. Climb on and he rides you to a hidden beach with $1,218 in cash and a pair of Sports Wrap Shades.",
+      "The Jet Ski Dog, also known as the Cool Dog, has no fixed spawn point. He finds you when you are stranded in open water, and Gambit Bay, west of Key Lento, is a good place to try. Take a boat or jet ski far from the shore, small islands and other boats, swim away from it and wait for barking, which can take several minutes. Climb on and he takes you to a hidden beach with $1,218 in cash and a pair of Sports Wrap Shades.",
     thumbnail: {
       src: "/images/how-to-jet-ski-dog-riding-thumb.webp",
       alt: "The Jet Ski Dog in green goggles riding a jet ski with Jason in GTA 6",
@@ -515,14 +515,14 @@ export const howToArticles: HowToArticle[] = [
         id: "where-to-look",
         heading: "Where does the Jet Ski Dog spawn?",
         paragraphs: [
-          "There is no single spawn point. Players have met the Cool Dog in different stretches of open water, so what matters is how isolated you are, not one exact set of coordinates.",
+          "There is no single spawn point. Players have met the Cool Dog in different stretches of open water, so how isolated you are counts for more than any exact coordinates.",
           "Gambit Bay is a sensible first choice because it sits just west of Key Lento, where Jason's first safehouse is, so you can get there early in the game. The encounter can be found as early as Chapter 1. To see the area, open the [random events on our interactive map](/map?category=random-event) and look for the pin named Cool Dog on a Jet Ski.",
         ],
         image: {
           src: "/images/how-to-jet-ski-dog-open-water.webp",
           alt: "Two people on the back of a boat in open blue water with a dolphin surfacing beside them in GTA 6",
           caption:
-            "Open water with nothing else around is what you are looking for. Official GTA VI screenshot (Rockstar Games).",
+            "Look for open water with nothing else around. Official GTA VI screenshot (Rockstar Games).",
         },
       },
       {
@@ -539,7 +539,7 @@ export const howToArticles: HowToArticle[] = [
         id: "dog-island",
         heading: "What to do on the dog island",
         paragraphs: [
-          "The ride ends at a small beach with an overturned boat and several other dogs, which works as a hidden dog playground. Praise the Cool Dog when you get the chance: he did give you a free ride.",
+          "The ride ends at a small beach with an overturned boat and several other dogs, a sort of hidden dog playground. Praise the Cool Dog when you get the chance: he did give you a free ride.",
           "You can also play fetch. Look for a Mini Football or one of the Wheee Discs lying on the sand, pick it up, hold L2 / LT to aim and press R2 / RT to throw. One of the dogs chases it and brings it back, so you can keep going as long as you like.",
         ],
         image: {
@@ -570,7 +570,7 @@ export const howToArticles: HowToArticle[] = [
         id: "worth-it",
         heading: "Is the Jet Ski Dog worth finding?",
         paragraphs: [
-          "For the money alone, no: $1,218 won't go far, and our [GTA 6 money guide](/money) covers where the bigger methods stand. Go for the ride, the game of fetch and the free sunglasses. Once you have the cash and the shades, you have seen nearly everything the encounter offers.",
+          "For the money alone, no: $1,218 won't go far, and our [GTA 6 money guide](/money) covers the methods that pay more. Go for the ride, the game of fetch and the free sunglasses. Once you have the cash and the shades, you have seen nearly everything the encounter offers.",
           "If you like this sort of secret, our [GTA 6 Easter eggs list](/easter-eggs) has more to track down around Leonida.",
         ],
       },
@@ -647,7 +647,7 @@ export const howToArticles: HowToArticle[] = [
       src: "/images/how-to-no-tracker-cars-street.webp",
       alt: "A blue sedan on tall rims, dirt bikes and other cars on a Vice City street lined with painted flyover pillars in GTA 6",
       caption:
-        "Any of these could be carrying a tracker. Scan first, steal second. Official GTA VI screenshot (Rockstar Games).",
+        "Any of these could be carrying a tracker, so scan before you steal. Official GTA VI screenshot (Rockstar Games).",
     },
     published: "2026-12-20",
     updated: "2026-12-20",
@@ -662,7 +662,7 @@ export const howToArticles: HowToArticle[] = [
           "Point the phone at the car and press R1 (PS5) or RB (Xbox) to scan it. If nothing happens, hold the button.",
           "Read the Tracker field. It says None, Standard or Advanced, and None is the one you want.",
           "Check the rest of the card while you are there. It also shows the lock, the alarm, the sale value and what the car costs to register.",
-          "Already driving? Look above the minimap. A yellow tracker icon means standard and a red one means advanced.",
+          "If you are already driving, look above the minimap. A yellow tracker icon means standard and a red one means advanced.",
         ],
       },
       {
@@ -735,15 +735,15 @@ export const howToArticles: HowToArticle[] = [
           src: "/images/how-to-no-tracker-cars-bikers.webp",
           alt: "Bikers in Final Chapter leather vests riding in a group along a road in Ambrosia in GTA 6",
           caption:
-            "The Final Chapter in Ambrosia. These are the people who own the Devil's Rope Gauntlet. Official GTA VI screenshot (Rockstar Games).",
+            "The Final Chapter in Ambrosia, the bikers who own the Devil's Rope Gauntlet. Official GTA VI screenshot (Rockstar Games).",
         },
       },
       {
         id: "everyday-cars",
         heading: "Everyday cars that usually have no tracker",
         paragraphs: [
-          "Away from the show cars, the rule is simple: the older and cheaper a car looks, the less likely it is to be tracked. The Vapid Montagne XL ($3,400 to register), the Imponte Ruiner '82 ($6,400) and the Canis '82 Crawler have all been scanned with no tracker by several players.",
-          "Treat that as a hint and not a promise. The same model can come up differently from one street to the next, so scan the actual car in front of you. Our [vehicle database](/vehicles) shows how each model compares once you have found a clean one.",
+          "Away from the show cars, the older and cheaper a car looks, the less likely it is to be tracked. Several players have scanned the Vapid Montagne XL ($3,400 to register), the Imponte Ruiner '82 ($6,400) and the Canis '82 Crawler and found no tracker.",
+          "That is only a hint. The same model can come up differently from one street to the next, so scan the actual car in front of you. Our [vehicle database](/vehicles) shows how each model compares once you have found a clean one. One more to look for is the ['85 Sentinel](/how-to/85-sentinel-location), which has no tracker and costs $6,000 to register. Newer cars may also need the [key cloner](/how-to/key-cloner) to open.",
         ],
         image: {
           src: "/images/vehicles/obey-tailgater-s.webp",
@@ -756,7 +756,7 @@ export const howToArticles: HowToArticle[] = [
         id: "what-trackers-do",
         heading: "What trackers do, and how to get rid of one",
         paragraphs: [
-          "Registering the car is what removes a tracker. A respray on its own does not, and neither does a repair. Which shops will take the car depends on the type of tracker and how far you are through the story.",
+          "Registering the car removes a tracker. A respray on its own does not, and neither does a repair. Which shops will take the car depends on the type of tracker and how far you are through the story.",
         ],
         table: {
           head: ["Tracker", "What happens when you drive it", "When you can register it"],
@@ -834,6 +834,491 @@ export const howToArticles: HowToArticle[] = [
         question: "Is there a tracker jammer in GTA 6?",
         answer:
           "Previews before launch mentioned signal jammers, but we have not found one you can buy or use in the released game. Registering the car is the way to get rid of a tracker.",
+      },
+    ],
+  },
+  {
+    slug: "85-sentinel-location",
+    title: "'85 Sentinel Location in GTA 6",
+    seoTitle: "GTA 6 '85 Sentinel Location: Where to Find It",
+    description:
+      "Where to find the Übermacht '85 Sentinel in GTA 6: the Southside showroom and the Capri garage on a map, plus its tracker, price, stats and real-life car.",
+    keywords: [
+      "85 sentinel gta 6",
+      "gta 6 85 sentinel",
+      "gta 6 85 sentinel location",
+      "gta 6 sentinel location",
+      "gta 6 ubermacht sentinel",
+      "gta 6 ubermacht dealership location",
+      "gta 6 bmw e30",
+      "gta 6 red convertible",
+      "gta 6 85 sentinel tracker",
+      "gta 6 85 sentinel clear tail lights",
+      "gta 6 85 sentinel price",
+    ],
+    quickAnswer:
+      "The most reliable '85 Sentinel in GTA 6 is inside the Übermacht showroom on El Joven Boulevard in Southside, Vice City. A second one is often parked in the covered garage by Brewtiful Coffee Co. in the middle of Capri. The car has no tracker and costs $6,000 to register at a Pay 'n' Spray.",
+    thumbnail: {
+      src: "/images/how-to-85-sentinel-thumb.webp",
+      alt: "Map of Southside, Vice City with a pink pin on the Übermacht showroom on El Joven Boulevard",
+    },
+    hero: {
+      src: "/images/how-to-85-sentinel-southside.webp",
+      alt: "Map of Southside, Vice City with a pink pin on the Übermacht showroom, between an EV charger to the north and a Payday Loans Store to the south",
+      caption:
+        "The Übermacht showroom in Southside, on the east side of El Joven Boulevard. Pin placed on our own map.",
+    },
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    methods: [
+      {
+        id: "southside-showroom",
+        heading: "Spot 1: the Übermacht showroom in Southside",
+        summary:
+          "Go here first. The car is on display behind glass at the north end of Southside, right beside the elevated highway.",
+        steps: [
+          "Drive to the north end of El Joven Boulevard in Southside. The showroom is on the east side of the road, with the highway directly behind it.",
+          "Look through the big front windows. The '85 Sentinel is parked on the showroom floor, and the color can be different from the red one in the story.",
+          "Scan it with the WAiNK app. This one shows Locked, Alarmed and no tracker.",
+          "Plan your way out before you touch it. The alarm will bring attention, and the highway is the quickest way to leave.",
+          "Break in, take the car and lose any police.",
+          "Drive to the Salton Pay 'n' Spray, the closest one, and choose Register. It costs $6,000.",
+        ],
+      },
+      {
+        id: "capri-garage",
+        heading: "Spot 2: the covered garage in Capri",
+        summary:
+          "Capri is the town on the west coast, in Mariana County. It's a long drive from Vice City, but players report a Sentinel here with clear tail lights.",
+        steps: [
+          "Set a marker on the Brewtiful Coffee Co. in the middle of Capri, just east of the round park.",
+          "Go into the ground floor of the covered parking garage by the coffee shop. It sits under a pink apartment building.",
+          "Walk the rows and look for a red convertible. Bring up WAiNK to check you have the right car.",
+          "If it isn't there, save the game, then load that save. It can take a few tries before the car appears.",
+          "Take it to a Pay 'n' Spray to register it. Scrapes lower what it's worth, so drive it gently if you might sell it.",
+        ],
+        stepImages: {
+          0: {
+            src: "/images/how-to-85-sentinel-capri.webp",
+            alt: "Map of Capri with a pink pin on Brewtiful Coffee Co., east of the round park and the Capri Police Station",
+          },
+        },
+      },
+    ],
+    sections: [
+      {
+        id: "story-car",
+        heading: "Can you keep the red one from the story?",
+        paragraphs: [
+          "This is the one most people are looking for: Jason and Lucia arrive in Vice City in a red '85 Sentinel at the start of Chapter 3, and you drive it from the Jack of Hearts club to the apartment in Welcome to Vice City.",
+          "It isn't yours automatically. Register it at a Pay 'n' Spray while you still have it and it stays in your collection. If you leave it behind, it goes, and you'll need one of the two spots above to replace it.",
+        ],
+      },
+      {
+        id: "details",
+        heading: "'85 Sentinel stats, price and tracker",
+        paragraphs: [
+          "The scores below are out of 10. They put it mid-table for a sports car, which is fair for something built in 1985.",
+        ],
+        table: {
+          head: ["Detail", "'85 Sentinel"],
+          rows: [
+            ["Maker and class", "Übermacht, Sports Cars"],
+            ["Body", "Two-door convertible with two seats"],
+            ["Drive", "Rear-wheel drive"],
+            ["Real-life car", "BMW 3 Series (E30) convertible"],
+            ["Speed", "4.7"],
+            ["Acceleration", "4.9"],
+            ["Handling on the road", "4.2"],
+            ["Tracker", "None"],
+            ["Lock and alarm", "Locked and alarmed in both spots"],
+            ["Cost to register", "$6,000"],
+            ["Sale value", "Up to about $1,600, less at a Pay 'n' Spray"],
+          ],
+        },
+      },
+      {
+        id: "worth-it",
+        heading: "Is the '85 Sentinel worth it?",
+        paragraphs: [
+          "**To keep, yes.** It's easy to slide, it takes a long list of tuner parts and it looks right on Ocean Beach at sunset. [Vice Auto Customs](/map?category=vehicle-mod-shop) is the tuner specialist, so take it there for parts.",
+          "**To sell, no.** You'd pay $6,000 to register a car that sells for under $2,000. If you only want the cash, skip the registration and look for something newer.",
+          "**For a getaway, only if you have to.** Most modern sports cars will leave it behind. Our [vehicle picker](/vehicles/picker) ranks better choices for that job.",
+        ],
+      },
+      {
+        id: "other-places",
+        heading: "Other places it turns up",
+        paragraphs: [
+          "The '85 Sentinel also drives around as ordinary traffic. Players report it most around Southside, Hamlet and West Vice-Dale County. Traffic is random, so treat that as luck and use the showroom when you want one now.",
+          "Having no tracker makes it one of the simpler cars to keep. Our list of the [best cars without trackers](/how-to/cars-without-trackers) has six more, from a free one to a $70,000 supercar.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Where is the '85 Sentinel in GTA 6?",
+        answer:
+          "Inside the Übermacht showroom on El Joven Boulevard, at the north end of Southside in Vice City. Another is often parked in the covered garage by Brewtiful Coffee Co. in Capri, on the west coast.",
+      },
+      {
+        question: "Does the '85 Sentinel have a tracker?",
+        answer:
+          "No. WAiNK shows None in the Tracker field. It is locked and alarmed, though, so expect noise when you break in.",
+      },
+      {
+        question: "How much does the '85 Sentinel cost in GTA 6?",
+        answer:
+          "You steal it, so the only cost is the $6,000 registration fee at a Pay 'n' Spray. It sells for up to about $1,600.",
+      },
+      {
+        question: "What car is the '85 Sentinel in real life?",
+        answer:
+          "It is based on the BMW 3 Series from the 1980s, known as the E30, in its convertible form.",
+      },
+      {
+        question: "What is the red convertible Jason and Lucia drive in GTA 6?",
+        answer:
+          "The car they arrive in Vice City with at the start of Chapter 3 is a red Übermacht '85 Sentinel. Register it at a Pay 'n' Spray if you want to keep it.",
+      },
+      {
+        question: "Why is the '85 Sentinel not in the Capri garage?",
+        answer:
+          "It doesn't appear every time. Save the game next to the garage and load the save until it does, or use the showroom in Southside.",
+      },
+    ],
+  },
+  {
+    slug: "key-cloner",
+    title: "How to Get the Key Cloner in GTA 6",
+    seoTitle: "GTA 6 Key Cloner: When and How to Get It",
+    description:
+      "When you get the key cloner in GTA 6, which mission unlocks it, how to use it on a keyless car, and what to do when the Clone Key prompt doesn't show up.",
+    keywords: [
+      "gta 6 key cloner",
+      "gta 6 when do you get the key cloner",
+      "gta 6 how to get key cloner",
+      "gta 6 clonin keys makin gs",
+      "gta 6 how to use key cloner",
+      "gta 6 clone key not working",
+      "gta 6 keyless cars",
+      "gta 6 steal supercars",
+      "gta 6 slim jim",
+      "gta 6 randy missions",
+    ],
+    quickAnswer:
+      "You get the key cloner in Chapter 3 of GTA 6, in Randy's mission Clonin' Keys, Makin' GS, which opens after Crosstown Traffic. It is a free phone app, so you can't buy it or get it early. To use it, stand at the driver's door of a keyless car, press Triangle on PS5 or Y on Xbox, and hold the right stick where the signal turns pink.",
+    thumbnail: {
+      src: "/images/how-to-key-cloner-thumb.webp",
+      alt: "Jason holding his phone under a tree on Ocean Beach at night in GTA 6, with a sports car driving past",
+    },
+    hero: {
+      src: "/images/how-to-key-cloner-hero.webp",
+      alt: "Jason holding his phone under a tree on Ocean Beach at night in GTA 6, with a sports car driving past",
+      caption:
+        "The key cloner is an app on this phone. Official GTA VI screenshot (Rockstar Games).",
+    },
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    methods: [
+      {
+        id: "get-the-key-cloner",
+        heading: "How to unlock the key cloner",
+        summary:
+          "It comes from one Chapter 3 mission. Follow the main story and you can't miss it.",
+        steps: [
+          "Play through Chapter 3 until you finish Crosstown Traffic.",
+          "Wait for Randy to call, then start Clonin' Keys, Makin' GS.",
+          "Install the app on your phone when the mission tells you to. It's listed as key_cloner_v1.6.9.",
+          "Drive to the Hathaway Apartments on the seafront in Ocean Beach.",
+          "Find the red Granforma Zorrusso on the ground floor of the parking garage, on the east side.",
+          "Stand at the driver's door, clone the key and get in.",
+          "Deliver the car to Randy without slowing down. It has an advanced tracker, and driving slowly gives the police your position.",
+        ],
+        stepImages: {
+          3: {
+            src: "/images/how-to-key-cloner-map.webp",
+            alt: "Map of Ocean Beach with a pink pin on the Hathaway Apartments, beside the beach and east of Thompson Avenue",
+          },
+        },
+      },
+      {
+        id: "use-the-key-cloner",
+        heading: "How to use the key cloner on any keyless car",
+        summary:
+          "It's a short signal-matching minigame. The trick is to hold the stick still once you find the right spot.",
+        steps: [
+          "Scan the car with WAiNK first. The card tells you whether it needs the key cloner, and whether it has an alarm or a tracker.",
+          "Stand right beside the driver's door until the Clone Key prompt appears.",
+          "Press Triangle on PS5 or Y on Xbox.",
+          "Turn the right stick slowly until the indicator turns pink.",
+          "Hold the stick exactly there until the ring fills. If it springs back, the ring stops.",
+          "Get in and drive off.",
+        ],
+      },
+    ],
+    sections: [
+      {
+        id: "which-tool",
+        heading: "Key cloner, Slim Jim or registration: which one do you need?",
+        paragraphs: [
+          "The key cloner only solves one problem: the keyless lock. These are the three jobs people mix up.",
+        ],
+        table: {
+          head: ["Problem", "What fixes it", "When you get it"],
+          rows: [
+            ["Ordinary car lock", "Slim Jim", "Chapter 2, from Moses"],
+            ["Keyless lock on a newer car", "Key cloner", "Chapter 3, from Randy"],
+            [
+              "Tracker",
+              "Registering the car",
+              "From early Chapter 3 at a Pay 'n' Spray. Advanced trackers come later.",
+            ],
+          ],
+        },
+      },
+      {
+        id: "which-cars",
+        heading: "Which cars need the key cloner?",
+        paragraphs: [
+          "Mostly new and expensive ones. Cars that players have scanned as keyless include the Granforma Zorrusso, Grotti Itali RSX, Invetero Coquette D10, Ocelot Jugular, Benefactor Dubsta, Dundreary Landstalker XL and Gallivanter Baller.",
+          "The solid gold Gilded Dubsta on Starfish Island, one of the best-looking cars on our map, needs the key cloner too. It has a standard tracker, and you can find it under [standout vehicles](/map?category=standout-vehicle).",
+          "Randy wants several keyless cars delivered too. Every one is marked under [vehicle requests](/map?category=vehicle-request).",
+        ],
+        image: {
+          src: "/images/how-to-key-cloner-cars.webp",
+          alt: "A woman taking a photo on the hood of a pink and purple muscle car at a car meet on the Vice City waterfront in GTA 6",
+          caption:
+            "A car meet on the Vice City waterfront. Official GTA VI screenshot (Rockstar Games).",
+        },
+      },
+      {
+        id: "not-working",
+        heading: "Clone Key prompt not showing? Try this",
+        list: [
+          "Check the story. If you haven't finished Clonin' Keys, Makin' GS, you don't have the app yet.",
+          "Check the app is installed. Look in your phone's settings for the key cloner and install it if it's still waiting.",
+          "Check the car. An older car with an ordinary lock never shows the prompt, so use a Slim Jim on it instead.",
+          "Move. The prompt only appears at the driver's door, not at the passenger side or the trunk.",
+          "Try another keyless car. Some parked cars, such as the ones outside Jack of Hearts, can't be stolen at all.",
+        ],
+      },
+      {
+        id: "before-you-have-it",
+        heading: "Can you steal a keyless car before Chapter 3?",
+        paragraphs: [
+          "Not a parked one. Smashing the window gets you a broken window, because the car still won't start without its key.",
+          "You can still take one while its owner is driving it. It's loud, there will be witnesses, and you'll have police to lose before you can do anything with it. If you only want something quick for free, our list of [cars without trackers](/how-to/cars-without-trackers) has better options.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "When do you get the key cloner in GTA 6?",
+        answer:
+          "In Chapter 3, during Randy's mission Clonin' Keys, Makin' GS. The mission opens after you finish Crosstown Traffic.",
+      },
+      {
+        question: "Can you buy the key cloner in GTA 6?",
+        answer:
+          "No. It is a free app that Randy's mission adds to your phone. No shop sells it.",
+      },
+      {
+        question: "How do you use the key cloner?",
+        answer:
+          "Stand at the driver's door of a keyless car and press Triangle on PS5 or Y on Xbox. Turn the right stick until the indicator turns pink, then hold it still until the ring fills.",
+      },
+      {
+        question: "Can both Jason and Lucia use the key cloner?",
+        answer: "Yes. Once the mission is done, both of them have the app.",
+      },
+      {
+        question: "Does the key cloner remove trackers?",
+        answer:
+          "No. It only unlocks and starts the car. To get rid of a tracker you have to register the car at a Pay 'n' Spray.",
+      },
+      {
+        question: "Where is the Zorrusso for the key cloner mission?",
+        answer:
+          "On the ground floor of the parking garage at the Hathaway Apartments, on the Ocean Beach seafront. It is red and parked on the east side.",
+      },
+    ],
+  },
+  {
+    slug: "rob-bank-vaults",
+    title: "How to Rob Bank Vaults in GTA 6",
+    seoTitle: "How to Rob Bank Vaults in GTA 6: All 8 Banks",
+    description:
+      "How to open bank vaults in GTA 6: when they unlock, how to follow the security van, how to escape four stars, and all 8 vault banks on a map with payouts.",
+    keywords: [
+      "gta 6 how to rob bank vaults",
+      "gta 6 bank vaults",
+      "gta 6 how to open bank vault",
+      "gta 6 bank robbery",
+      "gta 6 bank heist",
+      "gta 6 bank locations",
+      "gta 6 best bank to rob",
+      "gta 6 security van",
+      "gta 6 dye pack jammer",
+      "gta 6 marked bills",
+      "gta 6 that's where the money is",
+      "gta 6 yasmani",
+    ],
+    quickAnswer:
+      "To rob a bank vault in GTA 6, follow an armored security van to one of the eight large banks, wait for the guard to open the vault, then go in while it is open. Vault jobs unlock through Yasmani's optional mission That's Where the Money Is…, after VCIA Takedown at the end of Chapter 4. Depending on the bank, a vault holds between $65,000 and $205,000. Codes, drills and explosives don't open the vault door.",
+    thumbnail: {
+      src: "/images/how-to-bank-vaults-thumb.webp",
+      alt: "Jason and Lucia in black tactical gear standing in the doorway of an open bank vault in GTA 6",
+    },
+    hero: {
+      src: "/images/how-to-bank-vaults-hero.webp",
+      alt: "Jason and Lucia in black tactical gear standing in the doorway of an open bank vault in GTA 6, with bills in the air",
+      caption: "Official GTA VI screenshot (Rockstar Games).",
+    },
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    methods: [
+      {
+        id: "unlock-vaults",
+        heading: "How to unlock bank robberies and vaults",
+        summary:
+          "Small banks open in Chapter 3. The eight with vaults open near the end of Chapter 4.",
+        steps: [
+          "Finish Credit Check in Chapter 3. It gives you the Dye Pack Jammer, which stops the money being ruined, and opens up small banks.",
+          "Rob two payday loan stores and finish Yasmani's early jobs. He'll then buy your stolen cash.",
+          "Finish VCIA Takedown, the big job at the end of Chapter 4.",
+          "Meet Yasmani for his optional mission, That's Where the Money Is…. It walks you through your first vault, and after that you can rob the others whenever you like.",
+        ],
+      },
+      {
+        id: "rob-a-vault",
+        heading: "How to rob a bank vault, step by step",
+        summary:
+          "The guard opens the vault for you. Your job is to be close by when that happens, and gone before the police close in.",
+        steps: [
+          "Bring your partner. Give both characters a mask, a spare outfit and empty bags. Between them they can carry four full bags.",
+          "Find a security van. Call Yasmani and pay $10,000 for a tip that marks one on your map, or wait near a large bank until one turns up.",
+          "Follow the van from a distance. Don't commit any crimes near it, or the crew won't open the vault.",
+          "Let the guard carry the delivery inside. Put your masks on, and use the back door if the bank has one.",
+          "Wait until the guard has opened the vault and reached the vault room, then take them down quietly and go in. The alarm goes off and you have four stars.",
+          "Fill one character's bags, switch, and fill the other's.",
+          "Send your partner off in the car with their share. Leave on foot or by motorcycle and get out of sight.",
+          "Take off the mask and change clothes while nobody can see you. The police are searching for the outfit, so this ends most chases.",
+          "Meet up again and sell the marked bills to Yasmani, who pays the best rate.",
+        ],
+        stepImages: {
+          1: {
+            src: "/images/how-to-bank-vaults-van.webp",
+            alt: "Lucia firing from a convertible in GTA 6 while robbers and police surround a white and green armored security van behind her",
+          },
+        },
+      },
+    ],
+    sections: [
+      {
+        id: "vault-locations",
+        heading: "All 8 bank vault locations and payouts",
+        paragraphs: [
+          "There are 22 banks in Leonida and eight of them have a vault. All eight are in and around Vice City, and half are in Ocean Beach. The numbers match the map below the table.",
+        ],
+        table: {
+          head: ["Bank", "Area", "Vault payout"],
+          rows: [
+            ["1. Lombank", "Downtown", "$135,000 to $205,000"],
+            ["2. Lombank (south)", "Ocean Beach", "$135,000 to $205,000"],
+            ["3. Fleeca", "VCIA, by the airport", "$100,000 to $150,000"],
+            ["4. Fleeca", "Downtown", "$100,000 to $150,000"],
+            ["5. Shorefront", "Ocean Beach, north end", "$95,000 to $140,000"],
+            ["6. Fleeca", "Ocean Beach, next to bank 2", "$75,000 to $135,000"],
+            ["7. Lombank (west)", "Ocean Beach", "$75,000 to $135,000"],
+            ["8. Fleeca", "Tequesta", "$65,000 to $110,000"],
+          ],
+        },
+        image: {
+          src: "/images/how-to-bank-vaults-map.webp",
+          alt: "Map of Vice City with eight numbered pins: banks 1 and 4 Downtown, 3 by the airport, 8 in Tequesta, and 2, 5, 6 and 7 in Ocean Beach",
+          caption: "The eight vault banks on our own map. Banks 2 and 6 are almost next door to each other.",
+        },
+      },
+      {
+        id: "best-bank",
+        heading: "Which bank should you rob first?",
+        paragraphs: [
+          "**Lombank in Ocean Beach (2)** is our pick. It ties for the highest payout, and the bay, the beach and the back streets give you plenty of ways to break line of sight.",
+          "**Lombank Downtown (1)** pays the same, but Downtown traffic makes it harder to get away.",
+          "**Fleeca in Tequesta (8)** pays the least, which makes it a good place to practice.",
+          "To plan a route, open the [bank locations on our map](/map?category=bank).",
+        ],
+      },
+      {
+        id: "small-banks",
+        heading: "Small banks and payday loan stores",
+        paragraphs: [
+          "The other 14 banks have no vault. You empty the teller drawers and the safe, with no van to follow, so you can rob them as soon as you have the Dye Pack Jammer.",
+          "Most pay between $5,000 and $30,000. Three go up to $45,000: Lombank in Bayside, the small Lombank in Ocean Beach, and Druthers State Bank. Payday loan stores pay $2,000 to $25,000.",
+          "If you find a safe code in a bank, it's for that small safe. It won't open a vault.",
+        ],
+        image: {
+          src: "/images/how-to-bank-vaults-teller.webp",
+          alt: "Jason and Lucia in bandanas holding up a bank with rifles in GTA 6 while the customers put their hands up",
+          caption: "Crowd control is your partner's job. Official GTA VI screenshot (Rockstar Games).",
+        },
+      },
+      {
+        id: "vault-mistakes",
+        heading: "Mistakes that ruin a vault job",
+        list: [
+          "Going in too early. If the guard hasn't opened the vault, there's nothing to steal.",
+          "Shooting near the van. Spook the crew and the delivery is off.",
+          "Buying explosives for the main door. They don't work on it.",
+          "Stepping into the vault before both characters are in place. The alarm starts then, not when you enter the bank.",
+          "Trying to spend the cash. Marked bills are worth nothing until a fence buys them.",
+        ],
+      },
+      {
+        id: "repeat",
+        heading: "Can you rob the same bank twice?",
+        paragraphs: [
+          "Yes. A vault is worth robbing again once a van makes another delivery, so how often you can rob it depends on the vans. Nobody has pinned down an exact cooldown, and guides disagree on how long small banks take to reset.",
+          "The big story heist is a separate thing. For how to pull that off cleanly, see our [story choices guide](/choices), which has spoilers. For other ways to earn, see [money methods](/money).",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How do you open bank vaults in GTA 6?",
+        answer:
+          "You don't open them yourself. Follow an armored security van to a large bank and wait for the guard to open the vault, then go in. Safe codes, drills and explosives don't work on the vault door.",
+      },
+      {
+        question: "When can you rob bank vaults in GTA 6?",
+        answer:
+          "After VCIA Takedown at the end of Chapter 4, through Yasmani's optional mission That's Where the Money Is…. Small banks without vaults open earlier, after Credit Check in Chapter 3.",
+      },
+      {
+        question: "How many bank vaults are there in GTA 6?",
+        answer:
+          "Eight, out of 22 banks. Four are in Ocean Beach, two are Downtown, one is at VCIA and one is in Tequesta.",
+      },
+      {
+        question: "Which bank pays the most in GTA 6?",
+        answer:
+          "Lombank Downtown and the southern Lombank in Ocean Beach, at $135,000 to $205,000 each.",
+      },
+      {
+        question: "What does the Dye Pack Jammer do in GTA 6?",
+        answer:
+          "It stops the dye packs hidden in bank cash from going off and ruining the money. You get it in the Chapter 3 mission Credit Check.",
+      },
+      {
+        question: "Is Yasmani's $10,000 tip worth it?",
+        answer:
+          "Yes, if you don't want to wait. It marks a security van on your map, and even the smallest vault pays at least $65,000. You can also wait near a large bank for a van for free.",
+      },
+      {
+        question: "What wanted level do you get for robbing a vault?",
+        answer:
+          "Four stars. Breaking line of sight and changing your outfit is the fastest way to lose them.",
       },
     ],
   },

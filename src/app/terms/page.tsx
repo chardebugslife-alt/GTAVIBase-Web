@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Terms of Use",
   description:
-    "The terms governing your use of GTA VI Base — content and intellectual property, accuracy disclaimers, third-party links, advertising and limitation of liability.",
+    "The terms for using GTA VI Base: content and intellectual property, accuracy disclaimers, third-party links, advertising and limitation of liability.",
   path: "/terms",
 });
 

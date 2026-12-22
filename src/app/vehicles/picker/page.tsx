@@ -8,7 +8,7 @@ import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Vehicle Picker: Find Your Best Car",
   description:
-    "Weight speed, acceleration, handling, off-road and toughness, then see which GTA 6 vehicles score highest. A free interactive tool built on our vehicle database.",
+    "Weight speed, acceleration, handling, off-road and toughness, then see which GTA 6 vehicles score highest. A free tool built on our vehicle database.",
   path: "/vehicles/picker",
 });
 

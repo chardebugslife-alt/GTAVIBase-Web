@@ -8,7 +8,7 @@ import { cmpEnabled } from "@/lib/ads";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy — Cookies, Ads & Consent",
   description:
-    "How GTA VI Base uses cookies and analytics, how Google and its partners use data to serve ads, and how visitors in the EEA, UK and Switzerland can give, manage or withdraw consent.",
+    "How GTA VI Base uses cookies and analytics, how Google and its partners use data to serve ads, and how visitors in the EEA, UK and Switzerland manage consent.",
   path: "/privacy",
 });
 

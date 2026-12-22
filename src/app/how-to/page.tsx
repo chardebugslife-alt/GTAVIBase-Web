@@ -12,7 +12,7 @@ import { itemLocations } from "@/lib/locations";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "GTA 6 How-To Guides: Step-by-Step With Screenshots",
+    title: "GTA 6 How-To Guides With Screenshots",
     description:
       "GTA 6 how-to guides with screenshots and quick answers, starting with how to repair your vehicle. New guides added regularly.",
     path: "/how-to",

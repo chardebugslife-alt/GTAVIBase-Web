@@ -19,7 +19,7 @@ import { AdBreak } from "@/components/AdUnit";
 export const metadata: Metadata = pageMetadata({
   title: "GTA 6 Missions and Chapters Guide",
   description:
-    "How Grand Theft Auto VI's story is structured: a prologue and five chapters, how many missions each has, and where the guides disagree. Mission names are hidden until you choose to reveal them.",
+    "GTA 6's story mapped out: a prologue and five chapters, how many missions each has and where guides disagree. Mission names stay hidden until you reveal them.",
   path: "/missions",
 });
 

@@ -55,6 +55,14 @@ const tiles = [
   { href: "/collectors-edition", title: "Collector's Edition", image: "/images/collectors-edition-hero.webp", alt: "Artwork for The Goodtime State Vice City Collection" },
   { href: "/games-like-gta-6", title: "Games Like GTA 6", image: "/images/games-like-gta-6-wildlife.webp", alt: "A panther stalking deer at a forest stream in GTA 6" },
   { href: "/how-to/cars-without-trackers", title: "No-Tracker Cars", image: "/images/how-to-no-tracker-cars-thumb.webp", alt: "A blue sedan on tall rims driving past painted flyover pillars in Vice City in GTA 6" },
+  { href: "/wallpapers", title: "4K Wallpapers", image: "/images/wallpapers-hero.webp", alt: "GTA 6 wallpaper of Jason and Lucia holding each other on a beach at sunset" },
+  { href: "/how-to/rob-bank-vaults", title: "Bank Vaults", image: "/images/how-to-bank-vaults-thumb.webp", alt: "Jason and Lucia in black tactical gear in the doorway of an open bank vault in GTA 6" },
+  { href: "/how-to/85-sentinel-location", title: "'85 Sentinel", image: "/images/how-to-85-sentinel-thumb.webp", alt: "Map of Southside, Vice City with a pink pin on the Übermacht showroom" },
+  { href: "/how-to/key-cloner", title: "Key Cloner", image: "/images/how-to-key-cloner-thumb.webp", alt: "Jason holding his phone on Ocean Beach at night in GTA 6" },
+  { href: "/choices", title: "Story Choices (spoilers)", image: "/images/choices-hero.webp", alt: "Jason and Lucia seen from behind, walking towards a burning car at night in GTA 6" },
+  { href: "/how-to/jet-ski-dog-location", title: "Jet Ski Dog", image: "/images/how-to-jet-ski-dog-riding-thumb.webp", alt: "The Jet Ski Dog in green goggles riding a jet ski with Jason in GTA 6" },
+  { href: "/how-to/get-helicopters-and-planes", title: "Helicopters & Planes", image: "/images/how-to-helicopters-planes-thumb.webp", alt: "Polished silver propeller plane parked on a runway at Wild Hog Point in GTA 6" },
+  { href: "/how-to/repair-vehicle", title: "Repair Your Car", image: "/images/how-to-repair-vehicle-thumb.webp", alt: "Damaged, smoking blue SUV on the roadside in GTA 6, ready to be repaired with the Scooter Bros app" },
 ];
 
 /** Latest articles: news, newest first. */

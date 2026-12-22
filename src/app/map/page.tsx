@@ -49,8 +49,8 @@ function CategoryIcon({ icon, color }: { icon: string; color: string }) {
 }
 
 export const metadata: Metadata = pageMetadata({
-  title: "GTA 6 Interactive Map: Locations & Collectibles",
-  description: `Where can I find it in GTA 6? Search our interactive GTA VI map of Vice City and Leonida: ${mapTotals.markers.toLocaleString("en-US")} locations across ${mapTotals.categories} categories, including banks, safes, collectibles, vehicles, weapons, food and more.`,
+  title: "GTA 6 Interactive Map and Collectibles",
+  description: `Search our interactive GTA 6 map of Vice City and Leonida: ${mapTotals.markers.toLocaleString("en-US")} locations in ${mapTotals.categories} categories, including banks, safes, collectibles, vehicles and weapons.`,
   path: "/map",
 });
 

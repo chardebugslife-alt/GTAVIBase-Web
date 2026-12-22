@@ -8,7 +8,7 @@ import { news } from "@/lib/data";
 import { PhotoOrArt } from "@/components/PhotoOrArt";
 
 export const metadata: Metadata = pageMetadata({
-  title: "GTA 6 News & Updates: Patch Notes and Announcements",
+  title: "GTA 6 News, Updates and Patch Notes",
   description:
     "Latest Grand Theft Auto VI news and updates: new patch notes and fixes, Rockstar announcements, trailers, soundtrack and platform details.",
   path: "/news",
